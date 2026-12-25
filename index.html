@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>祲春·秋祸｜呪術廻戦 风格世界观站点</title>
+
+<style>
+/* ===== 全部样式（由 5 个 style 块按原顺序合并）===== */
+/* ===== [style块1] base ===== */
+/* ============ 基础 ============ */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+SC:wght@400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --gold:#e0d4a8;
+  --blue:#518aca;
+  --ink:#05080e;
+}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans JP','Noto Sans SC',sans-serif;
+  background-color:var(--ink);
+  color:#fff;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* 全屏背景层（把 url(...) 换成你自己的底图即可） */
+.bg-layer{
+  position:fixed; inset:0; z-index:-2;
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(ellipse at 50% 22%, rgba(46,70,100,.55) 0%, rgba(10,18,30,.9) 55%, #03050a 100%),
+    linear-gradient(180deg, #0a121e 0%, #060a12 60%, #020407 100%);
+  background-attachment:fixed;
+}
+/* 若要用真实底图，给 .bg-layer 加上这一行并保留上面的渐变做压暗：
+   background-image:linear-gradient(180deg,rgba(3,6,12,.55),rgba(3,6,12,.8)),url('bg.jpg'); */
+.bg-noise{
+  position:fixed; inset:0; z-index:-1; opacity:.05; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.6) 1px, transparent 1px);
+  background-size:3px 3px;
+}
+
+/* ============ MENU 按钮（低调版） ============ */
+.menu-btn{
+  position:fixed; top:0; right:0; z-index:200;
+  display:flex; flex-direction:column; align-items:center;
+  padding:12px 20px 10px;
+  font-size:11px; letter-spacing:2px;
+  color:rgba(220,230,245,.65);
+  background:rgba(10,20,34,.35);
+  border-left:1px solid rgba(140,180,225,.22);
+  border-bottom:1px solid rgba(140,180,225,.22);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  opacity:.68; cursor:pointer;
+  transition:opacity .3s ease, color .3s ease, background .3s ease, border-color .3s ease;
+}
+.menu-btn::before{
+  content:""; width:16px; height:10px; margin-bottom:5px;
+  border-top:1px solid currentColor; border-bottom:1px solid currentColor;
+  box-shadow:0 4px 0 -1px currentColor;
+}
+.menu-btn:hover,.menu-btn.is-open{opacity:1; color:#fff; background:rgba(48,92,148,.85); border-color:rgba(120,170,225,.5);}
+body.scrolled .menu-btn{opacity:.34;}
+body.scrolled .menu-btn:hover{opacity:1;}
+
+/* ============ 导航抽屉 ============ */
+.drawer-mask{
+  position:fixed; inset:0; z-index:300; background:rgba(2,4,8,.6);
+  opacity:0; pointer-events:none; transition:opacity .3s ease;
+}
+.drawer-mask.show{opacity:1; pointer-events:auto;}
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:310; width:260px;
+  background:rgba(8,14,24,.94); border-left:1px solid rgba(140,180,225,.25);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+  display:flex; flex-direction:column; padding:70px 0 30px;
+}
+.drawer.show{transform:translateX(0);}
+.drawer a{
+  display:block; padding:15px 30px; color:rgba(230,238,250,.8);
+  text-decoration:none; font-size:15px; letter-spacing:4px;
+  border-bottom:1px solid rgba(255,255,255,.06); transition:.25s;
+}
+.drawer a:hover{background:rgba(48,92,148,.35); color:#fff;}
+.drawer a.active{color:var(--gold); background:rgba(48,92,148,.2);}
+.drawer .drawer-en{font-size:10px; letter-spacing:2px; color:rgba(255,255,255,.35); display:block; margin-top:3px;}
+.drawer-close{
+  position:absolute; top:18px; right:20px; width:26px; height:26px;
+  background:none; border:none; color:rgba(255,255,255,.6); font-size:20px; cursor:pointer;
+}
+
+/* ============ 页面容器 ============ */
+.page{display:none; min-height:100vh; flex-direction:column; align-items:center; padding:0 20px 60px;}
+.page.active{display:flex; animation:fadeUp .6s ease both;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+
+/* 顶部 LOGO（所有页共用） */
+.brand{margin-top:44px; text-align:center;}
+.logo-text{
+  font-family:'Noto Serif JP',serif; font-size:clamp(30px,9vw,46px); font-weight:700;
+  color:var(--gold); letter-spacing:.1em; transform:scaleY(1.18);
+  text-shadow:0 0 14px rgba(224,212,168,.35); line-height:1.4;
+}
+.sub-title{position:relative; display:inline-block; margin-top:34px; text-align:center;}
+.sub-title h1{
+  font-family:'Noto Serif JP',serif; font-weight:400; font-size:clamp(20px,6vw,30px);
+  letter-spacing:.28em; margin:0 14px; text-indent:.28em;
+}
+.sub-title p{font-size:12px; letter-spacing:.3em; margin-top:8px; color:#b9c6d6; text-indent:.3em;}
+.bracket-left,.bracket-right{position:absolute; top:46%; width:18px; height:54px; border-top:1px solid rgba(255,255,255,.75); border-bottom:1px solid rgba(255,255,255,.75);}
+.bracket-left{left:-26px; border-left:1px solid rgba(255,255,255,.75); transform:translateY(-50%) skewY(-24deg);}
+.bracket-right{right:-26px; border-right:1px solid rgba(255,255,255,.75); transform:translateY(-50%) skewY(24deg);}
+.title-line{width:180px; height:1px; margin:18px auto 0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);}
+
+/* ============ 首页 ============ */
+.home-lead{margin-top:26px;margin-bottom:10px; text-align:center; max-width:520px;}
+.home-lead p{
+  font-family:'Noto Serif SC','Noto Serif JP',serif; font-weight:400;
+  font-size:12px; line-height:2.5; color:rgba(210,220,235,.6); letter-spacing:.16em;
+}
+.home-lead p .lead-em{
+  display:inline-block; margin-top:6px; font-size:13px; letter-spacing:.34em; text-indent:.34em;
+  color:rgba(224,212,168,.9); text-shadow:0 0 12px rgba(224,212,168,.25);
+}
+.home-entry{margin-top:42px; width:100%; max-width:520px; display:flex; flex-direction:column; gap:12px;}
+.entry-btn{
+  position:relative; overflow:hidden;
+  display:block; width:100%; padding:20px 20px; text-align:center; text-decoration:none;
+  color:rgba(230,236,245,.85);
+  font-family:'Noto Serif SC','Noto Serif JP',serif; font-weight:500;
+  font-size:16px; letter-spacing:.4em; text-indent:.4em;
+  background:linear-gradient(180deg,rgba(18,30,46,.5),rgba(9,16,28,.35));
+  border:1px solid rgba(224,212,168,.28);
+  -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px);
+  transition:color .45s, border-color .45s, box-shadow .45s, background .45s;
+}
+/* 内嵌细金框，双层质感 */
+.entry-btn::before{
+  content:""; position:absolute; inset:4px; border:1px solid rgba(224,212,168,.12);
+  pointer-events:none; transition:.45s;
+}
+/* 悬停扫光 */
+.entry-btn::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(115deg,transparent 32%,rgba(224,212,168,.13) 50%,transparent 68%);
+  transform:translateX(-130%); transition:transform .65s ease;
+}
+.entry-btn:hover{
+  color:#fff; border-color:rgba(224,212,168,.7);
+  background:linear-gradient(180deg,rgba(30,48,72,.6),rgba(15,27,43,.45));
+  box-shadow:0 0 20px rgba(224,212,168,.14), inset 0 0 24px rgba(81,138,202,.18);
+}
+.entry-btn:hover::before{border-color:rgba(224,212,168,.4); inset:6px;}
+.entry-btn:hover::after{transform:translateX(130%);}
+.entry-btn.active{border-color:rgba(224,212,168,.6); color:#fff;}
+.foot-note{margin-top:auto; padding-top:56px; font-size:11px; letter-spacing:.25em; color:rgba(255,255,255,.28);}
+
+
+/* ============ 角色页 ============ */
+.filter-group{width:100%; max-width:640px; margin-top:44px; display:flex; flex-direction:column; align-items:center; gap:14px;}
+.filter-row{display:flex; justify-content:center; flex-wrap:wrap; gap:12px;}
+.filter-btn{
+  background:rgba(10,20,32,.55); border:1px solid rgba(255,255,255,.32);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); color:#fff;
+  padding:9px 22px; font-size:14px; letter-spacing:.1em; cursor:pointer; transition:.3s; white-space:nowrap;
+}
+.filter-btn:hover{background:rgba(255,255,255,.1);}
+.filter-btn.active{background:rgba(30,80,130,.7); border-color:rgba(81,138,202,.85); box-shadow:inset 0 0 14px rgba(81,138,202,.35);}
+.filter-row.g42row{flex-wrap:wrap;}
+#filters.g42 .filter-row{gap:10px 12px;}
+#filters.g42 .filter-btn{padding:9px 16px;}
+/* ===== g41：角色筛选三行布局 + 华丽分割线（只作用于角色页 #filters） ===== */
+#filters.g41mode{gap:16px;}
+#filters.g41mode .filter-row{gap:14px 22px;}
+.g41-sep{width:100%;max-width:300px;display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0;}
+.g41-sep::before,.g41-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(198,160,92,.15),rgba(198,160,92,.75));}
+.g41-sep::after{background:linear-gradient(270deg,transparent,rgba(198,160,92,.15),rgba(198,160,92,.75));}
+.g41-sep i{width:6px;height:6px;flex:none;transform:rotate(45deg);border:1px solid rgba(216,184,118,.95);box-shadow:0 0 10px rgba(190,150,70,.5),inset 0 0 4px rgba(255,230,180,.4);}
+
+.grid{margin-top:44px; width:100%; max-width:640px; display:grid; grid-template-columns:repeat(2,1fr); gap:26px 22px;}
+.card{position:relative; padding-top:118%; border-bottom:1px solid rgba(255,255,255,.2); cursor:pointer; overflow:hidden; background:linear-gradient(180deg,rgba(30,48,72,.35) 0%,rgba(10,18,30,.15) 100%); transition:.35s; animation:cardFacIn .5s cubic-bezier(.22,.61,.36,1) both;}
+@keyframes cardFacIn{from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);}}
+@keyframes cardFacOut{from{opacity:1; transform:translateY(0);} to{opacity:0; transform:translateY(20px);}}
+.card.fac-out{animation:cardFacOut .28s ease both!important; pointer-events:none;}
+.card::after{content:""; position:absolute; left:0; right:0; bottom:0; height:55%; background:linear-gradient(180deg,transparent,rgba(3,6,12,.75));}
+.card:hover{transform:translateY(-4px); border-color:rgba(224,212,168,.55);}
+.card.active{border-bottom:1px solid var(--gold);}
+.card-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:bottom;}
+.card-ph{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center;}
+.card-ph span{width:58%; height:78%; background:linear-gradient(180deg,rgba(120,160,210,.22),rgba(60,90,130,.05)); -webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 0%,#000 40%,transparent 72%); mask-image:radial-gradient(ellipse at 50% 35%,#000 0%,#000 40%,transparent 72%);}
+.card-info{position:absolute; right:10px; bottom:10px; z-index:2; display:flex; gap:8px; align-items:flex-end;}
+.name-jp{writing-mode:vertical-rl; font-family:'Noto Serif JP',serif; font-size:clamp(18px,4.6vw,24px); font-weight:700; letter-spacing:.28em; text-shadow:1px 1px 4px rgba(0,0,0,.9); transition:color 1.1s ease, text-shadow 1.1s ease, opacity .5s ease;}
+.name-en{writing-mode:vertical-rl; font-size:11px; letter-spacing:.18em; color:#cfdae8; text-shadow:1px 1px 3px rgba(0,0,0,.9); transition:color 1.1s ease, text-shadow 1.1s ease, opacity .5s ease;}
+.empty{margin-top:50px; font-size:13px; letter-spacing:.2em; color:rgba(255,255,255,.4);}
+
+/* ============ 详情页（独立页面，非弹窗） ============ */
+.detail{display:none; min-height:100vh; flex-direction:column; align-items:center; padding:0 20px 104px;}
+.detail.active{display:flex; animation:fadeUp .6s ease both;}
+/* 无立绘的详情页（设定/术式/年表）：去掉大占位块，整组文字垂直居中 */
+.detail.noimg{justify-content:center;}
+.detail.noimg .detail-hero{margin-top:0;}
+.detail.noimg .detail-body.techsec{text-align:left!important;max-width:640px;}
+.detail-body.techsec p{text-align:left;text-indent:0!important;margin:0 0 14px;line-height:2.1;}
+.detail-body.techsec .sec-t{font-weight:600;font-family:"Noto Serif JP",serif;font-size:15px;letter-spacing:.2em;color:var(--gold);display:flex;align-items:center;gap:14px;margin:0 0 16px;}
+.detail-body.techsec .sec-t::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(224,212,168,.45),transparent);}
+.detail-body.techsec .sec-q{font-family:"Noto Serif SC",serif;font-size:12.5px;font-style:italic;color:rgba(224,212,168,.72);border-left:1px solid rgba(224,212,168,.35);padding-left:12px;margin:0 0 18px;line-height:2;}
+.detail-body.techsec .sec-n{font-size:11.5px;line-height:2;color:rgba(150,168,190,.5);margin:0 0 14px;}
+.sec-div{display:flex;align-items:center;justify-content:center;gap:12px;margin:44px auto 34px;max-width:420px;}
+.sec-div::before,.sec-div::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(198,160,92,.55));}
+.sec-div::after{background:linear-gradient(270deg,transparent,rgba(198,160,92,.55));}
+.sec-div i{width:7px;height:7px;flex:none;transform:rotate(45deg);border:1px solid rgba(216,184,118,.9);box-shadow:0 0 10px rgba(190,150,70,.45),inset 0 0 4px rgba(255,230,180,.35);}
+.detail-body{margin-top:20px;}
+.detail .back-btn{align-self:flex-start; margin-top:26px; background:none; border:1px solid rgba(255,255,255,.28); color:rgba(230,238,250,.8); padding:7px 16px; font-size:12px; letter-spacing:.2em; cursor:pointer; transition:.3s;}
+.detail .back-btn:hover{border-color:var(--gold); color:var(--gold);}
+/* 左上角返回键已移除：返回统一走底部悬浮条的 ✕ CLOSE */
+#detailBack{display:none!important;}
+.detail-nav{display:none!important;}
+.detail-hero{margin-top:30px; width:100%; max-width:520px; display:flex; flex-direction:column; align-items:center;}
+.detail-hero .d-img{width:100%; max-width:300px; height:340px; object-fit:cover; object-position:bottom; -webkit-mask-image:linear-gradient(to top,#000 65%,transparent 100%); mask-image:linear-gradient(to top,#000 65%,transparent 100%);}
+.detail-name{margin-top:14px; font-family:'Noto Serif JP','Noto Serif SC',serif; font-weight:700; font-size:26px; letter-spacing:.2em; text-align:center;}
+.detail-en{margin-top:6px; font-size:12px; letter-spacing:.28em; color:#9fb4cc; text-align:center;}
+.detail-tag{margin-top:14px; margin-bottom:30px; display:inline-block; font-size:11px; letter-spacing:.15em; padding:4px 12px; border:1px solid rgba(224,212,168,.45); color:var(--gold);}
+/* 辻夕映双时期切换：罗马音/标签小字淡入（跟新名字浮现同步，不再瞬切） */
+@keyframes tswSubIn{from{opacity:0; transform:translateY(6px); filter:blur(2px);} to{transform:none; filter:blur(0);}}
+.detail-en.tsw-sub,.detail-tag.tsw-sub{animation:tswSubIn .55s cubic-bezier(.22,.61,.36,1) both;}
+/* 辻夕映双时期切换：正文（题词/档案/身世/参数…全部内容）淡入上浮，跟名字浮现同步 */
+@keyframes tswBodyIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:none;}}
+.detail-body.tsw-body{animation:tswBodyIn .42s cubic-bezier(.22,.61,.36,1) both;}
+/* 旧正文退场：整块往上飘走 + 淡出晕开（克隆幽灵节点用），与名字快照上飘同步 */
+@keyframes tswBodyOut{0%{opacity:1; transform:translateY(0);} 100%{opacity:0; transform:translateY(-26px);}}
+.tsw-body-out{animation:tswBodyOut .42s cubic-bezier(.4,0,.2,1) both;}
+#dBodyGhost{position:fixed; z-index:9991; pointer-events:none; margin:0; text-align:left;
+  will-change:transform,opacity; transform:translateZ(0); -webkit-font-smoothing:antialiased;}
+.detail-body{margin-top:26px; width:100%; max-width:560px; font-size:14px; line-height:2.2; color:rgba(225,234,245,.82); letter-spacing:.06em; text-align:center;}
+.detail-body p{margin:0 0 18px;}
+.detail-body p:last-child{margin-bottom:0;}
+.detail-body p.d-empty{color:rgba(160,175,195,.42); letter-spacing:.2em; font-style:italic;}
+.detail-body p.note{font-size:11.5px; line-height:2; color:rgba(150,168,190,.5); letter-spacing:.05em;}
+.detail-nav{display:none!important;}
+.detail-nav button{background:rgba(10,20,32,.55); border:1px solid rgba(255,255,255,.3); color:#fff; padding:9px 22px; font-size:13px; letter-spacing:.2em; cursor:pointer; transition:.3s;}
+.detail-nav button:hover{border-color:var(--gold); color:var(--gold);}
+/* 底部固定悬浮的 上一条/下一条 导航条 */
+.float-nav{position:fixed; left:0; right:0; bottom:0; z-index:10050; display:none; align-items:stretch; padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px)); background:linear-gradient(to top, rgba(8,15,25,.97), rgba(8,15,25,.72)); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); border-top:1px solid rgba(255,255,255,.12); box-shadow:0 -4px 18px rgba(0,0,0,.35);}
+.float-nav .fnav-btn{flex:1 1 0; min-width:0; background:none; border:none; border-right:1px solid rgba(255,255,255,.12); color:#cfe0f5; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 4px; font-size:10.5px; letter-spacing:.28em; text-indent:.28em; transition:.25s; font-family:inherit;}
+.float-nav .fnav-btn:last-child{border-right:none;}
+.float-nav .fnav-btn:hover{color:var(--gold);}
+.float-nav .fnav-btn:disabled{opacity:.28; cursor:default;}
+.float-nav .fnav-btn .ico{font-size:22px; line-height:1; font-weight:300; letter-spacing:0; text-indent:0;}
+.float-nav .fnav-btn.close .ico{font-size:17px;}
+/* 列表条目（术式/设定/年表用） */
+.list-col{margin-top:40px; width:100%; max-width:560px; display:flex; flex-direction:column; gap:12px;}
+.list-item{cursor:pointer; padding:18px 22px; background:rgba(10,20,32,.45); border:1px solid rgba(255,255,255,.22); transition:.3s;}
+.list-item:hover{border-color:var(--gold); background:rgba(30,48,72,.5);}
+.list-item .li-t{font-family:'Noto Serif JP',serif; font-size:16px; letter-spacing:.2em;}
+.list-item .li-s{margin-top:6px; font-size:12px; letter-spacing:.1em; color:rgba(200,214,232,.55);}
+
+/* ============ 年表：竖向时间轴 ============ */
+.timeline{margin-top:46px; width:100%; max-width:560px; position:relative;}
+/* 竖轴：固定在 left:8px，含 1px 宽，中心线 = 8.5px */
+.timeline::before{content:""; position:absolute; left:8px; top:14px; bottom:14px; width:1px;
+  background:linear-gradient(180deg,transparent,rgba(224,212,168,.5) 8%,rgba(224,212,168,.5) 92%,transparent);}
+.tl-item{position:relative; padding:0 0 40px 30px; cursor:pointer;}
+.tl-item:last-child{padding-bottom:0;}
+/* 轴上的节点圆点：大圆点 15px，left:1px → 中心线 = 1+7.5 = 8.5px，与竖轴重合 */
+.tl-item::before{content:""; position:absolute; left:1px; top:9px; width:15px; height:15px; border-radius:50%;
+  background:#0d1725; border:1px solid rgba(224,212,168,.65); transition:.3s; z-index:2;}
+/* 节点到年代之间的横向连接线：从大圆点右缘(16px)接到内容(30px)，垂直居中于圆点(中心16.5px) */
+.tl-item::after{content:""; position:absolute; left:16px; top:16px; width:14px; height:1px;
+  background:linear-gradient(90deg,rgba(224,212,168,.5),transparent);}
+.tl-item:hover::before{border-color:var(--gold); background:rgba(224,212,168,.25); box-shadow:0 0 8px rgba(224,212,168,.45);}
+.tl-year{display:inline-block; font-family:'Noto Serif SC',serif; font-size:17px; letter-spacing:.16em;
+  color:rgba(230,238,250,.92); padding:3px 12px; border:1px solid rgba(224,212,168,.38); background:rgba(10,20,32,.55); transition:.3s;}
+.tl-item:hover .tl-year{border-color:var(--gold); color:var(--gold);}
+.tl-evt{margin-top:10px; font-family:'Noto Serif SC',serif; font-size:15px; letter-spacing:.2em; color:rgba(220,230,242,.82); transition:.3s;}
+.tl-item:hover .tl-evt{color:#fff;}
+/* 小节点：只作备注，不进详情页 */
+.tl-minor{cursor:default; padding-bottom:26px;}
+/* 小圆点 7px，left:5px → 中心线 = 5+3.5 = 8.5px，与竖轴完全重合（此前偏左1px已修正） */
+.tl-minor::before{left:5px; top:12px; width:7px; height:7px; border-color:rgba(224,212,168,.4); background:#0d1725;}
+.tl-minor::after{display:none;}
+.tl-minor:hover::before{border-color:rgba(224,212,168,.6); background:#0d1725; box-shadow:none;}
+.tl-minor .tl-year{font-size:13px; letter-spacing:.12em; color:rgba(200,215,235,.42); border-color:transparent; background:transparent; padding:3px 0;}
+.tl-minor:hover .tl-year{border-color:transparent; color:rgba(224,212,168,.6);}
+.tl-minor .tl-evt{margin-top:2px; font-size:13px; letter-spacing:.16em; color:rgba(200,215,235,.45);}
+.tl-minor:hover .tl-evt{color:rgba(224,212,168,.62);}
+/* 年代分组小标题（时代划分用） */
+.tl-era{margin:0 0 22px 0; font-family:'Noto Serif SC',serif; font-size:13px; letter-spacing:.45em;
+  color:var(--gold); text-align:center;}
+.tl-era span{display:inline-block; padding:0 14px; background:transparent;}
+
+/* ============ 设定页：世界观导言 ============ */
+.set-lead{max-width:720px; margin:0 auto 8px; padding:6px 4px 20px;}
+.set-lead .set-block:first-child{margin-top:48px;}   /* “咒灵方面”与上方标题拉开 */
+.set-block{margin-bottom:34px;}
+.set-block h3{
+  font-family:'Noto Serif SC',serif; font-weight:700;
+  font-size:13px; letter-spacing:4px; color:rgba(214,182,116,.92);
+  margin:0 0 14px; padding-left:12px; border-left:2px solid rgba(178,142,74,.75);
+}
+.set-block p{
+  font-family:'Noto Serif SC',serif; font-size:12px; line-height:2.5;
+  color:rgba(226,232,242,.66); letter-spacing:.06em; text-align:justify; margin:0 0 4px;
+}
+.set-em{color:rgba(228,206,158,.88)!important;}
+.set-final p{color:rgba(234,238,246,.76);}
+/* 华丽分割线：金渐变 + 中央菱形宝石 */
+.set-divider{display:flex; align-items:center; justify-content:center; gap:14px; margin:44px auto 38px; max-width:520px;}
+.set-divider::before,.set-divider::after{content:""; height:1px; flex:1;}
+.set-divider::before{background:linear-gradient(90deg,transparent,rgba(198,160,92,.58));}
+.set-divider::after{background:linear-gradient(270deg,transparent,rgba(198,160,92,.58));}
+.set-divider span{width:7px; height:7px; flex:none; transform:rotate(45deg);
+  border:1px solid rgba(216,184,118,.9); box-shadow:0 0 12px rgba(190,150,70,.5),inset 0 0 4px rgba(255,230,180,.35);}
+/* 设定条目分组小标题 */
+.set-group{margin:34px 0 6px; font-family:'Noto Serif SC',serif; font-size:13px; letter-spacing:.42em;
+  color:var(--gold); text-align:center;}
+.list-item .li-tag{font-size:11px; letter-spacing:.14em; color:rgba(224,212,168,.55); margin-top:4px;}/* ===== 阵营配色v3：咒术师金 / 诅咒师红 / 咒灵蓝 / 其他白 ===== */
+:root{--fac-exorcist:#e0d4a8;--fac-curse:#e05a5a;--fac-curses:#6fa3dd;--fac-other:#ffffff;}
+.fac-curse{color:var(--fac-curse)!important;text-shadow:0 0 10px rgba(224,90,90,.30);}
+#grid .card .name-en[class*=fac-]{letter-spacing:.22em;opacity:.78;}
+#grid .card .name-en.fac-other,.detail .detail-en.fac-other{opacity:.5;letter-spacing:.22em;}
+.detail .detail-tag[class*=fac-]{background:transparent!important;}
+/* PROFILE v1 */
+.detail-body.pf{max-width:680px;margin:0 auto;text-align:left;line-height:1.9;
+  font-family:'Noto Sans SC','Noto Sans JP',sans-serif;}
+.pf-quote{font-size:15px;color:var(--gold,#e0d4a8);opacity:.92;line-height:2.05;white-space:pre-line;
+  font-family:'Noto Serif JP','Noto Serif SC',serif;letter-spacing:.04em;}
+/* 台词：更小字号、优雅衬线斜体、与上方分类标签拉开距离 */
+.pf-line{margin-top:36px;margin-bottom:2px;font-size:12.5px;opacity:.72;line-height:1.95;letter-spacing:.1em;
+  font-family:'Noto Serif SC',serif;font-style:italic;color:rgba(224,212,168,.82);}
+/* 档案 / 片段 / 身世 / 参数 正文统一无衬线，区别于台词 */
+.pf-story p,.pf-origin p,.pf-stat-tb,.pf-adv span{font-family:'Noto Serif SC','Noto Serif JP',serif;}
+/* 档案字段：衬线宋体，区别于名字(Serif JP)、台词(Serif SC斜体)、故事正文(Sans SC) */
+.pf-info-r{font-family:'Noto Serif SC','Noto Serif JP',serif;}
+.pf-hr{border:0;border-top:1px solid rgba(224,212,168,.28);margin:22px 0;}
+.pf-info{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;}
+.pf-info-r{display:flex;gap:8px;font-size:14px;padding:3px 0;}
+.pf-info-k{opacity:.65;white-space:nowrap;}
+.pf-info-v{flex:1;}
+.pf-tech{color:var(--gold,#e0d4a8);cursor:pointer;border-bottom:1px dashed rgba(224,212,168,.5);}
+.pf-term{color:var(--gold,#e0d4a8);cursor:pointer;border-bottom:1px dashed rgba(224,212,168,.5);text-decoration:none;}
+.pf-term:hover{color:#fff;border-bottom-color:#fff;}
+p.pf-story,p.pf-origin,.pf-sec>p:not([class]){font-family:'Noto Serif SC','Noto Serif JP',serif;}
+.pf-story p,.pf-origin p{margin:0 0 10px;font-size:14.5px;}
+.pf-story p{margin:0 0 5px;line-height:1.62;}
+.pf-story p:last-child,.pf-origin p:last-child{margin-bottom:0;}
+.pf-stats{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.pf-radar{flex:0 0 260px;max-width:260px;}
+.pf-rgrid{fill:none;stroke:rgba(224,212,168,.18);}
+.pf-raxis{stroke:rgba(224,212,168,.18);}
+.pf-rarea{fill:rgba(224,212,168,.18);stroke:var(--gold,#e0d4a8);stroke-width:1.5;}
+.pf-rdot{fill:var(--gold,#e0d4a8);}
+.pf-rbench{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1;stroke-dasharray:4 3;}
+.pf-rlabel{fill:rgba(255,255,255,.82);font-size:11px;}
+.pf-stat-tb{flex:1;min-width:190px;font-size:13.5px;}
+.pf-stat-r{display:block;padding:7px 0;}
+.pf-stat-top{display:flex;align-items:baseline;gap:8px;}
+.pf-stat-k{opacity:.75;white-space:nowrap;flex:1;text-align:left;}
+.pf-stat-bench{font-size:11px;opacity:.55;margin-right:2px;}
+.pf-stat-bar{display:block;width:100%;height:10px;margin-top:6px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden;}
+.pf-stat-bar i{display:block;height:100%;background:linear-gradient(90deg,rgba(224,212,168,.5),var(--gold,#e0d4a8));}
+.pf-stat-v{text-align:right;color:var(--gold,#e0d4a8);font-weight:600;font-size:15px;letter-spacing:1px;}
+.pf-stats-note{margin-top:10px;font-size:12px;opacity:.6;line-height:1.7;}
+.pf-adv{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.pf-adv-i{font-size:12.5px;padding:3px 10px;border:1px solid rgba(224,212,168,.4);border-radius:3px;color:var(--gold,#e0d4a8);}
+.pf-techlink{margin-top:24px;padding:14px 16px;border:1px solid rgba(224,212,168,.3);border-radius:4px;}
+.pf-techlink-h{font-size:13px;letter-spacing:2px;opacity:.7;}
+.pf-techlink-a{display:inline-block;margin-top:6px;font-size:17px;color:var(--gold,#e0d4a8);cursor:pointer;border-bottom:1px solid rgba(224,212,168,.6);}
+.pf-techlink-d{margin-top:6px;font-size:12px;opacity:.55;}
+@media (max-width:480px){
+  .pf-info{grid-template-columns:1fr;}
+  .pf-stats{flex-direction:column;align-items:stretch;}
+  .pf-radar{margin:0 auto;}
+}
+
+/* ===== [style块2] g40-style ===== */
+/* ③ 根因：无立绘详情页不再硬居中。内容不满一屏仍居中（safe center），超屏时从顶部排 */
+.detail.noimg{justify-content:flex-start!important;justify-content:safe center!important;}
+.detail.noimg .detail-hero{margin-top:22px;}
+/* ④ 名词详情页正文居左（术式页无 data-g26term，不受影响，保持原样式） */
+#dBody[data-g26term]{text-align:left!important;max-width:640px;margin-left:auto;margin-right:auto;}
+#dBody[data-g26term] p{text-align:left!important;text-indent:0!important;}
+#dBody[data-g26term] p.g40-h{margin:28px 0 12px!important;font-family:"Noto Serif JP","Noto Serif SC",serif;font-weight:700;font-size:19px!important;line-height:1.9;letter-spacing:.2em;color:var(--gold)!important;text-shadow:0 0 10px rgba(224,212,168,.3);}
+/* ① 金框：一律保留；名词页的「对应术式」框加可点提示 */
+#dTag[data-g40tech="1"]{cursor:pointer;}
+#dTag[data-g40tech="1"]::after{content:" ›";opacity:.6;}
+#dTag[data-g40tech="1"]:hover{border-color:var(--gold)!important;color:var(--gold)!important;box-shadow:0 0 10px rgba(224,212,168,.25);}
+/* 空内容时不留空框（有内容的金框一律保留、绝不隐藏） */
+.detail-tag:empty{display:none!important;}
+/* 切换页面时压住滚动跳动 */
+.detail.g40-top{scroll-behavior:auto!important;}
+
+/* ===== [style块3] g41-style ===== */
+#filters.g41mode{gap:16px !important;}
+#filters.g41mode .filter-row{gap:14px 22px !important;}
+#filters.g41mode .filter-btn{min-width:96px;text-align:center;}
+.g41-sep{width:100%;max-width:300px;display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0;}
+.g41-sep::before,.g41-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(198,160,92,.15),rgba(198,160,92,.75));}
+.g41-sep::after{background:linear-gradient(270deg,transparent,rgba(198,160,92,.15),rgba(198,160,92,.75));}
+.g41-sep i{width:6px;height:6px;flex:none;transform:rotate(45deg);border:1px solid rgba(216,184,118,.95);box-shadow:0 0 10px rgba(190,150,70,.5),inset 0 0 4px rgba(255,230,180,.4);}
+
+/* ===== [style块4] gx3-style ===== */
+.gx3-layer{position:fixed;inset:0;z-index:9990;pointer-events:none;overflow:hidden;}
+.gx3-snap{position:fixed;left:0;width:100vw;z-index:9991;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform,opacity,filter;}
+.gx3-snap .detail-name,.gx3-snap .detail-en,.gx3-snap .detail-tag{animation:none!important;transition:none!important;}
+.gx3-rect{position:fixed;left:0;top:0;width:0;height:0;z-index:9992;pointer-events:none;border:2px solid rgba(224,212,168,.85);opacity:0;will-change:transform,opacity;box-sizing:border-box;}
+.gx3-line{position:fixed;left:0;top:0;width:100vw;height:1px;z-index:9992;pointer-events:none;opacity:0;will-change:transform,opacity;}
+.gx3-dot{position:fixed;left:0;top:0;height:8px;width:8px;border-radius:50%;z-index:9993;pointer-events:none;opacity:0;will-change:transform,opacity;}
+</style>
+
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="bg-noise"></div>
+
+<!-- MENU -->
+<div class="menu-btn" id="menuBtn"></div>
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+  <button class="drawer-close" id="drawerClose">×</button>
+  <a href="#/" data-go="home" class="active">首页<span class="drawer-en">HOME</span></a>
+  <a href="#/character" data-go="char">角色<span class="drawer-en">CHARACTER</span></a>
+  <a href="#/chronicle" data-go="chron">年表<span class="drawer-en">CHRONICLE</span></a>
+  <a href="#/technique" data-go="tech">术式<span class="drawer-en">TECHNIQUE</span></a>
+  <a href="#/setting" data-go="set">设定<span class="drawer-en">SETTING</span></a>
+</aside>
+
+<!-- ================= 首页 ================= -->
+<section class="page active" id="page-home">
+  <div class="brand">
+    <div class="logo-text">呪術廻戦</div>
+    <div class="sub-title">
+      <div class="bracket-left"></div><h1>祲春·秋祸</h1><div class="bracket-right"></div>
+    </div>
+    <div class="title-line"></div>
+  </div>
+  <div class="home-lead">
+    <p>一切始于1990年初——<br>
+    泡沫经济破灭、“最强”五条悟降生。受这些影响，诅咒活跃度节节攀升：咒灵诞生理由愈发离谱、更有五个大型诅咒师集团在内部的兼并战争后闪亮登场。<br>
+    这导致咒术师工作量爆炸式增长，伤亡率也迎来近几年的高峰。<br>
+    无人可靠、无事可依。带着生活在如今时代的无力与无奈，他们磋叹着将其称之为——<br>
+    <span class="lead-em">“诅咒的春天”</span></p>
+  </div>
+  <nav class="home-entry">
+    <a class="entry-btn" href="#/character" data-go="char">角色</a>
+    <a class="entry-btn" href="#/chronicle" data-go="chron">年表</a>
+    <a class="entry-btn" href="#/technique" data-go="tech">术式</a>
+    <a class="entry-btn" href="#/setting" data-go="set">设定</a>
+  </nav>
+  <div class="foot-note">原创世界观 · 样式仿作，非官方页面</div>
+</section>
+
+<!-- ================= 角色 ================= -->
+<section class="page" id="page-char">
+  <div class="brand">
+    <div class="logo-text">呪術廻戦</div>
+    <div class="sub-title">
+      <div class="bracket-left"></div><h1>CHARACTER</h1><div class="bracket-right"></div>
+      <p>角色</p>
+    </div>
+    <div class="title-line"></div>
+  </div>
+
+  <div class="filter-group" id="filters">
+    <div class="filter-row"><div class="filter-btn active" data-group="all">祲春·秋祸</div></div>
+    <div class="g41-sep"><i></i></div>
+    <div class="filter-row"><div class="filter-btn" data-group="exorcist">咒术师</div><div class="filter-btn" data-group="curse">诅咒师</div></div>
+    <div class="filter-row"><div class="filter-btn" data-group="curses">咒灵</div><div class="filter-btn" data-group="other">其他</div></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none;">该分类下暂无角色</div>
+</section>
+
+<!-- ================= 年表（占位） ================= -->
+<section class="page" id="page-chron">
+  <div class="brand">
+    <div class="logo-text">呪術廻戦</div>
+    <div class="sub-title"><div class="bracket-left"></div><h1>CHRONICLE</h1><div class="bracket-right"></div><p>年　表</p></div>
+    <div class="title-line"></div>
+  </div>
+  <div class="timeline" id="chronList" style="margin-top:8px;"></div>
+</section>
+
+<!-- ================= 术式 ================= -->
+<section class="page" id="page-tech">
+  <div class="brand">
+    <div class="logo-text">呪術廻戦</div>
+    <div class="sub-title"><div class="bracket-left"></div><h1>TECHNIQUE</h1><div class="bracket-right"></div><p>术　式</p></div>
+    <div class="title-line"></div>
+  </div>
+  <div class="list-col" id="techList"></div>
+</section>
+
+<!-- ================= 设定（占位） ================= -->
+<section class="page" id="page-set">
+  <div class="brand">
+    <div class="logo-text">呪術廻戦</div>
+    <div class="sub-title"><div class="bracket-left"></div><h1>SETTING</h1><div class="bracket-right"></div><p>设　定</p></div>
+    <div class="title-line"></div>
+  </div>
+  <div class="set-lead">
+    <section class="set-block">
+      <h3>咒灵方面</h3>
+      <p>咒灵诞生理由愈发离谱——</p>
+      <p>因为“人类对于上厕所脚滑掉到马桶里的恐惧”而诞生的咒灵、因为“人类对于咀嚼后的口香糖触感的厌恶”而诞生的咒灵，甚至是因为“人类对于‘自己以为是傲娇的青梅竹马实际上是真的讨厌自己的漫画剧情，因为作者灵感尽失发展成了她真的喜欢上了主角的烂尾结局，读者看了极其悲愤，作者被各路人马寄刀片威胁。想象到那样的未来，最终决定太监’的作者的怨念”而诞生的咒灵。</p>
+      <p>只要前置足够多，咒灵就能无穷无尽的诞生下去。尽管等级参差不齐，但也足以让咒术师们奔波不息。</p>
+    </section>
+    <section class="set-block">
+      <h3>诅咒师方面</h3>
+      <p>见咒术师的注意力几乎完全被层出不穷的咒灵吸引，诅咒师趁机崛起。</p>
+      <p>不知是谁先起的头，以希伯来字母命名的二十二个诅咒师集团先后建立又先后覆灭。最终局势在1996年终于趋于稳定，余下五个大型诅咒师集团——</p>
+      <p class="set-em">Alef、Dalet、Nun、Qof、Resh。</p>
+    </section>
+    <section class="set-block">
+      <h3>咒术师方面</h3>
+      <p>人员来源包括家族术师、高专挖掘的野生术师，甚至偶尔雇佣没犯大事的诅咒师当临时工。</p>
+      <p>普通术师一天接四个任务算少，单次祓除三级及以上咒灵少于五只算少。除非昏迷，没人能睡过六小时。</p>
+      <p>高专一年级由于任务减免机制尚有青春活力，二年级后迅速疲惫力不从心。</p>
+    </section>
+    <section class="set-block">
+      <h3>高层方面</h3>
+      <p>此高层非彼高层。</p>
+      <p>“诅咒的春天”到来后，总监部原本的形式主义风格大变：</p>
+      <p>对术师违规能不管就当没看见、任务报酬和待遇水涨船高、设立奖状奖金、定期办讲座发放假期——一切都是为了咒术界的存续。</p>
+      <p>某种意义上讲，如今的咒术界“一片生机勃发万象欣荣”。</p>
+    </section>
+    <div class="set-divider"><span></span></div>
+    <section class="set-block set-final">
+      <p>为了应对“最强”降世带来的恐惧——需要一个能与神子“并肩”的象征。</p>
+      <p>人们“恐惧着怪物的成长”，急需证明“神子”并非不可理解、不可触及的存在。</p>
+      <p class="set-em">“辻夕映”因此而存在。</p>
+      <p>把辻捧成“当代最强”，能给普通术师希望与心理安慰，稳住整个咒术界的士气。</p>
+      <p>高层需要辻站在普通人与五条悟之间，作为“缓冲区”而存在。</p>
+      <p>而辻本人确实有这个资本。</p>
+      <p>炒作能立住，是因为“内容确实是真的”。</p>
+    </section>
+    <div class="set-divider"><span></span></div>
+  </div>
+  <div class="list-col" id="setList"></div>
+</section>
+
+<!-- ================= 通用详情页（角色 / 术式 / 设定 / 年表 共用） ================= -->
+<section class="detail" id="detail">
+  <button class="back-btn" id="detailBack">← 返回</button>
+  <div class="detail-hero">
+    <div id="dVisual"></div>
+    <div class="detail-name" id="dName"></div>
+    <div class="detail-en" id="dEn"></div>
+    <div class="detail-tag" id="dTag"></div>
+  </div>
+  <div class="detail-body" id="dBody"></div>
+  <div class="detail-nav" id="dNav"></div>
+</section>
+<div class="float-nav" id="floatNav"></div>
+
+
+<script>
+/* ===== 全部脚本（由 11 个 script 块按原顺序合并，同名函数 norm/boot 的重复定义顺序保持不变）===== */
+/* ==================== [script块1] main ==================== */
+/* ===== 角色数据（占位原创角色，自行替换） =====
+
+   ============================================================
+   ★ 角色简介「统一格式」填写说明（照着填，不用转义，不会崩）
+   ------------------------------------------------------------
+   · 每个角色就是 CHARACTERS 数组里的一个 { … }。
+   · 不带 profile 的角色 = 只显示卡片（列表用），点进去是占位。
+   · 带 profile 的角色 = 点进去显示完整简介页。profile 直接写成
+     下面的「多行对象」格式（不要再加引号包成字符串、不要手动转义），
+     这是最不容易出 bug 的写法：换行直接敲回车、引号随便用中文引号。
+   · 只有这几条硬性规则要守（否则会报错）：
+       1) 每段文字用【单引号 ' '】包起来；文字里若本身有英文单引号 '，
+          写成中文引号『』或全角，别让英文单引号提前收尾。
+       2) 换行用 \n（一个反斜杠+n），别敲真的回车在一段文字中间。
+       3) 数组最后一项、对象最后一个字段后面【不要加逗号】。
+       4) stats 六维等级只能填：E D C B A S SS SSS（对标 bench 可填名字/等级）。
+
+   —— 下面这份是可直接复制的空白模板 ——
+   {
+     name:'姓 名',                 // 显示名（中间空格会竖排）
+     en:'ROMAN NAME',             // 英文名（可留空 ''）
+     group:'exorcist',            // 分组：exorcist咒术师 / curse诅咒师 / curses咒灵 / other其他
+     tag:'咒术师',                 // 标签文字（一般跟分组对应）
+     img:'',                      // 立绘图片路径，没有就留空 ''
+     desc:'占位设定。待补充。',     // 卡片副描述
+     profile:{
+       quote:'题词，可写多行，行与行之间用 \\n 隔开',   // 顶部大字题词；没有就留空 ''
+       line:'一句台词',            // 题词下的台词；没有留空 ''
+       info:[                      // 档案表：一行一个 {k:标题, v:内容}
+         {k:'姓名', v:'姓 名'},
+         {k:'身份', v:'…'},
+         {k:'术式', v:'术式名', tech:'术式名'}   // 想让「术式」这行可点进术式页，就加 tech:'术式名'
+       ],
+       story:[                     // 故事正文：一段一句，可写多句
+         '第一段正文。写「术式名」会自动变可点链接，写『名词』会跳设定。',
+         '第二段正文。'
+       ],
+       origin:[                    // 身世：一段一句
+         '身世第一段。',
+         '身世第二段。'
+       ],
+       stats:{ power:'S', control:'SS', eff:'SS', taij:'S', body:'A', talent:'SSS' },
+               // 六维：咒力总量power / 咒力操纵control / 咒力效率eff / 体术taij / 体质body / 天赋talent
+       statsNote:'',               // 能力参数备注；没有留空 ''
+       bench:{ power:'五条', control:'宿傩', eff:'宿傩', taij:'特级', body:'顶尖运动员' },
+               // 对标（雷达图虚线圈）：填对标对象名字或等级；不要就整个删掉这一行
+       adv:['高级技巧1','高级技巧2'],   // 高级技巧标签；没有就写 []
+       techLink:{ name:'术式名', desc:'' }   // 底部「生得术式」入口；没有就整个删掉
+     }
+   }
+   ============================================================ */
+
+const CHARACTERS = [
+  /* ★ 示例：辻 夕映（已改成多行对象格式，照这个样子填其他角色即可） */
+  {name:'辻 夕映', en:'TSUJI YŪBAE', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。', profile:{
+    quote:'“无用功的挣扎、无意义的执念、无所谓的情绪。明知死亡必将到来，却仍在此刻苟延残喘想要活下去——\n“从百万年前存留至今的人类，真是差劲。”',
+    line:'',
+    info:[
+      {k:'姓名', v:'辻 夕映'},
+      {k:'身份', v:'东京都立咒术高专一年级'},
+      {k:'性别', v:'男'},
+      {k:'生年', v:'1984年3月23日'},
+      {k:'等级', v:'一级咒术师'},
+      {k:'术式', v:'万象归一', tech:'万象归一'},
+      {k:'高专入学方式', v:'家世'},
+      {k:'学号', v:'009993'},
+      {k:'压力来源', v:'诅咒、五条'}
+    ],
+    story:[
+      '“说起来，你不觉得我们好像一直在找吃的又一直忘了这个目的吗？”路上，辻突然恍然大悟一般提起这事。',
+      '“我去不早说。”九鬼抽了抽嘴角，似乎对这个“新奇”的发现没什么兴趣。',
+      '“毕竟一直在忙嘛，还没吃上饭就发生了意外什么的。”夏目略带感慨地叹了口气。',
+      '三人沉默了片刻。',
+      '“迟早有一天，我们不会继续这样的循环。”',
+      '“……突然说起这么高深的问题？”',
+      '“那就向着那样的未来好好努力吧。不过，今天中午吃什么？”',
+      '“是啊，哈哈，吃什么？”',
+      '“喂你们两个，怎么刚自己提起来就把话题揭过了！要讨论就认真讨论啊！”',
+      '“九鬼你才是表现得不感兴趣的那个嘛。”',
+      '“我才没有……”',
+      '看着莫名争执起来的二人，辻不由得偷笑了两声。',
+      '嘛，真是不错的今天。',
+      '“你也不许笑！”',
+      '“话说回来啊辻，今天到底吃什么？”',
+      '“嗯，我想想……”'
+    ],
+    origin:[
+      '咒术界御三家之下的第一大家族——辻家的少爷。',
+      '1990年，随着五条悟的降生、诅咒的猖獗以及辻本人术式的觉醒，其名声日益显赫，被承认为“当代最强”。',
+      '然而……'
+    ],
+    stats:{ power:'S', control:'SS', eff:'SS', taij:'S', body:'A', talent:'SSS' },
+    statsNote:'',
+    bench:{ power:'五条', control:'宿傩', eff:'宿傩', taij:'特级', body:'顶尖运动员' },
+    adv:['封闭式领域','术式对象扩张','术式反转','反转术式'],
+    techLink:{ name:'万象归一', desc:'' },
+    hidden:[
+      '辻好像还真没什么隐藏设定。有的设定基本都明说了……那就写一下领悟术式的顺序吧。',
+      '初始持有「万象流转」和「凝骨」。',
+      '暗月事件和末曰打生打死，濒死之际领悟了反转术式以及术式反转「万象化空」。',
+      '翠日事件和赫尔墨斯打生打死，打诅咒师阶段时领悟了领域展开「塑镠翠狱」，人咒嵌合体阶段学会了「弥轮」，与赫尔墨斯同归于尽。',
+      '『存在』濒临消散时被众人唤回，因为这一经历在后来的不久领悟了极之番「薛定谔」。',
+      '咒操和咒效一开始没这么高，也是生死之中涨上来的。'
+    ],
+    creation:[
+      '辻这个角色的诞生极其曲折且离奇。我说辻其实是因为宿夕cp才被正式构想有没有懂的……',
+      '是的就是宿傩和辻，非常诡异。一开始辻其实是我鬼灭oc的咒回pa来着，神圣切割了。'
+    ]
+  }, twin:'yubae_p2'},
+  {name:'回道 回', en:'MAWARIMICHI MEGURU', group:'exorcist', tag:'咒术师', img:'', desc:'咒术总监部调度科总调度官。三级咒术师，术式「理非道」。', profile:{
+    quote:'“啊哈哈，居然又多活了一天，真是奇迹。\n“好……开始今天的工作吧。”',
+    line:'',
+    info:[
+      {k:'姓名', v:'回道 回'},
+      {k:'身份', v:'咒术总监部调度科总调度官'},
+      {k:'性别', v:'男'},
+      {k:'生年', v:'1987年6月13日'},
+      {k:'等级', v:'三级咒术师'},
+      {k:'术式', v:'理非道', tech:'理非道'},
+      {k:'高专入学方式', v:'被推荐'},
+      {k:'学号', v:'000032'},
+      {k:'特长', v:'挨骂、批文件'},
+      {k:'压力来源', v:'诅咒、高层、五条'}
+    ],
+    story:[
+      '“从各方面来说，都比不上之前的那位……”他最近常常能在楼里听见这些话。',
+      '好吧，这也是早有预料的，毕竟他们说的确实没错。辻大人他……',
+      '“你刚才说，之前的哪位？”',
+      '“——啊！我、我什么也没说。”',
+      '他也常常能听见对话被外来人如此终止。',
+      '迟早有一天，他不会再被和自己的前任比较……他不知道他有没有想过这样的未来。',
+      '……至少要守住他留下的遗产。'
+    ],
+    origin:[
+      '天生咒力泄露严重，因此刚出生就命不久矣。普通医院没有检查出病因，父母因此打算将其抛弃时，回道枫野捡走了他。',
+      '他通过仿制咒骸核心，制造出了能辅助原本的咒力核心稳固咒力的“人造咒力核心”，令他顺利生存了下来。枫野随后将其命名为“回道 回”。',
+      '回八岁时，回道枫野因病去世，临死前请求自己的同期夜蛾正道继续抚养回。',
+      '夜蛾正道后来从回“核心间相互协作”的构造中获得灵感，有了制造自主性独立咒骸的想法。'
+    ],
+    stats:{ power:'C', control:'F-', eff:'F-', taij:'B', body:'D', talent:'D' },
+    statsNote:'',
+    bench:{ power:'二级', control:'逸散的咒力能形成咒灵', eff:'你是术师吗？', taij:'二级', body:'体弱多病', talent:'普通人' },
+    adv:['傀儡咒术学'],
+    techLink:{ name:'理非道', desc:'' },
+    hidden:[
+      '理非道本是五条家的家传术式。后来因为某些变故，五条家中一些人离开了五条家，理非道这个术式此后也不再有过记录。',
+      '理非道和无下限差不多，应当搭配六眼。不过六眼对理非道不是必须品，没有六眼也能使用，只是有了六眼就强了不止一档。但回的咒操和咒效实在堪忧，如果没有人造咒力核心的辅助根本无法使用术式。',
+      '回长得其实很像五条悟，但因为气质等种种原因几乎没人发现过。但辻正是发觉的少数人，这导致他对回这张脸观感复杂。',
+      '回因为辻的遗嘱，下定决心要守住这个位置，绝对不能让别人取代。但正因此也被总监部那群烂橘子抓了把柄，以总调换人作为威胁逼迫回配合他们。',
+      '回道的真实战力是弱四级，但总调度官这一职位的硬性要求是四级以上。于是升级评定被辻黑幕，这才成为了三级术师。'
+    ],
+    creation:[
+      '回道回这个角色可以说来的非常离奇了，我感觉没有任何一个人在知道他是怎么来的之后可以绷住的。',
+      '简述一下吧。回本来是我一个原创世界观的角色被拉过来搞咒回pa的，然后经历了一些诡异的奇思妙想之后进行了一个神圣切割，诞生了如今的回道回。',
+      '还是太离奇了……',
+      '原设是真正意义上的半人半咒骸，还是个面瘫。后来因为太扯了所以改成了现在这样。'
+    ]
+  }},
+  {name:'九鬼 莲', en:'KUKI REN', group:'exorcist', tag:'咒术师', img:'', desc:'东京都立咒术高专一年级，一级咒术师，术式「影操术」。经典傲娇吐槽役男二。', profile:{
+    quote:'“什么啊，和那种事情才没有关系。\n“你难道还指望我告诉你真相？别做梦了。”',
+    line:'',
+    info:[
+      {k:'姓名', v:'九鬼 莲'},
+      {k:'身份', v:'东京都立咒术高专一年级'},
+      {k:'性别', v:'男'},
+      {k:'生年', v:'1984年1月23日'},
+      {k:'等级', v:'一级咒术师'},
+      {k:'术式', v:'影操术', tech:'影操术'},
+      {k:'高专入学方式', v:'家世'},
+      {k:'学号', v:'009991'},
+      {k:'压力来源', v:'被比较'}
+    ],
+    story:[
+      '“到这里就够了吧？不是早就说过……”',
+      '还没看见九鬼本人，来找他的辻和夏目就已经远远地听到了他的声音。两人对视一眼，默契地压低了脚步。',
+      '“抱歉，但您应该也很熟悉了，这只是例行确认。”',
+      '“啧。”',
+      '向声源处望去，九鬼正向一个人演示自己的术式，此时恰好结束。',
+      '“那么，我就先告辞了。”那人匆匆记录了些什么，转身离去。',
+      '九鬼还没来得及叹口气，就听见身后被他标记为了“可恶”的声音响起：',
+      '“刚刚那个是禅院家的人吧？难不成你真是什么禅院家主流亡在外的私生子？”',
+      '“怎么可能啊！”他没好气地回答，看向来人——果不其然是辻大少爷，他认识禅院家的人倒也不奇怪。',
+      '“我也觉得没可能。”辻身旁的夏目无比郑重地摇了摇头，九鬼见状正要认可，却听见她说：',
+      '“肯定是‘九鬼家为了崛起在月黑风高之夜悄悄替换了禅院家的少爷’这种剧情才有意思吧！”',
+      '“……听起来不太合理？”',
+      '“我都说了根本没有那种事情啊喂！”'
+    ],
+    origin:[
+      '由于百年前江户时代禅院家和九鬼家之间的某些纠葛，九鬼莲在觉醒术式后的一段时间里常常遭受族人莫名的眼光，生活在“生来就没有满足期望”的环境下。',
+      '这让他急于证明自身的价值，证明自身并非“残次品”抑或是“仿制品”。',
+      '而奇迹般地，有人回应了他的愿望。'
+    ],
+    stats:{ power:'B', control:'A', eff:'B', taij:'A', body:'B', talent:'S' },
+    statsNote:'',
+    bench:{ power:'一级', control:'一级', eff:'二级', taij:'一级', body:'体育生' },
+    adv:['术式对象扩张','极之番'],
+    techLink:{ name:'影操术', desc:'' },
+    hidden:[
+      '好像没什么藏着掖着的……先放着吧。'
+    ],
+    creation:[
+      '九鬼和夏目都是在辻之后出现的，出现是为了给辻当同期，顺便我一开始就想好九鬼和夏目要凑一对了。',
+      '人设没什么变化，一直都是经典傲娇吐槽役男二的定位。不过这个身世背景我倒是想了一会。',
+      '在初稿的构想里九鬼要牺牲来着，现在虽然不是……但也……咳咳。'
+    ]
+  }},
+  {name:'夏目 礼', en:'NATSUME REI', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'辻 华月', en:'TSUJI KAZUKI', group:'exorcist', tag:'咒术师', img:'', desc:'咒术师，二级咒术师，术式「以尽千业」。怀抱“让咒灵不再诞生”的伟大理想。', profile:{
+    quote:'“当然！我想做到古往今来都没有人做到的事情！\n“只是，究竟要怎么做呢……你觉得呢，旭？”',
+    line:'',
+    info:[
+      {k:'姓名', v:'辻 华月'},
+      {k:'身份', v:'咒术师'},
+      {k:'性别', v:'女'},
+      {k:'生年', v:'1972年8月16日'},
+      {k:'卒年', v:'1990年10月20日'},
+      {k:'等级', v:'二级咒术师'},
+      {k:'术式', v:'以尽千业', tech:'以尽千业'},
+      {k:'高专入学方式', v:'家世'},
+      {k:'学号', v:'019882'},
+      {k:'压力来源', v:'未实现的理想'}
+    ],
+    story:[
+      '“嗯，我是说，怎么会这样呢？',
+      '“旭，是你自己说的才对吧。想要得到依托、得到同类什么的？',
+      '“所以，听我的话又怎么样呢。',
+      '“你看，既然你没有能力的话——那就让我、不，‘我们’一起来吧？”'
+    ],
+    origin:[
+      '辻家的术师，能力平平无奇。',
+      '但这样的她却在偶然间诞生了一个可称伟大的理想——“让咒灵不再诞生”。',
+      '但没有方案与途径，这个理想也只能停滞在她心里。',
+      '直到步入高专，她发掘出了自身术式的另一种用法，在“让全人类都能掌控自身咒力”的方面有了某些新想法。',
+      '同时，意外得知了志愿成为辅助监督的七夜旭的术式。',
+      '1989年12月7日后，某种莫名的焦虑与无力感逐步蚕食起辻华月。她认为实力微弱的自己绝对无法单独一人实现这一理想，所以，怎么办呢？',
+      '答案是，她会和他共同肩负起他们共同的责任和义务。',
+      '1990年10月20日，辻华月找上七夜旭，在对方没反应过来的情况下对其完整无误地念出了「誓词」，二人的精神就此融为一体。'
+    ],
+    stats:{ power:'A', control:'B', eff:'B', taij:'B', body:'C', talent:'SS' },
+    statsNote:'',
+    bench:{ power:'特级', control:'二级', eff:'二级', taij:'二级', body:'正常人' },
+    adv:['简易领域','咒术科学？'],
+    techLink:{ name:'以尽千业', desc:'' },
+    creation:[
+      '其实对于辻华月，我一开始还真没打算让她当坏人。当时想的是辻华月因为什么事把自己的身躯托付给七夜旭，然后七夜旭继续辻华月的理想来着。七夜旭对辻华月很痴情什么的，成为赫尔墨斯之后自己什么都忘了就记得辻华月和她的理想。',
+      '不过现在嘛。',
+      '改之后的人设不止一次让我想起隔壁卡门，我也不知道为什么可能因为原设是红瞳高马尾而且气质也……'
+    ],
+    hidden:[
+      '看上去温柔体贴，但实际上却是无比自我中心的存在……好吧这大概也不是隐藏设定了，明眼人都看得出来。',
+      '顺便虽然没人问，不过不论从哪方面来说，我都不认为“赫尔墨斯是辻华月”。硬要说的话辻华月是赫尔墨斯的母亲，七夜旭是赫尔墨斯的父亲吧。',
+      '哦对了你知道吗，九十九由基对于根绝咒灵的研究是因为辻华月的研究开始的。'
+    ]
+  }},
+  {name:'夜蛾 正道', en:'YAGA MASAMICHI', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'回道 枫野', en:'MAWARIMICHI KAEDENO', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'九十九 由基', en:'TSUKUMO YUKI', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'辻 朔优', en:'TSUJI SAKUYU', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'九鬼 澄鹤', en:'KUKI SUMITSURU', group:'exorcist', tag:'咒术师', img:'', desc:'占位设定。待补充。'},
+  {name:'辻 仪间', en:'TSUJI GIMA', group:'exorcist', tag:'咒术师', img:'', desc:'【辻 仪间】占位设定。待补充。', dual:'g64'},
+  {name:'赫尔墨斯', en:'HERMES', group:'curse', tag:'诅咒师', img:'', desc:'欲要创造新世界的诅咒师，特级人咒嵌合体，术式「归降」。旮旯给木大师。', profile:{
+    quote:'“毕竟，人类就是靠着不健康的关系存活的。\n“愧疚感、保护欲、报复心……这些情感，比任何累积都更容易让人心甘情愿地走向你。”',
+    line:'',
+    info:[
+      {k:'自称', v:'赫尔墨斯'},
+      {k:'身份', v:'欲要创造新世界的诅咒师'},
+      {k:'性别', v:'无法定义'},
+      {k:'生年', v:'无法定义'},
+      {k:'卒年', v:'2000年1月31日'},
+      {k:'等级', v:'特级人咒嵌合体'},
+      {k:'术式', v:'归降', tech:'归降'},
+      {k:'压力来源', v:'记性差'}
+    ],
+    story:[
+      '“你为今天的约会准备了很久吧？真是麻烦你了，明明是难得的休息日。”',
+      '“没关系的！”你有些不自然地挠了挠头，“和你在一起的话，就、就……”',
+      '可恶，卡壳了。明明来之前就好好请教过了！',
+      '“就不觉得累？”她见你这样，笑盈盈地接上了话。',
+      '你满脸通红地点了点头。',
+      '“这么害羞可是攻略不了女孩子的哦。”',
+      '那要怎么做嘛！',
+      '她从座位上站起，从背后环抱住你——等等！进展是不是有些快了！虽然、虽然我确实……',
+      '“想获得成果的话，只需要跟着我念就可以哦。',
+      '“来，听好了？”'
+    ],
+    origin:[
+      '如果非要探究“赫尔墨斯”究竟是何时诞生的，确切一点来说，或许是他发觉自己不知道该如何自称的时候吧。',
+      '繁多的名字、记忆与人格混杂于一处，而最终与最初的自我选择了那个并不陌生的名字。'
+    ],
+    stats:{ power:'A', control:'SS', eff:'SS', taij:'SS', body:'B', talent:'SS' },
+    statsNote:'',
+    bench:{ power:'特级', control:'宿傩', eff:'宿傩', taij:'五宿', body:'体育生' },
+    adv:['开放式领域','超级结界术','反转术式','贷款（会精明利用束缚）'],
+    techLink:{ name:'归降', desc:'' },
+    hidden:[
+      '赫尔墨斯曾在双方都不知情的情况下追求过羂索，试图获得羂索所占据的这具身体。果不其然没有成功，但也知晓了羂索的存在。',
+      '高超的结界术是向羂索请教而习得的。'
+    ],
+    creation:[
+      '赫尔墨斯出现的很靠后了。只是因为我想着既然我要认真写祲春秋祸了那我就需要一个反派，所以我写了，然后赫尔墨斯就出现了。',
+      '赫尔墨斯的经历还是我后来才编的，这些我会在辻华月和七夜旭的介绍里详细说。',
+      '还有就是，赫尔墨斯是旮旯给木大师……这个真的是塑造方向之一，为了完成让目标心甘情愿地念出誓词这个条件就需要先攻略别人才行。'
+    ]
+  }},
+  {name:'伊德里斯', en:'IDRIS', group:'curse', tag:'诅咒师', img:'', desc:'【伊德里斯】占位设定。待补充。', dual:'g64'},
+  {name:'两面宿傩', en:'RYŌMEN SUKUNA', group:'curse', tag:'诅咒师', img:'', desc:'占位设定。待补充。'},
+  {name:'池上 晴和', en:'IKEGAMI HARUKAZU', group:'curse', tag:'诅咒师', img:'', desc:'占位设定。待补充。'},
+  {name:'渡边 奏', en:'WATANABE KANADE', group:'curse', tag:'诅咒师', img:'', desc:'占位设定。待补充。'},
+  {name:'荒井 素胤', en:'ARAI MOTOTANE', group:'curse', tag:'诅咒师', img:'', desc:'占位设定。待补充。'},
+  {name:'无明院 行久', en:'MUMYŌIN YUKIHISA', group:'curse', tag:'诅咒师', img:'', desc:'占位设定。待补充。'},
+  {name:'酒吞童子', en:'SHUTEN-DŌJI', group:'curses', tag:'咒灵', img:'', desc:'占位设定。待补充。'},
+  {name:'时矜', en:'TOKIKYŌ', group:'curses', tag:'咒灵', img:'', desc:'占位设定。待补充。'},
+  {name:'末曰', en:'SUEWAKU', group:'curses', tag:'咒灵', img:'', desc:'占位设定。待补充。'},
+  {name:'旧死新生', en:'KYŪSHI SHINSEI', group:'curses', tag:'咒灵', img:'', desc:'占位设定。待补充。'},
+  {name:'赤朽叶', en:'AKAKUCHIBA', group:'curses', tag:'咒灵', img:'', desc:'占位设定。待补充。'},
+  {name:'夏目 清仪', en:'NATSUME KIYONORI', group:'other', tag:'其他', img:'', desc:'占位设定。待补充。'},
+  {name:'林野 游月', en:'HAYASHINO YUZUKI', group:'other', tag:'其他', img:'', desc:'占位设定。待补充。'},
+  {name:'七夜 旭', en:'NANAYA AKIRA', group:'other', tag:'其他', img:'', desc:'京都府立咒术高专三年级，不入评级，术式「归降」。志愿成为辅助监督，却被辻华月念出誓词、精神融为一体的牺牲者。', profile:{
+    quote:'“使命和责任之类的负担，请另寻高明吧。\n“……我肯定会搞砸的。”',
+    line:'',
+    info:[
+      {k:'姓名', v:'七夜 旭'},
+      {k:'身份', v:'京都府立咒术高专三年级'},
+      {k:'性别', v:'男'},
+      {k:'生年', v:'1973年1月31日'},
+      {k:'卒年', v:'1990年10月20日'},
+      {k:'等级', v:'不入评级'},
+      {k:'术式', v:'归降', tech:'归降'},
+      {k:'高专入学方式', v:'被招募'},
+      {k:'学号', v:'019884'},
+      {k:'压力来源', v:'必须要做到的事情'}
+    ],
+    story:[
+      '我时常会想，“我是不是被诅咒了？”但又有谁会花费这些力气来诅咒我呢，所以，只是我自己过于平庸而已。',
+      '或许是小说看多了，总要期望着神秘力量的觉醒、神明大人的眷顾、自我极限行突破——啊，然而并没有。',
+      '……真是辜负了这么帅气的名字。'
+    ],
+    origin:[
+      '出身于非术师家庭，因为看得见咒灵而被某位辅助监督觉察，确认后告知了相关知识。',
+      '各方面的天赋都平平无奇，因此常常期望接下来在咒术界的生活能够带来转机，但术式觉醒后就放弃了。',
+      '入学高专后选择志愿成为辅助监督，直到遇见了辻华月。她很巧妙地走进了七夜旭的内心，让他将自己的一切毫无保留地告诉了华月。',
+      '后来七夜有意与华月进一步发展关系，不料却被华月触发了术式，莫名殒命。'
+    ],
+    stats:{ power:'C', control:'D', eff:'C', taij:'C', body:'C', talent:'B' },
+    statsNote:'',
+    bench:{ power:'三级', control:'四级', eff:'三级', taij:'三级', body:'正常人' },
+    adv:['无'],
+    techLink:{ name:'归降', desc:'' },
+    creation:[
+      '就像我在华月那里最后说的，最初的设想里七夜才是赫尔墨斯更偏的那一个。不过后来也不知道什么时候这个设定被我改了，我们七夜成纯术式工具人了。',
+      '那没办法，归降真好用。谁让你告诉华月的。还有华月也是太坏了！'
+    ],
+    hidden:[
+      '七夜旭还真没什么隐藏设定……好吧其实可能是我没怎么想过他。大概是纯良闷骚中二少年。',
+      '等我想到了再说。'
+    ]
+  }},
+  {name:'池上 绘帆', en:'IKEGAMI EHO', group:'other', tag:'其他', img:'', desc:'占位设定。待补充。'},
+  {name:'九折 晦', en:'TSUZURAORI MISOKA', group:'other', tag:'其他', img:'', desc:'占位设定。待补充。'},
+  {name:'五条 悟', en:'GOJŌ SATORU', group:'other', tag:'其他', img:'', desc:'占位设定。待补充。'}
+
+];
+/* group 可写多个，用逗号分隔；咒术师 / 诅咒师 / 咒灵 / 其他 */
+
+/* ===== 术式 / 设定 / 年表 占位条目（自行替换） ===== */
+const TECH=[
+  /* 顺序：万象归一 · 影操术 · 直灵咒法 · 归降 · 以尽千业 · 理非道
+     body 内以 \n 分段；以 N| 开头的段落渲染为灰色小字（作者吐槽，与正文区分） */
+  {name:'万象归一', en:'BANSHŌ ITSUKI', tag:'转换·连结',
+   body:''},
+
+  {name:'影操术', en:'EISŌJUTSU', tag:'操纵·阴影',
+   body:'生得术式·「影操术」\n从字面意思理解，即“操纵阴影的术式”。然而并不是只有“影子”才叫做阴影。\n进攻方式依靠术师的想象力，此外还可用作侦察、防御等。\n\n术式顺转·「惭形」\n为阴影追加实体，并受术者操纵。操纵面积越大则需要的咒力越多、对咒力控制精细的要求也越高。\n\n术式顺转·「迟晦」\n为阴影追加感知力，在一定范围内接收四周的信息并反馈给术师。\n\n术式顺转·「拓迹」\n为阴影追加定义。常规用法是，只要某人在术师面前亲口承认某人或某事是他的“阴影”，就可以操纵其扰乱此人的心神。\n\n极之番·「晷」\n操纵“燃烧自身生命的光辉照射某物所投下的阴影”。因此，可以通过自由定义“某物”达到自由定义“阴影”、操纵特定“阴影”的效果。例如，定义“某物”为“死亡”，即可操纵“死亡的阴影”短暂离开。本质上是一种『束缚』。\n\nN|关于「拓迹」和「晷」的用法应该会有些争议，好吧虽然我的热度不支持我有争议但总之我还是讲一下。\nN|是的，咒回里确实没有概念级别的术式，将诸如“心理阴影”等概念视为可操纵的阴影也属实有些抽象。但是我要说但是了！这一切我都可以强行解释一下！\nN|首先我们知道，“术式即世界”。在不同的术式里，同一事件很可能会有不同的认知。而「拓迹」中，当敌人说出“XXX是困扰了我两年的阴影”就可以象征认同了影操术的世界，阴影的定义才能因此产生作用——当然只对这个人产生作用。\nN|其次就是「晷」这个更抽象的。不过这个可以用束缚解释，以生命为代价的束缚威力大点正常，大概。'},
+
+  {name:'直灵咒法', en:'CHOKUREI JUHŌ', tag:'灵魂·预知',
+   body:'生得术式·「直灵咒法」\n顾名思义，是与灵魂方面有关的术式。\n在该术式中，灵魂的行动是先于身体的，身体则跟随着灵魂运动的轨迹跟随上来。相互之间的灵魂不可视也无法交互。\n人类的血肉之躯能够遮蔽灵魂移动的路线，但咒灵的身体由咒力构成，无法形成完全的遮挡。所以对于咒灵的行径，能够做到提前半秒左右的预知效果。\n\n术式顺转·「共结」\n与指定对象的灵魂建立联系，半径十米内可达成意念沟通的效果。实际上是基于灵魂的动作先于肉体的规则，让灵魂与灵魂间能够在极短的瞬间内产生并完成交互，完成告知与接收的动作。\n同时建立联系的对象对敌人造成伤害的一小部分会算作术师造成的伤害。\n\n术式顺转·「止逝」\n造成伤害后短暂干扰敌人身躯与灵魂的联系，使其无法自如行动。干扰强度视伤害程度与灵魂强弱而决定。如伤害高灵魂弱，可以直接攻击到灵魂。\n\n术式顺转·「审鉴」\n专门应用于看清灵魂的术式。可以分辨咒灵的不同种类，人类和咒灵当下的情绪和粗略想法及想要做出的行动。'},
+
+  {name:'归降', en:'KIKŌ', tag:'融合·誓约',
+   body:'生得术式·「归降」\n能够与他人结为一体的术式。\n目标必须在意识清醒的情况下完全自愿地完整念出「誓词」。完成后，原主意识将与赫尔墨斯融为一体，身躯也受其掌控，称之为“归降体”。\n“归降体”只能是生物，不能是咒灵。\n赫尔墨斯最多持有五个归降体。如果想要归降新的存在，需要先舍弃一个归降体。被抛弃的归降体将成为无意识的植物人。\n归降体死亡或被舍弃，该归降体的记忆与情感会加速逝去——但性格、习惯的渗透是永久的。\n赫尔墨斯若刻意记下了某段记忆，即便与归降体间的连接断开，这段记忆仍在。\n全歼五个归降体或直接消灭其灵魂／存在，为赫尔墨斯的死亡条件。\n\n「誓词」\n我们将共同肩负起我们共同的责任和义务：无论顺境还是逆境，无论富有还是贫穷，无论健康还是疾病，无论青春还是年老，我们都风雨同舟，患难与共，同甘共苦，成为终生的彼此。\n\n领域展开·「绛素寝骸」\n开放式领域，无必杀，无物理攻击手段。\n使领域内所有人的意识与赫尔墨斯逐步交融，同时增强其对赫尔墨斯的信赖，直至成为归降体。'},
+
+  {name:'以尽千业', en:'IJIN SENGŌ', tag:'窃取·功业',
+   body:'生得术式·「以尽千业」\n「关于太阳之功业，我言尽于此。」\n能够窃取别人的“业”，或者说“存在”，又或者说“流向此人的情绪和咒力”——多多少少都有一点，并从中感受到某些想法。\n用『连结』来解释——即偷取『连结』。偷取的基本上都是“和他人的连结”。\n窃取的前提是自己和被窃取的存在间有连结，但连结强度不影响成功与否，发动则必定成功。\n\n被窃取的部分将会实体化，表现为一个透明立方体，称作「功」。\n服用后自己将获得施以连结的人对连结主人的看法。用一个极端案例解释：某人的『连结』被伊德里斯完全窃取，伊德里斯吞下后，在别人眼中就会成为这个人。但对他本人的自我认知没有影响。\n\n吞服「功」后，其中的『连结』会为了维持别人对伊德里斯的这种看法而被消耗，消耗完毕后看法恢复正常。\n「功」可以在没消耗完之前自行取出。可以同一时刻吞多个「功」，但如果同时吞服的「功」的主人之间互有连结则会自我消耗。\n此处“『连结』被消耗”的含义为『连结』被归还给原主。\n\n在战斗方面，「功」是受术师操纵的实体，摧毁难度视被窃取的『连结』的多少。可自由放大缩小或改变形状，也会因此影响摧毁难度。\n另外，也可以将「功」当咒力炮用——朝其中注入咒力后，其中蕴藏的咒力可全部向指定方向发射。具体威力则要看具体的「功」。\n\n关于辻华月研究出的创新用法：\n利用术式收集众人对于某人的各种负面情绪和『连结』并转化为「功」，随后将此人濒死时逸散的灵魂用其捕获、与其结合，最终形成类似于过咒怨灵的“组合式怨灵”。\n经过「功」巩固后的灵魂（“组合式怨灵”）尽管不再纯净，但仍会被视作完整的灵魂从而落回身体。由于灵魂能影响肉体，所以有着怨灵部分的灵魂也会导致肉体的异变。\n理想状态是异变出拥有理智且能够控制咒力的人咒嵌合体，但实验结果往往是失败的。\n失败产物即“黑粉”，是人咒嵌合体崩溃后的遗骸。\n“黑粉”从功能上来说可视作一次性术式，向其中注入咒力以使用。术式为黑粉所属的人咒嵌合体觉醒的术式。\n在诅咒师市场很畅销，后来赫尔墨斯靠它们赚得盆满钵满。'},
+
+  {name:'理非道', en:'RIHIDŌ', tag:'观测·流向',
+   body:'生得术式·「理非道」\n通过对『流向』的观察以预测未来、追溯痕迹、发起诅咒的术式。\n需要对咒力有极高级别的操纵精度和效率，如没有，那你就完蛋啦。\n\n术式顺转·「拟合」\n观测『流向』，以此预测敌人的下一步动作、咒灵将要诞生的位置、各类事件的吉凶等等。\n\n术式顺转·「反演」\n观测『流向』，以此重建敌人的去向、此前发生过的事件等等。\n\n术式顺转·「映射」\n影响『流向』，令“咒力的意图”混乱，干涉特定人物或事件。\n\n『流向』\n可理解为“咒力的意图”。咒力“要凝聚成咒灵”、“要配合术师完成术式”、“要避开即将到来的攻击”之类，即『流向』。\n『流向』分为“细分项”和“总趋势”，上述举例属于“细分项”。就好比一整个学校的学生各自有各自要做的不同的家庭作业，这是“细分项”。但某天他们都要迎接相同的期末考试，这是“总趋势”。咒力在处理当下状况的时候，也会在冥冥之中缓慢推进“总趋势”的进展。因此，术师得以知晓未来将要发生的大事件。\n至于咒力如何知晓“总趋势”，或许就像违反了『束缚』的存在会遭受惩罚一样，是某种贯穿了天与地的意志吧。\n\nN|顺便，如果五条那种六眼持有者拿到这个术式可以发挥出术式的上限，「拟合」能玩成人生重开模拟器。「映射」更是直接逆天改命。\nN|我介绍的好像很简短很平庸是因为回太区了，百分之十的威力都做不到啊。'},
+];
+/* brief：你给的粗略介绍，仅作为数据内参考，不在页面任何位置直接显示；
+   body：详情页正文，留空即显示“（具体内容待编。）”占位，等你自己逐条编写 */
+const SETTINGS=[
+  /* ── 咒灵·术式 ── */
+  {name:'规则类咒灵', en:'RULE-BASED CURSE', cat:'curse', tag:'咒灵·分类', brief:'大多数是需要在「幻境」中找到特定方式进行祓除的咒灵', body:''},
+  {name:'幻境', en:'GENKYŌ', cat:'curse', tag:'领域·机制', brief:'多数规则类咒灵的机制，本质是搭载规则的生得领域', body:''},
+  {name:'组合式怨灵', en:'COMPOSITE ONRYŌ', cat:'curse', tag:'术式·产物', brief:'利用「以尽千业」采取某种非自然方式而形成的类似于过咒怨灵的“组合式怨灵”。', body:''},
+  {name:'人咒嵌合体', en:'JINJU KESSEITAI', cat:'curse', tag:'实验·产物', brief:'理想状态是拥有理智且能够控制咒力的，但实验结果往往是失败的。', body:''},
+  {name:'黑粉', en:'KOKUFUN', cat:'curse', tag:'遗骸·流通物', brief:'失败产物即“黑粉”，是人咒嵌合体崩溃后的遗骸。', body:''},
+  {name:'半人半咒骸', en:'HANJIN HANJUKAI', cat:'curse', tag:'分类·存疑', brief:'严格来说并非如此，见对回道回的介绍', body:''},
+  /* ── 家族·集团 ── */
+  {name:'辻家', en:'TSUJI-KE', cat:'org', tag:'家族', brief:'御三家之下的第一家族', body:''},
+  {name:'九鬼家', en:'KUKI-KE', cat:'org', tag:'家族', brief:'普通小家族，祖上和禅院家有某种纠葛', body:''},
+  {name:'夏目集团', en:'NATSUME GROUP', cat:'org', tag:'产业型集团', brief:'表面上是普通的产业型集团，暗地里和Nun有染', body:''},
+  {name:'Alef', en:'ALEF', cat:'org', tag:'诅咒师集团', brief:'五大诅咒师集团之一', body:''},
+  {name:'Dalet', en:'DALET', cat:'org', tag:'诅咒师集团', brief:'五大诅咒师集团之一', body:''},
+  {name:'Nun', en:'NUN', cat:'org', tag:'诅咒师集团', brief:'五大诅咒师集团之一', body:''},
+  {name:'Qof', en:'QOF', cat:'org', tag:'诅咒师集团', brief:'五大诅咒师集团之一', body:''},
+  {name:'Resh', en:'RESH', cat:'org', tag:'诅咒师集团', brief:'五大诅咒师集团之一', body:''},
+  /* ── 咒术界·制度 ── */
+  {name:'当代/前代最强', en:'THE STRONGEST', cat:'sys', tag:'称号·政治符号', brief:'为了应对“最强”降世带来的恐惧，需要一个能与神子“并肩”的象征', body:''},
+  {name:'学籍番号', en:'GAKUSEKI BANGŌ', cat:'sys', tag:'制度', brief:'过于疑惑学号到底是怎么算的所以自己造了机制', body:''},
+  {name:'咒术总监部调度科', en:'CHŌDOKA', cat:'sys', tag:'部门', brief:'工作内容为文书整理、任务报告的审查、咒力活跃情况的观测等', body:''},
+  {name:'总调度官', en:'SŌCHŌDOKAN', cat:'sys', tag:'职位', brief:'2002.4.28为辻而设立，事很多的职位', body:''},
+  {name:'高层', en:'KŌSŌ', cat:'sys', tag:'权力机构', brief:'由于晚星事件中辻夕映意外消亡造成的权力真空，新一批高层趁此机会取代了旧一批高层', body:''},
+  {name:'禁鸣通告', en:'KINMEI TSŪKOKU', cat:'sys', tag:'命令', brief:'新高层出于维护自身利益需要颁布的命令：销毁所有有关「辻夕映」「诅咒的春天」的文件，禁止有关人员提起相关信息', body:''}
+];
+/* 设定分组小标题 */
+const SETTING_CATS={curse:'咒灵 · 术式', org:'家族 · 集团', sys:'咒术界 · 制度'};
+/* 年表：year 年代（轴左侧框内） / name 事件名（右侧） / desc 详情页正文（可先留占位） / era 可选，时代划分小标题 */
+/* 年表数据
+   正式事件：{year:'年代', name:'事件名', era:'时代小标题(可选)', desc:'详情页正文(可选)' }
+   小  节  点：{year:'年代', name:'备注名', minor:true}   ← 只显示小圆点，不进详情页 */
+const CHRON=[
+  /* ══ 旧时昔日 ══ */
+  {year:'8世纪后期~12世纪后期', name:'平安盛世', era:'旧时昔日', en:'HEIAN',
+   desc:'平安时代是咒术的全盛期。御三家起势，诅咒之王两面宿傩降世，在后世“大有作为”的羂索、天元同样是在这一时代出生，“规则类咒灵”也昙花一现般出没。'},
+  {year:'12世纪中期', name:'辻家形成', minor:true},
+  {year:'14世纪后期', name:'九鬼家形成', minor:true},
+  {year:'17世纪中期', name:'影的朝向', en:'KAGE NO MUKI',
+   desc:'江户时代，一位被禅院家抛弃的“普通人少爷”逃出后被九鬼家收留，改姓九鬼并与九鬼家术师成婚。\n其后代觉醒了禅院家的十种影法术；禅院家随后施压要人，最后那位十种影法术持有者被带回、其父被迫绝育。'},
+  {year:'17世纪后期', name:'御前比试', en:'GOZEN JUTSUGI',
+   desc:'江户时代，禅院家与五条家的家主，在一场御前比试上“打出了真火”，同归于尽。\n不仅是那位禅院家主有着珍贵的“十种影法术”，五条家主更是有着千年难遇的“六眼”加“无下限”。\n两方均是损失惨重，关系从此变得剑拔弩张起来。'},
+  {year:'1972', name:'夏目光学制作所成立', minor:true},
+  {year:'1972.8.16', name:'辻华月出生', minor:true},
+  {year:'1973.1.31', name:'七夜旭出生', minor:true},
+  {year:'1974', name:'夏目清仪同诅咒师订立雇佣合同', minor:true},
+  {year:'1982', name:'“夏目集团”被熟知', minor:true},
+  {year:'1983.9.19', name:'夏目礼出生', minor:true},
+  {year:'1984.1.23', name:'九鬼莲出生', minor:true},
+  {year:'1984.3.23', name:'辻夕映出生', minor:true},
+  {year:'1986.4', name:'回道枫野与夜蛾正道入学', minor:true},
+  {year:'1987.2.7', name:'辻仪间出生', minor:true},
+  {year:'1987.6.13', name:'回道回出生', minor:true},
+  {year:'1987.6.13', name:'停学处分', en:'SUSPENSION',
+   desc:'回道枫野和夜蛾正道的术式同为傀儡操术，但回道枫野的研究方向更加“危险”，他关注的重点在于“能否改造人类”的方面。\n1987年6月13日，札幌。回道在医院捡到了一个被遗弃的婴儿。他因为天生咒力泄露严重，不久便要夭折。回道将其带回，并亲手进行了有限的改造——加装能够辅助其控制咒力的人造咒力核心。\n此事传开后，回道受到了停学处分。正好不想继续待在高专，便带着被他命名为“回”的孩子浪迹天涯而去，成为了自由术师。'},
+  {year:'1988.4', name:'辻华月与七夜旭入学', minor:true},
+  /* ══ 五时天 ══ */
+  {year:'1988.7', name:'辻华月与七夜旭受招募给夏目礼讲课', era:'五时天', minor:true},
+  {year:'1989.12.7', name:'五条悟降生', en:'GOJO SATORU',
+   desc:'你是神子、是命定的救世主、或打破均衡的罪人。\n这个时代以你命名，未来亦由你亲手埋葬。'},
+  {year:'1990.12.24', name:'辻夕映接受高层的炒作委托', minor:true},
+  /* ══ 祲春 ══ */
+  {year:'1990', name:'诅咒的春天·起始', era:'祲春', en:'THE SPRING BEGINS',
+   desc:'泡沫经济的破裂与五条悟的降生，造就了当下。\n尽管烈度不比千年前的平安，但也已经是自那之后最大的“咒术盛世”。\n生活于此的人们，必要承受所谓“灭世的洪流”。\n但好在……'},
+  {year:'1990', name:'诅咒活跃度大幅提升', minor:true},
+  {year:'1990.10.20', name:'一心多体', en:'ISSHIN TAI',
+   desc:'长久以来，辻华月都在寻找让咒灵不再诞生的方法，并在“让全人类学会掌控咒力”这一路径上取得了进展。\n五条悟降生后，辻华月出于对强者的畏惧，选择了弱者的方法进行规避——抱团。\n1990年10月20日，辻华月与七夜旭二人的精神融为一体。'},
+  {year:'1991.1.16', name:'“辻华月”向夏目清仪辞职', minor:true},
+  {year:'1991.2.2', name:'九鬼澄鹤受到招募', minor:true},
+  {year:'1993', name:'红珠纷争·起始', en:'KŌJU FUNSŌ',
+   desc:'谁知道这场纷争为何而起？谁知道那枚红珠握于谁手？无关紧要，只顾眼前的混乱吧。\n不管你愿不愿意，时代的洪流将会冲击所有人——不明白这个道理的诅咒师们也早晚会明白的。'},
+  {year:'1993.2.12', name:'夏目礼同九鬼莲建立联系', minor:true},
+  {year:'1993.3.1', name:'黑粉流入诅咒师市场、赫尔墨斯名声初显', minor:true},
+  {year:'1993.4.6', name:'Nun在夏目清仪的资助下成立', minor:true},
+  {year:'1994.3.9', name:'回道枫野被诅咒师咒杀、夜蛾正道收养回道回', minor:true},
+  {year:'1996.11.4', name:'九鬼澄鹤被暗中咒杀', minor:true},
+  {year:'1996', name:'红珠纷争·结束', en:'KŌJU FUNSŌ — END',
+   desc:'二十二个诅咒师集团先后建立又先后覆灭，这场兼并战争也终于完结。\n总而言之，让我们恭喜赢家们——Alef、Dalet、Nun、Qof、Resh。\n只是时至今日也无人知晓以希伯来文字母命名集团究竟是谁带起来的风气。'},
+  {year:'1997.5.19', name:'《电子表里的幽灵》出版', minor:true},
+  {year:'1999.4', name:'辻夕映、九鬼莲、夏目礼入学', minor:true},
+  {year:'1999.4.5', name:'赫尔墨斯的研究被发现', minor:true},
+  {year:'1999.4.17', name:'酒吞童子及其手下日益活跃', minor:true},
+  {year:'1999.7.23', name:'我追随着', en:'I FOLLOW',
+   desc:'辻夕映等人跟随着黑粉的线索潜入诅咒师市场，试图找到赫尔墨斯。\n途中，辻夕映发现家弟辻仪间似乎是意外来到了此处，便带着他离开这里，告诫他别随便乱跑。\n然而辻夕映不知道的是，辻仪间在此处遇见了赫尔墨斯，被其传授了一些……此时尚不为人知的秘密。'},
+  {year:'1999.12.31~2000.1.1', name:'暗月事件', en:'DARKMOON INCIDENT',
+   desc:'1999年，12月31日。以年间在各处流转的“1999年世界末日”的说法为基础，数以万计的咒灵在这一天集中爆发。\n由于言论广为流传，总监部此前便预料到了这一天的乱象。不仅召回了一级咒术师九十九由基，也通过引导舆论使得民众认为末日会首先降临在京都，并对京都的居民进行了疏散。此外，对京都布下了精度极高的结界，确保咒灵不会向外逃逸。\n得益于上述措施，最初的灾难未得到扩张。大部分咒术师被投入诅咒源源不断产生的京都，小部分追缉或招募在外作乱的诅咒师。局势暂时得到控制。\n然而，零点，大江山。汇聚了盘踞于此的怨念、与外界对“世界末日”的恐惧——“特级咒灵 末曰”诞生于此。与此同时，咒术们多次追踪无果的“特级咒灵 酒吞童子”现身。\n（记录删除）\n“末曰”最终被“辻夕映”、“九十九由基”祓除。“酒吞童子”则被“九鬼莲”、“夏目礼”等人祓除，“暗月事件”历经26小时53分，于2000年1月1日上午2点47分结束。'},
+  {year:'2000.1.31~2000.2.1', name:'翠日事件', en:'SUIJITSU INCIDENT',
+   desc:'赫尔墨斯欲要创造崭新的世纪，为此势必有所牺牲……\n他计划“借由天元结界对日本的笼罩，利用时代特性凝聚出全日本人类各自的咒灵再将其作为灵魂重新塞回他们体内，使肉体受灵魂的影响而改变，从而让他们成为能够自主控制咒力的人咒嵌合体以此终结诅咒的时代”，却从未考虑过失败的概率……不，或许思考过了吧。“无关紧要”，或许会这么回答。\n（记录删除）\n（记录删除）\n（记录删除）\n“特级人咒嵌合体 赫尔墨斯”被“一级咒术师 辻夕映”祓除。日本境内人类的“灭亡危机”解除。本次事件中，“九鬼莲”与“夏目礼”（记录删除）。'},
+  /* ══ 秋祸 ══ */
+  {year:'2002.4', name:'辻仪间入学', era:'秋祸', minor:true},
+  {year:'2002.4.28', name:'辻夕映被任命为总调度官', minor:true},
+  {year:'2003.4', name:'回道回入学', minor:true},
+  {year:'2003.5.17', name:'回道回被任命为副调度官', minor:true},
+  {year:'2004.6', name:'祲春完结', en:'THE SPRING ENDS',
+   desc:'五大诅咒师集团被逐步击破，无力的残党也再无站起的机会。规则类咒灵不再出现，咒灵目击率显著下降。\n一切似乎都在稳中向好——诅咒的春天，终于结束了。'},
+  {year:'2005.2.23', name:'晚星事件', en:'EVENING STAR',
+   desc:'或许谁也没有想到这个时代是这样随意地落幕的。\n2005年2月23日，从“对咒灵的诞生永无止境的绝望”中诞生的“四级规则咒灵 旧死新生”，其术式令咒灵总量无法减少，祓除一只就会有另一只诞生。\n（数据删除）\n辻夕映消散于世，此外无特别影响。在辻遗书的指示下，“总调度官”由“回道 回”接任。'},
+  {year:'2005.2.26', name:'政变', en:'COUP D\'ÉTAT',
+   desc:'2002年，原高层将各项大小事全权交由辻管理，自己则退居幕后负责重大事项的民主决策。\n但晚星事件发生后，真正意义上的权力真空期给了他们机会。蓄谋已久的烂橘子们趁着所有人都还没反应过来，靠夺权成为了高层。\n迫于辻的声望，遗书中关于“新任总调度官”的安排他们不得不遵守。但与此同时，“禁鸣通告”的颁布也在一日日弱化那人的存在。'},
+  {year:'2005.4', name:'五条悟入学', minor:true},
+  {year:'2005.4~2005.6', name:'云空事件', en:'UNKŪ INCIDENT',
+   desc:'被埋葬的往日与它可悲的追随者总该被肃清。\n2005年4月初，诅咒师伊德里斯横空出世，意图继承赫尔墨斯的理想。经总调度官回道回为期近三个月的调查，最终在2005年6月下旬派遣五条悟当场逮捕了伊德里斯，囚禁在调度科地下。\n本场事件中，受害者共计五十四人。包括三十五名非术师，九名辅助监督，六名三级术师，三名二级术师，一名一级术师。'}
+];
+
+/* ===== 角色筛选与渲染 ===== */
+const grid=document.getElementById('grid'), emptyTip=document.getElementById('empty');
+let curGroup='all', lastCharList=[];
+function visibleChars(g){
+  const gs=c=>(c.group||'').split(',').map(x=>x.trim());
+  if(g==='curses') return CHARACTERS.filter(c=>gs(c).includes('curses'));       /* 咒灵 */
+  if(g==='curse')  return CHARACTERS.filter(c=>gs(c).includes('curse')&&!gs(c).includes('curses')); /* 诅咒师（不含咒灵） */
+  if(g==='all')    return CHARACTERS.filter(c=>{const a=gs(c);return a.includes('exorcist')||a.includes('curse')||a.includes('curses')||a.includes('other');});
+  return CHARACTERS.filter(c=>gs(c).includes(g));
+}
+function facOfChar(c){
+  const raw=c.group||'';
+  if(raw==='g64'){ const t=c.tag||''; if(/诅|詛/.test(t))return 'curse'; if(/咒灵|咒靈/.test(t))return 'curses'; return 'exorcist'; }
+  const ga=raw.split(',').map(x=>x.trim());
+  if(ga.includes('exorcist')) return 'exorcist';
+  if(ga.includes('curse')&&!ga.includes('curses')) return 'curse';
+  if(ga.includes('curses')) return 'curses';
+  if(ga.includes('other')) return 'other';
+  const t=c.tag||''; if(/诅|詛/.test(t))return 'curse'; if(/咒灵|咒靈/.test(t))return 'curses'; if(/咒术|咒術/.test(t))return 'exorcist';
+  return 'other';
+}
+var facAnimating=false;
+function facColorVar(g){
+  if(g==='exorcist')return 'var(--fac-exorcist)';
+  if(g==='curse')return 'var(--fac-curse)';
+  if(g==='curses')return 'var(--fac-curses)';
+  if(g==='other')return 'var(--fac-other)';
+  return '';
+}
+function render(g, prevColor){
+  curGroup=g; lastCharList=visibleChars(g);
+  grid.innerHTML=''; emptyTip.style.display='none';
+  lastCharList.forEach((c,i)=>{
+    const card=document.createElement('div'); card.className='card';
+    const fac=facOfChar(c);
+    card.style.animationDelay=(i*55)+'ms';
+    card.innerHTML=(c.img?`<img class="card-img" src="${c.img}" alt="">`:'<div class="card-ph"><span></span></div>')+
+      `<div class="card-info"><div class="name-en fac-${fac}" data-fac="${fac}">${c.en}</div><div class="name-jp fac-${fac}" data-fac="${fac}">${c.name}</div></div>`;
+    card.addEventListener('click',()=>{ if(c.dual==='g64'){ g64FromCard(curGroup, c); } else { openDetail(c, lastCharList, c.name); } });
+    grid.appendChild(card);
+    if(prevColor){
+      [card.querySelector('.name-jp'),card.querySelector('.name-en')].forEach(function(nm){
+        if(!nm)return;
+        nm.style.transition='color 1.1s ease, text-shadow 1.1s ease';
+        nm.style.setProperty('color', prevColor, 'important');
+      });
+    }
+  });
+  if(!grid.children.length){ emptyTip.style.display='block'; return; }
+  if(prevColor){
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      grid.querySelectorAll('.card .name-jp, .card .name-en').forEach(function(nm){
+        nm.style.setProperty('color','');
+        nm.style.transition='';
+      });
+    });});
+  }
+}
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.filter-btn'); if(!b) return;
+  const newGroup=b.dataset.group;
+  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  if(newGroup===curGroup){ if(typeof window.__g64reset==='function') window.__g64reset(); return; }
+  const startColor=facColorVar(curGroup)||'rgba(255,255,255,.9)';
+  const cards=grid.querySelectorAll('.card');
+  if(cards.length && !facAnimating){
+    facAnimating=true;
+    cards.forEach(function(c,idx){ c.classList.add('fac-out'); c.style.animationDelay=(idx*30)+'ms'; });
+    setTimeout(function(){
+      render(newGroup, startColor);
+      facAnimating=false;
+      if(typeof window.__g64reset==='function') window.__g64reset();
+    }, 300);
+  } else {
+    render(newGroup, startColor);
+    if(typeof window.__g64reset==='function') window.__g64reset();
+  }
+});
+/* 渲染占位列表 */
+function renderList(elId, arr, backHash){
+  const el=document.getElementById(elId); if(!el) return;
+  el.innerHTML='';
+  arr.forEach((it)=>{
+    const row=document.createElement('div'); row.className='list-item';
+    row.innerHTML=`<div class="li-t">${it.name}</div><div class="li-s">${it.brief||it.tag||''}</div>`;
+    row.addEventListener('click',()=>{ openDetail(it, arr, it.name, backHash); try{ scrollTop(); }catch(e){} try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){} }); el.appendChild(row);
+  });
+}
+/* 设定页：按 cat 分组渲染，条目显示 名称 + 简介 + 基础标签 */
+function renderSettings(elId, arr, backHash, cats){
+  const el=document.getElementById(elId); if(!el) return;
+  el.innerHTML='';
+  const order=Object.keys(cats);
+  order.forEach(cat=>{
+    const items=arr.filter(it=>it.cat===cat); if(!items.length) return;
+    const h=document.createElement('div'); h.className='set-group'; h.textContent=cats[cat]; el.appendChild(h);
+    items.forEach(it=>{
+      const row=document.createElement('div'); row.className='list-item';
+      /* 简介(brief)只作为数据内参考，不在卡片上显示；卡片仅显示 名称 + 标签 */
+      row.innerHTML=`<div class="li-t">${it.name}</div><div class="li-tag">${it.tag||''}</div>`;
+      row.addEventListener('click',()=>{ openDetail(it, arr, it.name, backHash); try{ scrollTop(); }catch(e){} try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){} }); el.appendChild(row);
+    });
+  });
+}
+
+/* 渲染年表时间轴：只有年代 + 事件名，点按进独立详情页 */
+/* ① 给每条事件补全它“所属的章节”(era)：从最近一次标注了 era 的事件向后延续 */
+let _chronEra='';
+const chronNorm=CHRON.map(it=>{ if(it.era) _chronEra=it.era; return Object.assign({},it,{era:_chronEra}); });
+/* ② 详情页导航列表：只保留“大事件”(非小节点)，且统一成带 body 的视图模型；金色框(tag)直接显示所属章节(era) */
+const chronMajor=chronNorm.filter(it=>!it.minor).map(it=>({name:it.name, en:it.en||'', tag:it.era||'', body:it.desc||''}));
+
+function renderTimeline(elId, arr, backHash){
+  const el=document.getElementById(elId); if(!el) return;
+  el.innerHTML='';
+  /* 章节小标题仍按原始数据里标注了 era 的那条来显示（保持原有分段外观） */
+  arr.forEach((it)=>{
+    if(it.era){
+      const h=document.createElement('div'); h.className='tl-era'; h.innerHTML='<span>'+it.era+'</span>'; el.appendChild(h);
+    }
+    const row=document.createElement('div'); row.className='tl-item'+(it.minor?' tl-minor':'');
+    row.innerHTML='<div class="tl-year">'+it.year+'</div><div class="tl-evt">'+it.name+'</div>';
+    if(!it.minor){
+      /* 用统一视图模型打开，导航列表只含大事件 → 上下条不再跳到小节点、正文也不会丢 */
+      const vm=chronMajor.find(m=>m.name===it.name)||{name:it.name,en:'',tag:'',body:it.desc||''};
+      row.addEventListener('click',()=>{ openDetail(vm, chronMajor, it.name, backHash); try{ scrollTop(); }catch(e){} try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){} });
+    }else{
+      row.setAttribute('aria-disabled','true');
+    }
+    el.appendChild(row);
+  });
+}
+
+/* ===== 通用详情页（独立页面） ===== */
+const PAGES_ALL=document.querySelectorAll('.page');
+const detailEl=document.getElementById('detail');
+let detailReturn=null;
+function openDetail(item, list, key, backHash){
+  if(!item||item.dual!=='g64') G64=null;
+  detailReturn=backHash||'#/character';
+  /* 无立绘的条目（设定/术式/年表）：不渲染大占位块，整组文字上移居中 */
+  if(item.img){ detailEl.classList.remove('noimg'); document.getElementById('dVisual').innerHTML=`<img class="d-img" src="${item.img}" alt="">`; }
+  else{ detailEl.classList.add('noimg'); document.getElementById('dVisual').innerHTML=''; }
+  document.getElementById('dName').textContent=item.name;
+  /* 辻夕映双时期：同步当前所处时期（主=twin指向；次=twinOf；其它角色/名词页=null） */
+  if(window.TSW&&item){ try{ if(item.twinOf) window.TSW.cur=item.twinOf; else if(item.twin) window.TSW.cur='__main'; else if(item.name!==window.TSW.mainName) window.TSW.cur=null; }catch(e){} }
+  document.getElementById('dEn').textContent=item.en||'';
+  document.getElementById('dTag').textContent=item.tag||'';
+  /* 正文按换行(\n)分段，每段一个 <p>，避免挤成一整块；为空时显示待编占位 */
+  const dBody=document.getElementById('dBody'); dBody.innerHTML=''; dBody.classList.remove('techsec'); delete dBody.dataset.tech;
+  if(window.__renderProfile && window.__renderProfile(item, dBody)){ try{ if(item&&item.profile) window.__CHARPROFILE={item:item,list:list,key:key,back:backHash||'#/character'}; }catch(e){} } else if(!(window.__renderTech && window.__renderTech(item.name, dBody))){
+    const paras=String(item.body||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+    if(paras.length===0){ const p=document.createElement('p'); p.className='d-empty'; p.textContent='（具体内容待编。）'; dBody.appendChild(p); }
+    else paras.forEach(t=>{ const p=document.createElement('p'); if(t.indexOf('N|')===0){ p.className='note'; t=t.slice(2); } p.textContent=t; dBody.appendChild(p); });
+  }
+  /* 上一条 / 下一条 */
+  
+  const fnav=document.getElementById('floatNav'); if(fnav) fnav.innerHTML='';
+  let __navCount=0;
+  if(list&&list.length>1){
+    const idx=list.findIndex(x=>x.name===key);
+    const mk=(label,t)=>{const b=document.createElement('button'); b.textContent=label; b.addEventListener('click',()=>{
+      if(t&&t.dual==='g64'&&typeof g64Render==='function'){ var __g64bg=(typeof curGroup!=='undefined'&&['all','exorcist','curse'].indexOf(curGroup)>=0)?curGroup:'all'; g64Render(t.name,{ret:backHash||'#/character',base:__g64bg}); window.scrollTo(0,0);
+        /* 进入双身份页（辻仪间/伊德里斯）也要播方向滑动，和人物页/普通页一致，避免“九鬼澄鹤→辻仪间、赫尔墨斯→伊德里斯”这几跳动画消失 */
+        var __d2=(label.indexOf('上一条')>=0)?'up':'down';
+        /* 不再叠加 __playDetailFade('in')：滑动转场本身已是进入动画，两个一起跑会让内容被拨动两次=卡顿 */
+        try{ if(typeof window.__gx5Slide==='function') window.__gx5Slide(__d2); }catch(e){}
+      }
+      else{
+        /* 与人物页 g64Go 同一套流程：记当前位置 → 换内容 → 恢复目标位置 → 方向滑动 */
+        var __dir=(label.indexOf('上一条')>=0)?'up':'down';
+        try{ if(window.__techScrollMem&&key) window.__techScrollMem.set('tech|'+key,{y:window.scrollY}); }catch(e){}
+        var __sy=0;
+        try{ if(window.__techScrollMem){ var _m=window.__techScrollMem.get('tech|'+t.name); if(_m&&typeof _m.y==='number') __sy=_m.y; } }catch(e){}
+        openDetail(t,list,t.name,backHash);
+        /* 不再叠加 __playDetailFade('in')：滑动转场本身已是进入动画，避免与 fadeUp 双重拨动造成卡顿 */
+        if(__sy>0){ try{ window.scrollTo(0,__sy); }catch(e){} } else { try{ scrollTop(); }catch(e){ window.scrollTo(0,0); } }
+        try{ if(typeof window.__gx5Slide==='function') window.__gx5Slide(__dir); }catch(e){}
+      }
+    });
+    /* 旧底栏 dNav 已隐藏，仅保留其按钮供悬浮条复用点击；悬浮条改用官网三段式 */
+    __navCount++;
+    return b;
+    };
+    var bPrev=(idx>0)? mk('← 上一条',list[idx-1]):null;
+    var bNext=(idx<list.length-1)? mk('下一条 →',list[idx+1]):null;
+    /* 官网风格三段式悬浮条：PREV / CLOSE / NEXT */
+    if(typeof window.__buildFNav==='function'){
+      window.__buildFNav(
+        !!bPrev, function(){ if(bPrev) bPrev.click(); },
+        !!bNext, function(){ if(bNext) bNext.click(); },
+        function(){ var db=document.getElementById('detailBack'); if(db) db.click(); else closeDetail(); }
+      );
+    }
+  }
+  /* 悬浮条显隐：详情页激活且有多条时显示，否则隐藏 */
+  (function(){
+    const fnav=document.getElementById('floatNav'); if(!fnav) return;
+    const det=document.getElementById('detail');
+    const sync=()=>{ if(det&&det.classList.contains('active')&&fnav.querySelector('button')){ fnav.style.display='flex'; } else { fnav.style.display='none'; } };
+    sync();
+    if(!fnav.__mo){ fnav.__mo=new MutationObserver(sync); if(det) fnav.__mo.observe(det,{attributes:true,attributeFilter:['class']}); }
+  })();
+  /* 清理上下条滑动转场(gx5Slide/play)可能残留的脏状态：
+     内联 animation:none、visibility、gx5-noanim/gx5-wrap 类、幽灵快照 .gx5-old。
+     否则连点多次上下条后退出再进角色，残留的 animation:none 会压死入场 fadeUp，动画“消失”。 */
+  try{ window.__gx5Tok=(window.__gx5Tok||0)+1; }catch(e){}
+  try{ detailEl.style.animation=''; detailEl.style.visibility=''; detailEl.classList.remove('gx5-noanim','gx5-wrap'); }catch(e){}
+  try{ var _og=document.querySelectorAll('.gx5-old'); for(var _i=0;_i<_og.length;_i++){ if(_og[_i].parentNode) _og[_i].parentNode.removeChild(_og[_i]); } }catch(e){}
+  PAGES_ALL.forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.drawer a').forEach(a=>a.classList.remove('active'));
+  detailEl.classList.add('active'); location.hash='#/detail'; window.scrollTo(0,0);
+}
+function closeDetail(){
+  detailEl.classList.remove('active');
+  /* 退出详情页同样清一遍转场残留，避免脏状态跨页存活 */
+  try{ window.__gx5Tok=(window.__gx5Tok||0)+1; }catch(e){}
+  try{ detailEl.style.animation=''; detailEl.style.visibility=''; detailEl.classList.remove('gx5-noanim','gx5-wrap'); }catch(e){}
+  try{ var _og2=document.querySelectorAll('.gx5-old'); for(var _j=0;_j<_og2.length;_j++){ if(_og2[_j].parentNode) _og2[_j].parentNode.removeChild(_og2[_j]); } }catch(e){}
+  if(detailReturn) location.hash=detailReturn; else route();
+  window.scrollTo(0,0);
+}
+document.getElementById('detailBack').addEventListener('click',closeDetail);
+
+/* ===== 官网风格三段式悬浮导航：PREV（‹）/ CLOSE（✕）/ NEXT（›） =====
+   hasPrev/hasNext 决定左右是否可用（不可用则置灰）；prevFn/nextFn 为切换回调；
+   closeFn 缺省为触发原生“← 返回”。两处（普通页 / 双身份页）都调它，保持一致。 */
+window.__buildFNav=function(hasPrev,prevFn,hasNext,nextFn,closeFn){
+  var fnav=document.getElementById('floatNav'); if(!fnav) return;
+  fnav.innerHTML='';
+  function mk(cls,ico,txt,fn,disabled){
+    var b=document.createElement('button');
+    b.className='fnav-btn'+(cls?(' '+cls):'');
+    b.innerHTML='<span class="ico">'+ico+'</span><span class="lbl">'+txt+'</span>';
+    if(disabled){ b.disabled=true; }
+    else if(typeof fn==='function'){ b.addEventListener('click',fn); }
+    fnav.appendChild(b); return b;
+  }
+  mk('prev','‹','PREV',prevFn,!hasPrev);
+  mk('close','✕','CLOSE',function(){
+    if(typeof closeFn==='function') closeFn();
+    else { var db=document.getElementById('detailBack'); if(db) db.click(); else closeDetail(); }
+  },false);
+  mk('next','›','NEXT',nextFn,!hasNext);
+  /* 显隐：详情页激活且有按钮即显示 */
+  var det=document.getElementById('detail');
+  if(det&&det.classList.contains('active')) fnav.style.display='flex'; else fnav.style.display='none';
+};
+
+const TECHSEC={"万象归一": {"sections": [{"t": "生得术式·「万象归一」", "q": "「如在其上，如在其下，依此成就太一的奇迹。」", "p": ["在外界的人们看来，辻夕映的术式是“复制”的术式。然而他本人明白，术式的本质并非如此。「万象归一」，是“转换”的术式。", "从“我”到“万物”，再从“万物”归于“我”。", "可以通过咒词的吟唱同步具有『连结』且具有咒力的目标与自己的感官。"], "n": []}, {"t": "术式顺转·「万象流转」", "q": "「太阳为父，月亮为母。从风孕育，从地养护。」", "p": ["「万象归一」的基础运用。“重塑”为其的基本功能。", "利用与他人建立的『连结』，感知对方术式在脑中刻印下的形状，以此重塑自身的“生得术式”。", "辻脑中刻印着两个“生得术式”。其一是「万象归一」，其二是建立过的五个术式中的任意一个。", "因为“重塑”不可逆。如果将「万象归一」本身重塑，术式就永远无法换回。", "“重塑”与『连结』没有必然关系。即便没有『连结』也可以发动“重塑”。因此，就算连结对象死亡，也可以依据记忆与经验重塑成连结对象的术式。", "此处的“重塑”是为物理上的“重塑”。"], "n": []}, {"t": "术式反转·「万象化空」", "q": "「万物诞生皆为适应此一物分化而来。」", "p": ["「万象归一」的逆转运用。“不归不化”为其功能与体现。", "主动断开自身与世界的『连结』，使自身独立于世界而存在，任何事物无法影响自身。", "术式发动期间，将消耗与他人建立的『连结』维持自身存在，避免自身直接“不存在于世”。", "“与世界的『连结』”和“与他人的『连结』”并非同一意义，将在名词解释·『连结』中详细描述。", "使用此术式将严重危害自身存在。虽然与他人的『连结』维持了自身和世界对于自身的基本认知，但自身毕竟从世界里诞生，『连结』断开将会导致『存在』不稳，直至『存在』被世界重新确认。"], "n": []}, {"t": "术式顺转·「弥轮」", "q": "「分土于火，淬精于糙。温而平勤，其功乃成。」", "p": ["「万象归一」的术式扩张，“重塑”为功能。", "此处的“重塑”是为『存在』上的“重塑”。以这种方式强行影响他物的『存在』，需消耗自身的『存在』为代价。", "需要具备与发动对象的『连结』以触及『存在』。", "物理上的“重塑”与存在上的“重塑”的区别，将在名词解释·『存在』中详细描述。", "发动该术式时，将会通过『连结』针对发动对象进行“重塑”。", "“要重塑成什么”不重要，重要的是，其自身的『存在』将本能抵御“重塑”，直至『存在』被消耗殆尽，随后消散于世间。", "“重塑”的目的，是为了消耗目标的『存在』。", "但对其发动术式的同时，与此人的『连结』本身也将被消耗。消耗至断开后就无法对其使用“重塑”。", "『连结』被消耗的副作用将在名词解释·『连结』中详细解释。"], "n": []}, {"t": "术式顺转·「凝骨」", "q": "「从地升天，又从天而降，聚集上下界万物的力量。」", "p": ["利用与某人的『连结』，将原身体“溶解”入万物，同时在对方身边“结晶”出新的身体，实现定向传送，耗时约半秒。溶解与结晶须同时进行，否则会当场消散；风险较大。"], "n": []}, {"t": "极之番·「薛定谔」", "q": "「如此，你便赢得了整个宇宙的荣光，使自身远离一切黑暗。」", "p": ["『连结』与“重塑”的极致。", "发动术式时，将与“此刻”的自身建立『连结』，记录此时自身的所有状态，记录持续一个小时。", "持续时间内，可随时发动判定。有“存在”与“不存在”两种结果。", "如果判定为“存在”，则从与发动术式时的自身建立的『连结』中重塑此时的自己，恢复至当时的状态。", "如果判定为“不存在”，则断开自身与世界和他人的所有连结。", "与世界和他人的『连结』越紧密时，越容易判定为存在。反之亦然。", "因此存在濒临溃散——也就是濒死时，选择到“存在”的概率就越低。"], "n": ["这术式啥博弈啊。如果打强敌打一半两败俱伤，这么一整下去先死的可能是自己，如果开判定判到存在直接接过了。", "但是万一敌人先死了呢，万一判定到不存在呢。", "就这么纠结吧，唉，坑比极之番。"]}, {"t": "领域展开·「塑镠翠狱」", "q": "", "p": ["现代经典必中必杀领域。", "领域内持续将活物的『存在』重塑为自身的『存在』。", "『连结』由领域的必中规则代替。"], "n": []}, {"t": "名词解释·『连结』", "q": "", "p": ["分为与世界的『连结』和与他人的『连结』。常理上讲，无法和自己建立『连结』。", "你在世界上留下的痕迹，都能称其为与世界的『连结』。断开这种『连结』并非让痕迹消失，而是让痕迹不再指向你，世界无法识别你。", "与他人的『连结』是你留在他人心中地位、印象、亲密关系等的总和。这种『连结』无法主动断开，除非在极端情况下消耗至断开。", "『连结』是向外建立的。『连结』的唯一结点则是『存在』。", "「薛定谔」中与此刻的自己建立的『连结』，实际上是通过“此刻”自己的所有『连结』反推出来的。因此若是判定为“不存在”，就会瞬间消耗当时的所有『连结』。", "除非在这一个小时内做出了什么惊为天人的大事，否则必然“不存在于世”。", "『连结』有着强弱程度。", "“与世界的『连结』”的强弱，视存活时长与活动烈度而定。时长越长活动越多，『连结』越强。“与他人的『连结』”也会影响“与世界的『连结』”的强弱。", "“与他人的『连结』”的强弱，可以将其理解为“好感度”或“恨意度”的绝对值。绝对值越高『连结』越强。", "『连结』越强越耐消耗、效果越好。", "与他人建立的『连结』被消耗后，会出现情感缺失、印象模糊的副作用。但『连结』不会影响记忆本身。", "『连结』被消耗至断开后，与之连结的人将失去对其的所有“感触”。记忆仍然存在，但回忆时却如同旁观者。"], "n": []}, {"t": "名词解释·『存在』", "q": "", "p": ["『连结』的唯一结点。", "『存在』与『连结』是同一刻诞生的。有了『连结』就有了『存在』。不利用『连结』便无法触及『存在』。", "『存在』不稳或逸散，会导致咒力流转不顺畅、咒力操纵精度下降、神志不清、意识模糊。回补『存在』的办法是“存在于世上”，简单理解就是随时间流逝自然填补。（当然也有别的办法，例如前面提到的“翠日事件”中『存在』几近归于万物、濒临消散的辻依靠『连结』，从“万物”回到“我”。不过这是小概率情况，一般不会发生这种事。）只要是正常使用术式，『存在』是完全稳固的。", "『存在』被消耗不等于『连结』被消耗，『连结』被消耗也不等于『存在』被消耗。消耗『存在』是指『存在』归于万物，消耗『连结』是指世界或他人对你的认知产生了模糊。", "但尽管不等同，“与世界的『连结』”的消耗会极大地影响『存在』（因为“与世界的『连结』”也代表着你在世界中的『存在』）。而『存在』的消耗或改变不会影响『连结』。", "关于“物理上的重塑”和“『存在』上的重塑”：就像是你能将铁熔铸成不同的形状做出不同的工具，这是物理上的重塑；但你无法将铁变成金子，能改变这一点的，是『存在』上的重塑。改变『存在』需要以自身存在为代价。", "『存在』同样具有强弱程度，判定机制基本等同于“与世界的『连结』”的判定机制。但不同之处在于，咒力量会影响『存在』的强弱。咒力量越强『存在』越强。"], "n": []}]}, "影操术": {"sections": [{"t": "生得术式·「影操术」", "q": "", "p": ["从字面意思理解，即“操纵阴影的术式”。然而并不是只有“影子”才叫做阴影。", "进攻方式依靠术师的想象力，此外还可用作侦察、防御等。"], "n": []}, {"t": "术式顺转·「惭形」", "q": "", "p": ["为阴影追加实体，并受术者操纵。操纵面积越大则需要的咒力越多、对咒力控制精细的要求也越高。"], "n": []}, {"t": "术式顺转·「迟晦」", "q": "", "p": ["为阴影追加感知力，在一定范围内接收四周的信息并反馈给术师。"], "n": []}, {"t": "术式顺转·「拓迹」", "q": "", "p": ["为阴影追加定义。常规用法是，只要某人在术师面前亲口承认某人或某事是他的“阴影”，就可以操纵其扰乱此人的心神。"], "n": []}, {"t": "极之番·「晷」", "q": "", "p": ["操纵“燃烧自身生命的光辉照射某物所投下的阴影”。因此，可以通过自由定义“某物”达到自由定义“阴影”、操纵特定“阴影”的效果。例如，定义“某物”为“死亡”，即可操纵“死亡的阴影”短暂离开。本质上是一种『束缚』。"], "n": ["关于「拓迹」和「晷」的用法应该会有些争议，好吧虽然我的热度不支持我有争议但总之我还是讲一下。", "是的，咒回里确实没有概念级别的术式，将诸如“心理阴影”等概念视为可操纵的阴影也属实有些抽象。但是我要说但是了！这一切我都可以强行解释一下！", "首先我们知道，“术式即世界”。在不同的术式里，同一事件很可能会有不同的认知。而「拓迹」中，当敌人说出“XXX是困扰了我两年的阴影”就可以象征认同了影操术的世界，阴影的定义才能因此产生作用——当然只对这个人产生作用。", "其次就是「晷」这个更抽象的。不过这个可以用束缚解释，以生命为代价的束缚威力大点正常，大概。"]}]}, "直灵咒法": {"sections": [{"t": "生得术式·「直灵咒法」", "q": "", "p": ["顾名思义，是与灵魂方面有关的术式。", "在该术式中，灵魂的行动是先于身体的，身体则跟随着灵魂运动的轨迹跟随上来。相互之间的灵魂不可视也无法交互。", "人类的血肉之躯能够遮蔽灵魂移动的路线，但咒灵的身体由咒力构成，无法形成完全的遮挡。所以对于咒灵的行径，能够做到提前半秒左右的预知效果。"], "n": []}, {"t": "术式顺转·「共结」", "q": "", "p": ["与指定对象的灵魂建立联系，半径十米内可达成意念沟通的效果。实际上是基于灵魂的动作先于肉体的规则，让灵魂与灵魂间能够在极短的瞬间内产生并完成交互，完成告知与接收的动作。", "同时建立联系的对象对敌人造成伤害的一小部分会算作术师造成的伤害。"], "n": []}, {"t": "术式顺转·「止逝」", "q": "", "p": ["造成伤害后短暂干扰敌人身躯与灵魂的联系，使其无法自如行动。干扰强度视伤害程度与灵魂强弱而决定。如伤害高灵魂弱，可以直接攻击到灵魂。"], "n": []}, {"t": "术式顺转·「审鉴」", "q": "", "p": ["专门应用于看清灵魂的术式。可以分辨咒灵的不同种类，人类和咒灵当下的情绪和粗略想法及想要做出的行动。"], "n": []}]}, "归降": {"sections": [{"t": "生得术式·「归降」", "q": "", "p": ["能够与他人结为一体的术式。", "目标必须在意识清醒的情况下完全自愿地完整念出「誓词」。完成后，原主意识将与赫尔墨斯融为一体，身躯也受其掌控，称之为“归降体”。", "“归降体”只能是生物，不能是咒灵。", "「誓词」", "我们将共同肩负起我们共同的责任和义务：无论顺境还是逆境，无论富有还是贫穷，无论健康还是疾病，无论青春还是年老，我们都风雨同舟，患难与共，同甘共苦，成为终生的彼此。", "赫尔墨斯最多持有五个归降体。如果想要归降新的存在，需要先舍弃一个归降体。被抛弃的归降体将成为无意识的植物人。", "归降体死亡或被舍弃，该归降体的记忆与情感会加速逝去——但性格、习惯的渗透是永久的。", "赫尔墨斯若刻意记下了某段记忆，即便与归降体间的连接断开，这段记忆仍在。", "全歼五个归降体或直接消灭其灵魂／存在，为赫尔墨斯的死亡条件。"], "n": []}, {"t": "领域展开·「绛素寝骸」", "q": "", "p": ["开放式领域，无必杀，无物理攻击手段。", "使领域内所有人的意识与赫尔墨斯逐步交融，同时增强其对赫尔墨斯的信赖，直至成为归降体。"], "n": []}]}, "以尽千业": {"sections": [{"t": "生得术式·「以尽千业」", "q": "「关于太阳之功业，我言尽于此。」", "p": ["能够窃取别人的“业”，或者说“存在”，又或者说“流向此人的情绪和咒力”——多多少少都有一点，并从中感受到某些想法。", "用『连结』来解释——即偷取『连结』。偷取的基本上都是“和他人的连结”。", "窃取的前提是自己和被窃取的存在间有连结，但连结强度不影响成功与否，发动则必定成功。", "被窃取的部分将会实体化，表现为一个透明立方体，称作「功」。", "服用后自己将获得施以连结的人对连结主人的看法。用一个极端案例解释：某人的『连结』被伊德里斯完全窃取，伊德里斯吞下后，在别人眼中就会成为这个人。但对他本人的自我认知没有影响。", "吞服「功」后，其中的『连结』会为了维持别人对伊德里斯的这种看法而被消耗，消耗完毕后看法恢复正常。", "「功」可以在没消耗完之前自行取出。可以同一时刻吞多个「功」，但如果同时吞服的「功」的主人之间互有连结则会自我消耗。", "此处“『连结』被消耗”的含义为『连结』被归还给原主。", "在战斗方面，「功」是受术师操纵的实体，摧毁难度视被窃取的『连结』的多少。可自由放大缩小或改变形状，也会因此影响摧毁难度。", "另外，也可以将「功」当咒力炮用——朝其中注入咒力后，其中蕴藏的咒力可全部向指定方向发射。具体威力则要看具体的「功」。"], "n": []}, {"t": "延伸应用·组合式怨灵与「黑粉」", "q": "", "p": ["关于辻华月研究出的创新用法：", "利用术式收集众人对于某人的各种负面情绪和『连结』并转化为「功」，随后将此人濒死时逸散的灵魂用其捕获、与其结合，最终形成类似于过咒怨灵的“组合式怨灵”。", "经过「功」巩固后的灵魂(“组合式怨灵”)尽管不再纯净，但仍会被视作完整的灵魂从而落回身体。由于灵魂能影响肉体，所以有着怨灵部分的灵魂也会导致肉体的异变。", "理想状态是异变出拥有理智且能够控制咒力的人咒嵌合体，但实验结果往往是失败的。", "失败产物即“黑粉”，是人咒嵌合体崩溃后的遗骸。", "“黑粉”从功能上来说可视作一次性术式，向其中注入咒力以使用。术式为黑粉所属的人咒嵌合体觉醒的术式。", "在诅咒师市场很畅销，后来赫尔墨斯靠它们赚得盆满钵满。"], "n": []}]}, "理非道": {"sections": [{"t": "生得术式·「理非道」", "q": "", "p": ["通过对『流向』的观察以预测未来、追溯痕迹、发起诅咒的术式。", "需要对咒力有极高级别的操纵精度和效率，如没有，那你就完蛋啦。"], "n": []}, {"t": "术式顺转·「拟合」", "q": "", "p": ["观测『流向』，以此预测敌人的下一步动作、咒灵将要诞生的位置、各类事件的吉凶等等。"], "n": []}, {"t": "术式顺转·「反演」", "q": "", "p": ["观测『流向』，以此重建敌人的去向、此前发生过的事件等等。"], "n": []}, {"t": "术式顺转·「映射」", "q": "", "p": ["影响『流向』，令“咒力的意图”混乱，干涉特定人物或事件。", "『流向』", "可理解为“咒力的意图”。咒力“要凝聚成咒灵”、“要配合术师完成术式”、“要避开即将到来的攻击”之类，即『流向』。", "『流向』分为“细分项”和“总趋势”，上述举例属于“细分项”。就好比一整个学校的学生各自有各自要做的不同的家庭作业，这是“细分项”。但某天他们都要迎接相同的期末考试，这是“总趋势”。咒力在处理当下状况的时候，也会在冥冥之中缓慢推进“总趋势”的进展。因此，术师得以知晓未来将要发生的大事件。", "至于咒力如何知晓“总趋势”，或许就像违反了『束缚』的存在会遭受惩罚一样，是某种贯穿了天与地的意志吧。"], "n": ["顺便，如果五条那种六眼持有者拿到这个术式可以发挥出术式的上限，「拟合」能玩成人生重开模拟器。「映射」更是直接逆天改命。", "我介绍的好像很简短很平庸是因为回太区了，百分之十的威力都做不到啊。"]}]}};
+
+function __renderTech(name, dBody){
+ var key=String(name||'').replace(/[\s　]/g,'');
+ var E=TECHSEC[key]; if(!E) return false;
+ dBody.classList.add('techsec'); dBody.dataset.tech='1'; dBody.innerHTML='';
+ E.sections.forEach(function(sec,i){
+  if(i){var d=document.createElement('div');d.className='sec-div';d.innerHTML='<i></i>';dBody.appendChild(d);}
+  if(sec.t){var h=document.createElement('div');h.className='sec-t';h.textContent=sec.t;
+   /* 锚点：让角色页里点子招式名能直接定位到本术式页对应的那一节 */
+   try{ var __m0=String(sec.t).match(/「([^」]+)」/);
+     if(__m0){ h.id='sec-'+encodeURIComponent(__m0[1]); h.setAttribute('data-secname',__m0[1]); }
+   }catch(e){}
+   dBody.appendChild(h);}
+  if(sec.q){var q=document.createElement('p');q.className='sec-q';q.textContent=sec.q;dBody.appendChild(q);}
+  (sec.p||[]).forEach(function(t){var el=document.createElement('p');el.textContent=t;
+   /* 名词解释节里的名词行也加锚点：点『存在』可落到名词解释·「存在」那一段 */
+   try{ if(sec.t&&sec.t.indexOf('名词解释')>=0){ var __m1=String(t).match(/^「([^」]+)」$/);
+     if(__m1){ el.id='term-'+encodeURIComponent(__m1[1]); el.dataset.termAnchor=__m1[1]; } } }catch(e){}
+   dBody.appendChild(el);});
+  (sec.n||[]).forEach(function(t){var el=document.createElement('p');el.className='sec-n';el.textContent=t;dBody.appendChild(el);});
+ });
+ return true;
+}
+window.__renderTech=__renderTech;
+
+/* ===== 锚点定位：点子招式名 → 术式页对应小节；点名词 → 名词页/名词解释段 =====
+   说明：进术式/名词页时页面会被强制回顶（回顶守护约 1.3s），所以定位要在回顶
+   窗口之后执行，并持续一小段时间覆盖晚触发的回顶，否则会被弹回顶部。 */
+window.__GXSCROLL=function(kind,name){
+ var KEY=String(name||'').replace(/[「」『』“”"\s　]/g,'').trim();
+ if(!KEY) return;
+ function findEl(){
+  var b=document.getElementById('dBody'); if(!b) return null;
+  var L=b.querySelectorAll('.sec-t');
+  for(var i=0;i<L.length;i++){ var s=(L[i].getAttribute('data-secname')||L[i].textContent||'')
+    .replace(/[「」『』“”"\s　]/g,'').trim();
+   if(s && (s===KEY || s.indexOf(KEY)>=0 || KEY.indexOf(s)>=0)) return L[i]; }
+  var T=b.querySelectorAll('[data-term-anchor]');
+  for(var j=0;j<T.length;j++){ var t2=(T[j].getAttribute('data-term-anchor')||'')
+    .replace(/[「」『』“”"\s　]/g,'').trim();
+   if(t2 && (t2===KEY || t2.indexOf(KEY)>=0 || KEY.indexOf(t2)>=0)) return T[j]; }
+  return null;
+ }
+ function calcTop(el){
+  try{
+   var y=(window.scrollY||0), r=el.getBoundingClientRect();
+   var top=y+r.top-72; if(top<0) top=0;
+   return top;
+  }catch(e){ return 0; }
+ }
+ function setTop(top){
+  try{ window.scrollTo(0,top); }catch(e){}
+  try{ var d0=document.getElementById('detail'); if(d0) d0.scrollTop=top; }catch(e){}
+ }
+ function highlight(el){
+  try{
+   var old=el.style.backgroundColor;
+   el.style.transition='background-color .4s';
+   el.style.backgroundColor='rgba(224,212,168,.16)';
+   setTimeout(function(){ el.style.backgroundColor=old; },900);
+  }catch(e){}
+ }
+ /* 平滑滚动到目标小节：自带 easeInOutQuad 缓动，避免站点改写 scroll-behavior 的影响 */
+ var __gxScrolling=false;
+ function smoothTo(el){
+  var target=calcTop(el);
+  var start=(window.scrollY||0);
+  var dist=target-start;
+  if(Math.abs(dist)<3){ setTop(target); highlight(el); return; }
+  var dur=600, t0=0;
+  __gxScrolling=true;
+  function ease(p){ return p<0.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2; }
+  function step(ts){
+   if(!t0) t0=ts;
+   var p=(ts-t0)/dur; if(p>1) p=1;
+   setTop(start+dist*ease(p));
+   if(p<1){ requestAnimationFrame(step); }
+   else { setTop(target); __gxScrolling=false; highlight(el); }
+  }
+  requestAnimationFrame(step);
+ }
+ function go(el){
+  if(!el) return false;
+  try{ smoothTo(el); }catch(e){ try{ setTop(calcTop(el)); highlight(el); }catch(_){} }
+  return true;
+ }
+ /* 等回顶守护窗口过去再定位；先平滑滚过去，动画完成后再做几次“只纠偏”的粘性校正，抗站点晚触发回顶（不重启动画） */
+ var delay=(kind==='tech')?1500:420;
+ setTimeout(function(){
+  var el=findEl(); if(!el) return;
+  smoothTo(el);
+  var target=calcTop(el);
+  [700,900,1150,1450,1750].forEach(function(ms){ setTimeout(function(){
+   if(__gxScrolling) return;               /* 动画没结束不打断 */
+   try{ var y=window.scrollY||0; if(Math.abs(y-target)>6){ setTop(target); } }catch(e){}
+  },ms); });
+ },delay);
+};
+/* ===== g64 v3：辻仪间／伊德里斯 —— 两个各自独立的详情页 + 点名字彩蛋跳转 =====
+   ① 上一条／下一条：按“进入时的角色筛选”决定，顺序与角色列表完全一致，且始终只走一个身份：
+      · 祲春·秋祸（总览）：…九鬼澄鹤 → 辻仪间 → 赫尔墨斯 → 伊德里斯 → 两面宿傩…
+      · 咒术师：辻仪间是最后一个 → 只有「← 上一条」(九鬼澄鹤)，没有下一条
+      · 诅咒师：伊德里斯 → 上一条 赫尔墨斯、下一条 两面宿傩
+      从某阵营进入后点名字跳到对方，导航保持同一上下文（彩蛋不打断浏览）
+   ② 没有 ⇄ 按钮。两人之间唯一的通道是点名字／罗马音：先放三段特效，再跳到对方的独立页
+   ③ 返回：无论点名字切换多少次，点一次「← 返回」就回到进入时的角色列表，
+      筛选分类保持原样。G64BASE 记录“最初进来的那一栏”，离开两人页进入普通角色页
+      （如赫尔墨斯）时按这一栏生成上一条／下一条，点名字跳转不会污染它 */
+const G64_N='辻 仪间', G64_I='伊德里斯';
+let G64=null, G64LOCK=false;          /* 供特效层读取的状态（保持原名） */
+let G64RET='#/character';              /* 返回目标：首次进入时记录，链内跳转保留 */
+let G64NAV={g:'all',p:null,n:null};    /* 当前上下条上下文（纯数据） */
+let G64JUMP=[];                        /* 保留：跳转记录（返回不再逐次回退） */
+let G64BASE='all';                     /* 最初进来的那一栏：all／exorcist／curse，会话内固定 */
+function g64BaseNorm(g){ return (g==='curses'||g==='other')?'all':((g==='exorcist'||g==='curse')?g:'all'); }
+/* 总览顺序：咒术师序列（到辻仪间为止）接诅咒师序列 → …九鬼澄鹤→辻仪间→赫尔墨斯→伊德里斯→两面宿傩… */
+function g64Merged(){
+  var ex=visibleChars('exorcist'), iN=-1, i;
+  for(i=0;i<ex.length;i++){ if(g64Eq(ex[i].name,G64_N)){ iN=i; break; } }
+  if(iN>=0) return ex.slice(0,iN+1).concat(visibleChars('curse'));
+  return visibleChars('all');
+}
+function g64Eq(a,b){return String(a||'').replace(/[\s　]/g,'')===String(b||'').replace(/[\s　]/g,'');}
+function g64Norm(s){return g64Eq(s,G64_I)?G64_I:G64_N;}
+function g64Other(s){return g64Eq(s,G64_N)?G64_I:G64_N;}
+function g64Src(s){var t=g64Norm(s);for(var i=0;i<CHARACTERS.length;i++){if(g64Eq(CHARACTERS[i].name,t))return CHARACTERS[i];}return null;}
+function g64Item(s){var c=g64Src(s);return {name:c.name,en:c.en,tag:c.tag,body:c.desc,img:c.img,profile:c.profile,techLink:c.techLink,hidden:c.hidden,creation:c.creation,stats:c.stats,bench:c.bench,group:c.group,dual:c.dual||'g64'};}
+/* 导航范围：总览用合并序列；单阵营只在本阵营内走，且只停在本阵营的身份上
+   （咒术师栏：辻仪间只有上一条；诅咒师栏：伊德里斯 上一条赫尔墨斯、下一条两面宿傩） */
+function g64NavFor(id,g){
+  var navG='all', L;
+  if(g==='exorcist'&&g64Eq(id,G64_N)){ navG='exorcist'; L=visibleChars('exorcist'); }
+  else if(g==='curse'&&g64Eq(id,G64_I)){ navG='curse'; L=visibleChars('curse'); }
+  else { L=g64Merged(); }
+  var i, idx=-1, seen=false;
+  for(i=0;i<L.length;i++){ if(g64Eq(L[i].name,id)){ idx=i; seen=true; break; } }
+  var o={g:navG,p:null,n:null};
+  function ent(c){ return {name:c.name,en:c.en,tag:c.tag,body:c.desc,profile:c.profile,techLink:c.techLink,hidden:c.hidden,creation:c.creation,stats:c.stats,bench:c.bench,group:c.group,img:c.img,dual:c.dual}; }
+  if(seen){ if(idx>0)o.p=ent(L[idx-1]); if(idx<L.length-1)o.n=ent(L[idx+1]); }
+  return o;
+}
+/* 渲染某个身份的独立详情页（导航按筛选上下文自建，不占站点默认上下条） */
+function g64Render(name, opt){
+  name=g64Norm(name); if(typeof opt==="string") opt={ret:opt}; opt=opt||{};
+  if(opt.ret&&opt.ret!=='#/detail') G64RET=opt.ret;
+  var fresh=!G64;   /* 只有“从外面进来”才算新会话 */
+  if(typeof opt.base!=='undefined'&&opt.base!==null) G64BASE=g64BaseNorm(opt.base);
+  var defGrp=(fresh&&opt.base!=null&&typeof opt.group!=='string')?G64BASE:G64NAV.g;
+  var grp=(typeof opt.group==='string'&&opt.group)?opt.group:defGrp;
+  G64NAV=g64NavFor(name,grp);
+  G64={cur:name, from:null};
+  openDetail(g64Item(name), [], name, G64RET);   /* 站点原生详情页；list=[] 时不生成默认上下条 */
+  
+  var fnav=document.getElementById('floatNav'); if(fnav) fnav.innerHTML='';  /* 双身份页也要清空并重建悬浮条，避免残留旧按钮 */
+  var bP=null,bN=null;
+  function btn(label,fn){
+    var b=document.createElement('button');b.textContent=label;b.addEventListener('click',fn);
+    return b;
+  }
+  if(G64NAV.p) bP=btn('← 上一条',function(){ try{ window.__gxDir='up'; }catch(_){}; g64Go(G64NAV.p); });
+  if(G64NAV.n) bN=btn('下一条 →',function(){ try{ window.__gxDir='down'; }catch(_){}; g64Go(G64NAV.n); });
+  /* 官网风格三段式悬浮条：PREV / CLOSE / NEXT（辻仪间/伊德里斯与其余页一致） */
+  if(typeof window.__buildFNav==='function'){
+    window.__buildFNav(!!bP,function(){ if(bP) bP.click(); },!!bN,function(){ if(bN) bN.click(); },
+      function(){ var db=document.getElementById('detailBack'); if(db) db.click(); else closeDetail(); });
+  }
+  /* 填充后立即按显隐规则刷新悬浮条（详情页 active 且有按钮→显示） */
+  try{ if(fnav){ var det=document.getElementById('detail'); if(det&&det.classList.contains('active')&&fnav.querySelector('button')) fnav.style.display='flex'; else fnav.style.display='none'; } }catch(_){}
+}
+/* 上一条／下一条：普通角色页，按当前筛选列表打开（返回回到角色列表） */
+function g64Go(t){
+  G64=null; G64LOCK=false; G64JUMP.length=0;
+  /* 去普通角色页：一律按“最初进来的那一栏”生成上下条；若目标不在该栏，回落总览 */
+  var g=g64BaseNorm(G64BASE);
+  var L0=visibleChars(g), hit=false;
+  for(var _i=0;_i<L0.length;_i++){ if(g64Eq(L0[_i].name,t.name)){ hit=true; break; } }
+  if(!hit&&g!=='all') g='all';
+  try{ if(window.__g80arm) window.__g80arm(); }catch(_){}
+  /* 下一条/上一条：若目标条目已有缓存位置，则留在同深度；否则回顶 */
+  var __sy=0;
+  try{ if(window.__techScrollMem){ var _m=window.__techScrollMem.get('tech|'+t.name); if(_m&&typeof _m.y==='number') __sy=_m.y; } }catch(_){}
+  openDetail(t, visibleChars(g), t.name, '#/character');
+  /* 不再叠加 __playDetailFade('in')：wrapG64 里的 play() 滑动已是进入动画，去掉可消除双重拨动的卡顿 */
+  if(__sy>0){ try{ window.scrollTo(0,__sy); }catch(_){} } else { try{ if(typeof scrollTop==='function') scrollTop(); else { window.scrollTo(0,0); document.documentElement.scrollTop=0; document.body.scrollTop=0; var __dd=document.getElementById('detail'); if(__dd) __dd.scrollTop=0; } }catch(_){} }
+}
+/* 点名字／罗马音：先拍快照，切到对方页，再放特效（特效层 gx3 提供）。没有 ⇄ 按钮 */
+function g64Jump(to){
+  to=g64Norm(to); if(G64LOCK||!G64) return; G64LOCK=true;
+  G64JUMP.push(G64.cur);
+  var dName=document.getElementById('dName');
+  var oldColor=dName?getComputedStyle(dName).color:'';
+  if(window.__gx3snap) window.__gx3snap(oldColor);
+  /* 名字彩蛋跳转：页面本身不换，只换名字+放gx3特效。
+     临时屏蔽 openDetail 里的整页淡入(__playDetailFade)与CSS fadeUp，
+     否则会“整页淡入闪一下 + 名字特效”两套动画叠加=转场bug。
+     用 gx5-noanim 压 CSS 动画，并把 __playDetailFade 临时置空。 */
+  var _detail=document.getElementById('detail');
+  var _fade=window.__playDetailFade;
+  try{ if(_detail){ _detail.classList.add('gx5-noanim'); _detail.style.animation='none';
+        var _b=_detail.querySelector('.detail-body'); if(_b)_b.style.animation='none'; } }catch(_){}
+  window.__playDetailFade=function(){};
+  try{ g64Render(to,{group:G64NAV.g, ret:G64RET}); }
+  finally{ window.__playDetailFade=_fade; }   /* 立刻恢复，别影响后续普通进入 */
+  /* gx5-noanim 留到特效放完再摘，避免这期间 CSS 动画又补播一帧 */
+  setTimeout(function(){ try{ if(_detail){ _detail.classList.remove('gx5-noanim'); _detail.style.animation='';
+        /* 摘掉压制后，#detail 的 CSS fadeUp 会被重新触发=多出一次整页淡入转场；这里把重播的 fadeUp 取消掉，只保留 gx3 名字特效这一次动画 */
+        if(_detail.getAnimations){ try{ _detail.getAnimations().forEach(function(a){ if(a.animationName==='fadeUp'){ try{ a.cancel(); }catch(_){} } }); }catch(_){} }
+      } }catch(_){}; },720);
+  if(window.__gx3play) window.__gx3play();
+  setTimeout(function(){ G64LOCK=false; },520);
+}
+/* 卡片点击入口：按当前筛选分类决定首显身份与上下条上下文 */
+function g64FromCard(g, c){
+  var ok={all:1,exorcist:1,curse:1,curses:1,other:1}; if(!ok[g]) g='all';
+  G64JUMP.length=0; G64LOCK=false;
+  /* 总览：两张卡片各开各的页（辻仪间→下一条赫尔墨斯；伊德里斯←上一条赫尔墨斯→下一条两面宿傩） */
+  var id;
+  if(g==='all'&&c) id=g64Norm(c.name);
+  else if(g==='curse') id=G64_I;   /* 咒术师栏只有辻仪间；诅咒师栏只有伊德里斯 */
+  else id=G64_N;
+  /* 若从其它分类（咒灵/其他）绕进 total 逻辑，一律按总览处理 */
+  var navG=(g==='curses'||g==='other')?'all':g;
+  g64Render(id, {group:navG, base:navG, ret:'#/character'});
+}
+/* 切换角色分类时清空两人页会话，避免上一处浏览的分类残留到下一次导航 */
+window.__g64reset=function(){ try{ G64=null; G64LOCK=false; G64JUMP.length=0; G64BASE='all'; G64NAV={g:'all',p:null,n:null}; }catch(_){} };
+
+/* ===== 辻 夕映 · 双时期简介：点名字/罗马音在两个时期间切换 =====
+   与 g64（辻仪间⇄伊德里斯）平行、互不干扰；转场复用 gx3 名字特效。
+   角色列表只显示主条目一个「辻 夕映」卡片；第二时期仅在点名字时进入。
+   ▶ 要填第二时期内容：改下面 periods.yubae_p2 里的字段即可，结构与 CHARACTERS 条目完全一致
+     （quote/line/info/story/origin/stats/bench/adv/techLink/hidden/creation）。 */
+window.TSW=(function(){
+  'use strict';
+  var mainName='辻 夕映';
+  /* —— 第二时期数据（占位，自行填写）—— */
+  var periods={
+    yubae_p2:{
+      twinOf:'yubae_p2',
+      name:'辻 夕映', en:'TSUJI YŪBAE', group:'exorcist', tag:'咒术师', img:'',
+      desc:'',
+      profile:{
+        quote:'“我曾经会想，一刻不停地祓除这些源源不断冒出来的咒灵究竟有什么意义？赫尔墨斯那种治本的办法，会不会才是正确的方向？\n“但果然我不是适合思考这个问题的人。”',
+        line:'',
+        info:[
+          {k:'姓名', v:'辻 夕映'},
+          {k:'身份', v:'前任咒术总监部调度科总调度官'},
+          {k:'性别', v:'男'},
+          {k:'生年', v:'1984年3月23日'},
+          {k:'卒年', v:'2005年2月23日'},
+          {k:'等级', v:'特级咒术师'},
+          {k:'术式', v:'万象归一'},
+          {k:'高专入学方式', v:'家世'},
+          {k:'学号', v:'009993'},
+          {k:'压力来源', v:'诅咒、五条'}
+        ],
+        story:[], origin:[],
+        stats:{ power:'S', control:'SS+', eff:'SS+', taij:'S', body:'A', talent:'SSS' },
+        statsNote:'',
+        bench:{ power:'五条', control:'略高于宿傩略低于六眼', eff:'同上', taij:'特级', body:'顶尖运动员' },
+        adv:['封闭式领域','极之番','术式对象扩张','术式反转','反转术式','小额贷（会利用束缚）'],
+        techLink:{ name:'万象归一', desc:'' },
+        hidden:[], creation:[]
+      }
+    }
+  };
+  var cur='__main', lock=false, mainRef=null;
+  function mainObj(){
+    if(mainRef) return mainRef;
+    try{ for(var i=0;i<CHARACTERS.length;i++){ if(CHARACTERS[i].twin){ mainRef=CHARACTERS[i]; return mainRef; } } }catch(e){}
+    return null;
+  }
+  function jump(){
+    if(lock) return;
+    var m=mainObj(); if(!m||!m.twin) return;
+    var toSecond=(cur==='__main');
+    var t=toSecond ? periods[m.twin] : m;   /* 主→次；次→主 */
+    if(!t) return;
+    lock=true;
+    cur = toSecond ? m.twin : '__main';      /* 更新时期状态，保证能来回切 */
+    var dName=document.getElementById('dName');
+    var oldColor=dName?getComputedStyle(dName).color:'';
+    if(window.__gx3snap) window.__gx3snap(oldColor);
+    var _detail=document.getElementById('detail');
+    var _fade=window.__playDetailFade;
+    /* 旧正文（台词+档案+身世+参数…整块）先克隆成幽灵，往上飘走淡出，
+       跟名字快照上飘同步；真实 #dBody 随后被 openDetail 重建为新内容并从下方浮入 */
+    var _realBody=document.getElementById('dBody');
+    var _ghost=null;
+    try{
+      if(_realBody){
+        _ghost=_realBody.cloneNode(true);
+        _ghost.id='dBodyGhost';
+        _ghost.classList.remove('tsw-body');
+        _ghost.style.animation='';
+        var _r=_realBody.getBoundingClientRect();
+        _ghost.style.left=_r.left+'px';
+        _ghost.style.top=_r.top+'px';
+        _ghost.style.width=_r.width+'px';
+        _ghost.style.height=_r.height+'px';
+        _ghost.style.opacity='1';
+        /* 关键：锁定真实对齐/字体，避免幽灵按默认居中重排造成"闪一下居中" */
+        var _cs=_realBody?getComputedStyle(_realBody):null;
+        if(_cs){
+          _ghost.style.textAlign=_cs.textAlign||'';
+          _ghost.style.fontSize=_cs.fontSize||'';
+          _ghost.style.lineHeight=_cs.lineHeight||'';
+          _ghost.style.letterSpacing=_cs.letterSpacing||'';
+          _ghost.style.maxWidth=_cs.maxWidth||'';
+          _ghost.style.padding=_cs.padding||'';
+          _ghost.style.boxSizing=_cs.boxSizing||'';
+        }
+        _ghost.style.transform='translateZ(0)';
+        _ghost.style.willChange='transform,opacity';
+        document.body.appendChild(_ghost);
+        void _ghost.offsetWidth;
+        _ghost.classList.add('tsw-body-out');
+        (function(g){ setTimeout(function(){ if(g&&g.parentNode) g.parentNode.removeChild(g); },460); })(_ghost);
+      }
+    }catch(_){}
+    try{ if(_detail){ _detail.classList.add('gx5-noanim'); _detail.style.animation='none';
+          var _b=_detail.querySelector('.detail-body'); if(_b)_b.style.animation='none'; } }catch(_){}
+    window.__playDetailFade=function(){};
+    try{
+      openDetail(t,(typeof lastCharList!=='undefined'?lastCharList:[]),t.name,(typeof detailReturn!=='undefined'&&detailReturn)||'#/character');
+    } finally{ window.__playDetailFade=_fade; }
+    /* 小字（罗马音/标签）的淡入交给 gx3 的 restore() 统一处理（已含 dTag），不再另起一套以免打架 */
+    /* 正文（题词/档案/身世/参数…全部内容）同步淡入：重建后先隐去，跟名字浮现(约300ms)一起淡入上浮 */
+    var _body=document.getElementById('dBody');
+    /* 关键：上面给正文打过内联 animation:none(压整页淡入)，会盖掉 tsw-body 动画。
+       这里先清掉内联 animation，强制重排，再走 opacity→淡入，动画才跑得起来 */
+    try{ if(_body){ _body.style.animation=''; _body.classList.remove('tsw-body'); _body.style.opacity='0'; _body.style.transform='translateY(16px)'; } }catch(_){}
+    setTimeout(function(){ try{ if(_body){ _body.style.opacity=''; _body.style.transform=''; _body.style.animation=''; _body.classList.remove('tsw-body'); void _body.offsetWidth; _body.classList.add('tsw-body'); } }catch(_){} },300);
+    setTimeout(function(){ try{ if(_body){ _body.classList.remove('tsw-body'); _body.style.animation=''; _body.style.transform=''; } }catch(_){} },820);
+    /* 摘掉压制并取消被重播的整页 fadeUp，只保留 gx3 名字特效这一次动画（与 g64Jump 同款时序） */
+    setTimeout(function(){ try{ if(_detail){ _detail.classList.remove('gx5-noanim'); _detail.style.animation='';
+          if(_detail.getAnimations){ try{ _detail.getAnimations().forEach(function(a){ if(a.animationName==='fadeUp'){ try{ a.cancel(); }catch(_){} } }); }catch(_){} } } }catch(_){}; },720);
+    if(window.__gx3play) window.__gx3play();
+    setTimeout(function(){ lock=false; },520);
+  }
+  /* 点名字/罗马音才切换；仅在辻夕映体系详情页内（TSW.cur 非 null）生效 */
+  try{
+    document.getElementById('detail').addEventListener('click',function(e){
+      try{
+        if(lock) return;
+        var det=document.getElementById('detail');
+        if(!det.classList.contains('active')) return;
+        var db=document.getElementById('dBody'); if(db&&db.dataset&&db.dataset.g26term) return;
+        if(!e.target.closest('#dName')&&!e.target.closest('#dEn')) return;
+        if(!window.TSW||!window.TSW.cur) return;   /* null=不在辻夕映体系，交给其它逻辑 */
+        jump();
+      }catch(_){}
+    });
+  }catch(e){}
+  return { mainName:mainName, periods:periods, jump:jump,
+           get cur(){ return cur; }, set cur(v){ cur=v; } };
+})();
+
+/* 点名字／罗马音才触发彩蛋跳转；分类框保持站点自身功能，不跳转 */
+document.getElementById('detail').addEventListener('click',function(e){
+  if(!G64||!G64.cur||G64LOCK) return;
+  if(!document.getElementById('detail').classList.contains('active')) return;
+  var db=document.getElementById('dBody'); if(db&&db.dataset&&db.dataset.g26term) return;
+  if(!e.target.closest('#dName')&&!e.target.closest('#dEn')) return;
+  g64Jump(g64Other(G64.cur));
+});
+/* 点「← 返回」：跳了几次退一步；退到底关闭详情页，回到进入时的角色列表（站点同名按钮的返回由这里接管） */
+document.getElementById('detailBack').addEventListener('click',function(e){
+  /* 一步到位：在辻仪间／伊德里斯页（含点名字切换过任意次），点一次返回就回到进入时的角色列表 */
+  if(!G64) return;
+  e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+  G64=null; G64LOCK=false; G64JUMP.length=0; G64NAV={g:'all',p:null,n:null}; G64BASE='all';
+  try{ if(typeof closeDetail==='function') closeDetail(); }catch(_){}
+},true);
+/* ===== 初始化（须在上方各函数定义之后） ===== */
+/* 默认选中第一个分类：“祲春·秋祸”显示全部角色 */
+document.getElementById('filters').classList.add('g42');
+function __g42(){
+ var f=document.getElementById('filters'); if(!f) return;
+ f.classList.add('g42');
+ var on=document.getElementById('page-char').classList.contains('active');
+ if(on&&f.querySelector('[data-group="school-a"]')){ if(typeof curGroup==='undefined'||!['all','exorcist','curse','curses','other'].includes(curGroup)) curGroup='all'; render(curGroup||'all'); }
+}
+window.__g42=__g42; __g42();
+/* 占位条目列表 */
+renderList('techList', TECH, '#/technique');
+renderSettings('setList', SETTINGS, '#/setting', SETTING_CATS);
+renderTimeline('chronList', CHRON, '#/chronicle');
+
+/* MENU 抽屉 */
+const drawer=document.getElementById('drawer'), mask=document.getElementById('drawerMask'), menuBtn=document.getElementById('menuBtn');
+function openDrawer(){drawer.classList.add('show'); mask.classList.add('show'); menuBtn.classList.add('is-open');}
+function closeDrawer(){drawer.classList.remove('show'); mask.classList.remove('show'); menuBtn.classList.remove('is-open');}
+menuBtn.addEventListener('click',()=>drawer.classList.contains('show')?closeDrawer():openDrawer());
+mask.addEventListener('click',closeDrawer); document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+window.addEventListener('scroll',()=>document.body.classList.toggle('scrolled',window.scrollY>120));
+
+/* 页面路由 */
+const PAGES={home:'page-home',char:'page-char',chron:'page-chron',tech:'page-tech',set:'page-set'};
+function go(key){
+  Object.values(PAGES).forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(PAGES[key]||PAGES.home).classList.add('active');
+  document.querySelectorAll('.drawer a').forEach(a=>a.classList.toggle('active',a.dataset.go===key));
+  document.querySelectorAll('.entry-btn').forEach(a=>a.classList.toggle('active',a.dataset.go===key));
+  closeDrawer(); window.scrollTo(0,0);
+  if(key==='char'){ const ok=['all','exorcist','curse','curses','other']; if(!ok.includes(curGroup)) curGroup='all'; render(curGroup); } if(typeof window.__g42==='function') setTimeout(window.__g42,0);
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]'); if(!t) return; e.preventDefault();
+  /* 修复：从已打开的详情页经 MENU/首页入口切到别的页面时，先彻底收起详情页。
+     否则 #detail 仍保持 active，会叠在目标页面最底部（表现为“底下多出刚点开的条目”）。 */
+  if(detailEl && detailEl.classList.contains('active')){
+    detailEl.classList.remove('active');
+    if(typeof window.__g72cancel==='function') window.__g72cancel(); /* 属于切页，按回顶处理 */
+  }
+  go(t.dataset.go);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer(); if(detailEl.classList.contains('active')) closeDetail();}});
+/* 网址(hash) → 内部页面key 的对照，避免地址与页面名对不上而跳回首页 */
+const HASH2KEY={'':'home','home':'home','character':'char','char':'char','chronicle':'chron','chron':'chron','technique':'tech','tech':'tech','setting':'set','set':'set'};
+function route(){
+  const k=(location.hash||'').replace('#/','');
+  if(k==='detail') return;               /* 详情页自行管理，不重置 */
+  if(detailEl.classList.contains('active')) detailEl.classList.remove('active');
+  const key=HASH2KEY[k]||'home';
+  go(key);
+  /* 让抽屉高亮与地址保持一致 */
+  const cur={char:'#/character',chron:'#/chronicle',tech:'#/technique',set:'#/setting',home:'#/'}[key];
+  document.querySelectorAll('.drawer a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===cur));
+}
+window.addEventListener('hashchange',route); if(!location.hash) location.hash='#/'; route();
+
+/* ==================== [script块2] anon ==================== */
+/* ============================================================
+   祲春秋祸 ·「名词解释」条目与术式跳转（独立模块 v4 · 最终版）
+   —— 替代此前带弹窗／浮层／额外按钮的两段旧补丁脚本。
+   作用：
+     1. 「设定」页：顶部新增分组「名词解释」，6 条各自独立成条目
+        （『存在』『连结』『流向』、组合式怨灵、人咒嵌合体、“黑粉”），
+        样式与「规则类咒灵」等原有条目一致；原来的“名词解释”大条目、
+        单独那 3 条旧短条目（组合式怨灵／人咒嵌合体／黑粉）不再显示。
+     2. 「术式」页：万象归一、理非道、以尽千业里旧的名词解释整段删除，
+        各自在末尾留一句“详见「设定」页 →「名词解释」”；理非道「映射」节里
+        的『流向』段落删除；正文里的『存在』『连结』『流向』等词变成金色
+        可点文字，点击后打开「设定」页对应条目，点「返回」回到术式。
+     3. 不新增任何弹窗、抽屉、右下角按钮、“查看解释”按钮；主脚本未改动。
+   ★ 以后要改这 6 条解释文字，只改下面 TERMS 里对应条目的 body，其他不用动。
+     里面的 \n\n 表示空一行分段；“N|”开头的行显示为小字备注。
+   ============================================================ */
+(function(){
+'use strict';
+/* ---------- ① 六条名词解释（改文字只改这里） ---------- */
+var TERMS=[
+ {name:'『存在』', en:'SONZAI', cat:'term', tag:'对应术式 万象归一', brief:'一切存在的唯一结点',
+  body:'一、定义\n『存在』的唯一结点（『存在』与『连结』的唯一结点）。\n『存在』与『连结』是同一刻诞生的。有了『连结』就有了『存在』。不利用『连结』便无法触及『存在』。\n\n二、不稳与回补\n『存在』不稳或逸散，会导致咒力流转不顺畅、咒力操纵精度下降、神志不清、意识模糊。回补『存在』的办法是“存在于世上”，简单理解就是随时间流逝自然填补。（当然也有别的办法，例如“翠日事件”中『存在』几近归于万物、濒临消散的辻依靠『连结』，从“万物”回到“我”。不过这是小概率情况，一般不会发生这种事。）只要是正常使用术式，『存在』是完全稳固的。\n\n三、和『连结』消耗的区别\n『存在』被消耗不等于『连结』被消耗，『连结』被消耗不等于『存在』被消耗。消耗『存在』是指『存在』归于万物，消耗『连结』是指世界或他人对你的认知产生了模糊。\n但尽管不等同，“与世界的『连结』”的消耗会极大地影响『存在』（因为“与世界的『连结』”也代表着你在世界中的『存在』）。而『存在』的消耗或改变不会影响『连结』。\n\n四、两种“重塑”\n就像你能将铁熔铸成不同的形状做出不同的工具，这是物理上的重塑；但你无法将铁变成金子，能改变这一点的，是『存在』上的重塑。改变『存在』需要以自身存在为代价。\n\n五、强弱程度\n『存在』同样具有强弱程度，判定机制基本等同于“与世界的『连结』”的判定机制。但不同之处在于，咒力量会影响『存在』的强弱。咒力量越强，『存在』越强。'},
+ {name:'『连结』', en:'RENKEI', cat:'term', tag:'对应术式 万象归一', brief:'自我与世界、自我与他人之间的联系',
+  body:'一、定义\n分为与世界的『连结』和与他人的『连结』。常理上讲，无法和自己建立『连结』。\n你在世界上留下的痕迹，都能称其为与世界的『连结』。断开这种『连结』并非让痕迹消失，而是让痕迹不再指向你，世界无法识别你。\n与他人的『连结』是你留在他人心中地位、印象、亲密关系等的总和。这种『连结』无法主动断开，除非在极端情况下消耗至断开。\n『连结』是向外建立的。『连结』的唯一结点则是『存在』。\n\n二、和「薛定谔」的关系\n“「薛定谔」中与此刻的自己建立的『连结』，实际上是通过“此刻”自己的所有『连结』反推出来的。”（即：由此刻自己的全部『连结』反推。）\n除非在这一个小时内做出了什么惊为天人的大事，否则必然“不存在于世”。\n\n三、强弱程度\n『连结』有着强弱程度。\n“与世界的『连结』”的强弱，视存活时长与活动烈度而定。时长越长、活动越多，『连结』越强。“与他人的『连结』”也会影响“与世界的『连结』”的强弱。\n“与他人的『连结』”的强弱，可以将其理解为“好感度”或“恨意度”的绝对值。绝对值越高，『连结』越强。\n『连结』越强，越耐消耗、效果越好。\n\n四、消耗的副作用\n与他人建立的『连结』被消耗后，会出现情感缺失、印象模糊的副作用。但『连结』不会影响记忆本身。\n『连结』被消耗至断开后，与之连结的人将失去对其的所有“感触”。记忆仍然存在，但回忆时却如同旁观者。'},
+ {name:'『流向』', en:'RYŪKŌ', cat:'term', tag:'对应术式 理非道', brief:'可理解为“咒力的意图”',
+  body:'一、定义\n可理解为“咒力的意图”。\n咒力“要凝聚成咒灵”、“要配合术师完成术式”、“要避开即将到来的攻击”之类，即『流向』。\n『流向』不是情绪，也不是“通知”。\n\n二、“细分项”与“总趋势”\n『流向』分为“细分项”和“总趋势”，上述举例属于“细分项”。就好比一整个学校的学生各自有各自要做的不同的家庭作业，这是“细分项”。但某天他们都要迎接相同的期末考试，这是“总趋势”。咒力在处理当下状况的时候，也会在冥冥之中缓慢推进“总趋势”的进展。因此，术师得以知晓未来将要发生的大事件。\n至于咒力如何知晓“总趋势”，或许就像违反了『束缚』的存在会遭受惩罚一样，是某种贯穿了天与地的意志吧。'},
+ {name:'组合式怨灵', en:'COMPOSITE ONRYŌ', cat:'term', tag:'对应术式 以尽千业', brief:'类似过咒怨灵的“组合式怨灵”',
+  body:'关于辻华月研究出的创新用法：\n利用「以尽千业」收集众人对于某人的各种负面情绪和『连结』并转化为「功」，随后将此人濒死时逸散的灵魂用其捕获、与其结合，最终形成类似于过咒怨灵的“组合式怨灵”。\n经过「功」巩固后的灵魂（“组合式怨灵”）尽管不再纯净，但仍会被视作完整的灵魂，从而落回身体。\n由于灵魂能影响肉体，所以有着怨灵部分的灵魂也会导致肉体的异变。\n理想状态是异变出拥有理智且能够控制咒力的人咒嵌合体，但实验结果往往是失败的。'},
+ {name:'人咒嵌合体', en:'JINJU KESSEITAI', cat:'term', tag:'对应术式 以尽千业', brief:'以“组合式怨灵”为灵魂的肉体',
+  body:'以“组合式怨灵”为灵魂的肉体，即人咒嵌合体。\n由灵魂与肉体结合而成。由于灵魂能影响肉体，所以有着怨灵部分的灵魂也会导致肉体的异变。\n理想状态是异变出拥有理智且能够控制咒力的人咒嵌合体，但实验结果往往是失败的。'},
+ {name:'“黑粉”', en:'KOKUFUN', cat:'term', tag:'对应术式 以尽千业', brief:'人咒嵌合体崩溃后的遗骸',
+  body:'失败产物即“黑粉”，是人咒嵌合体崩溃后的遗骸。\n“黑粉”从功能上来说可视作一次性术式，向其中注入咒力以使用。术式为“黑粉”所属的人咒嵌合体觉醒的术式。\n在诅咒师市场很畅销，后来赫尔墨斯靠它们赚得盆满钵满。'}
+];
+/* ---------- ② 可点名词：显示文字 → 条目名 ---------- */
+var XG={'「存在」':'『存在』','『存在』':'『存在』','“存在”':'『存在』',
+        '「连结」':'『连结』','『连结』':'『连结』','“连结”':'『连结』',
+        '「流向」':'『流向』','『流向』':'『流向』','“流向”':'『流向』',
+        '「组合式怨灵」':'组合式怨灵','“组合式怨灵”':'组合式怨灵',
+        '人咒嵌合体':'人咒嵌合体','「黑粉」':'“黑粉”','“黑粉”':'“黑粉”'};
+var KEYS=Object.keys(XG).sort(function(a,b){return b.length-a.length;});
+var XRE=new RegExp(KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'),'g');
+var PTR='。本页不再重复，详见「设定」页 →「名词解释」。';
+
+/* ---------- ③ 术式数据清理（只在运行时改，主程序文件不动） ---------- */
+function patchTechsec(){
+ var TS=(typeof TECHSEC!=='undefined')?TECHSEC:null; if(!TS||TS.__g26) return; TS.__g26=1;
+ function ptr(t,msg){ return {t:t,q:'',p:[msg+PTR],n:[]}; }
+ function T(key,pred,pt){ if(!TS[key])return; var keep=(TS[key].sections||[]).filter(function(s){return !pred(s.t||'');}); keep.push(pt); TS[key].sections=keep; }
+ T('万象归一',function(t){return t.indexOf('名词解释')===0;},ptr('名词相关·详见「设定」页','关于『存在』与『连结』的名词解释已移至「设定」页 →「名词解释」'));
+ T('理非道',function(t){return t.indexOf('名词解释')===0;},ptr('名词相关·详见「设定」页','关于『流向』的名词解释已移至「设定」页 →「名词解释」'));
+ T('以尽千业',function(t){return t.indexOf('延伸应用')===0;},ptr('延伸应用·详见「设定」页','关于组合式怨灵、人咒嵌合体、“黑粉”的说明已移至「设定」页 →「名词解释」'));
+ /* 理非道「映射」节里的『流向』释义整段删除 */
+ (function(){ var E=TS['理非道']; if(!E)return; E.sections.forEach(function(s){
+   if(s.t.indexOf('映射')>=0&&s.p){ var bad=/『流向』|可理解为|『流向』分为|至于咒力如何知晓/;
+     s.p=s.p.filter(function(x){ return !(bad.test(x)&&x.length<200); }); } }); })();
+ /* 术式正文里旧的那几句“将在名词解释·X中详细描述/解释” */
+ (function walk(v){ if(typeof v==='string'){ v=v.split('将在名词解释·').join('详见「设定」页 →「名词解释」的').split('中详细描述').join('。').split('中详细解释').join('。'); return v; }
+   if(Array.isArray(v)) return v.map(walk); if(v&&typeof v==='object') Object.keys(v).forEach(function(k){v[k]=walk(v[k]);}); return v; })(TS);
+}
+
+/* ---------- ④ 金色可点名词 ---------- */
+function mark(root,cur){
+ if(!root||root.nodeType!==1||root.__g26busy) return; root.__g26busy=1;
+ try{
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),ns=[],n;
+  while(n=w.nextNode()) ns.push(n);
+  ns.forEach(function(node){
+   var p=node.parentNode; if(!p||p.nodeName==='A'||/SCRIPT|STYLE/.test(p.nodeName)) return;
+   if(p.classList&&(p.hasAttribute&&p.hasAttribute('data-tech')||p.classList.contains('g26-t')||p.classList.contains('sec-t'))) return;
+   var s=node.nodeValue; if(!s) return;
+   var m,last=0,frag=null; XRE.lastIndex=0;
+   while((m=XRE.exec(s))){ var dest=XG[m[0]]; if(dest===cur){continue;}
+    if(!frag) frag=document.createDocumentFragment();
+    if(m.index>last) frag.appendChild(document.createTextNode(s.slice(last,m.index)));
+    var a=document.createElement('a'); a.href='javascript:;'; a.className='g26-t'; a.setAttribute('data-term',dest); var __d=normN(m[0]);var __t=TERMS.filter(function(x){return normN(x.name)===__d;})[0]; a.textContent=(__t&&/[「『]/.test(__t.name))?('『'+__d+'』'):__d;
+    frag.appendChild(a); last=m.index+m[0].length; }
+   if(frag){ if(last<s.length) frag.appendChild(document.createTextNode(s.slice(last))); node.parentNode.replaceChild(frag,node); }
+  });
+ }catch(e){} finally { root.__g26busy=0; }
+}
+function scrollTop(){ try{window.scrollTo(0,0);}catch(e){} }
+var RET='#/setting';
+/* 记录用户当前所在的“底层页面”，词条/术式原文关闭后返回这里（从术式页点来就回术式页） */
+document.addEventListener('click',function(){ var pg=document.querySelector('.page.active'); var m=pg&&pg.id&&pg.id.match(/^page-(home|char|chron|tech|set)$/); if(m) RET={home:'#/',char:'#/character',chron:'#/chronicle',tech:'#/technique',set:'#/setting'}[m[1]]; },true);
+/* RET 由点击追踪维护 */
+var SETNAME='名词解释';
+function goSetPage(){ var a=document.querySelector('.drawer a[href="#/setting"]')||document.querySelector('[data-go="set"]'); if(a&&typeof a.click==='function') a.click(); }
+function normN(n){ return String(n||'').replace(/[「」『』“”"]/g,'').trim(); }
+function openTerm(name,H){
+ var it=termByName(name)||TERMS.filter(function(x){return normN(x.name)===normN(name);})[0]||TERMS.filter(function(x){return normN(name).indexOf(normN(x.name))>=0;})[0];
+ var back=H||RET||'#/setting';
+ goSetPage();
+ if(it&&typeof openDetail==='function') openDetail(it,TERMS,it.name,back);
+ scrollTop();
+ /* 定位：从角色页点名词进来时，滚到该词条标题（等回顶守护窗口过后执行） */
+ try{ if(window.__SECJUMP_TERM && typeof window.__GXSCROLL==='function'){ window.__GXSCROLL('term',window.__SECJUMP_TERM); window.__SECJUMP_TERM=''; } }catch(e){}
+ try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){}
+}
+window.__G26openTerm=openTerm;
+window.openTerm=openTerm;
+function buildSet(){
+ var el=document.getElementById('setList'); if(!el||typeof openDetail!=='function'||el.__g26) return; el.__g26=1;
+ var old=(typeof SETTINGS!=='undefined')?SETTINGS:[];
+ var restCat=(typeof SETTING_CATS!=='undefined')?SETTING_CATS:{};
+ var rmv={'名词解释':1,'组合式怨灵':1,'人咒嵌合体':1,'黑粉':1};
+ var rest=old.filter(function(it){return !rmv[it.name];});
+ var all=TERMS.concat(rest);
+ var order=[['term',SETNAME]]; Object.keys(restCat).forEach(function(k){ if(k!=='term') order.push([k,restCat[k]]); });
+ el.innerHTML='';
+ order.forEach(function(pair){
+  var items=all.filter(function(it){return it.cat===pair[0];}); if(!items.length) return;
+  var h=document.createElement('div'); h.className='set-group'; h.textContent=pair[1]; el.appendChild(h);
+  items.forEach(function(it){
+   var row=document.createElement('div'); row.className='list-item';
+   row.innerHTML='<div class="li-t">'+it.name+'</div><div class="li-tag">'+(it.tag||'')+'</div>';
+   /* 与「规则类咒灵」等条目一致：点按进入独立详情页 */
+   row.addEventListener('click',function(){ RET='#/setting'; if(typeof openDetail==='function') openDetail(it,items,it.name,'#/setting'); try{ scrollTop(); }catch(e){} try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){} });
+   el.appendChild(row);
+  });
+ });
+ if(typeof window.renderSettings==='function'&&SETTINGS&&SETTINGS.__g26done!==1){}
+}
+/* 兜底：若主程序的 renderSettings 之后被再次调用，重新插入到 #setList */
+(function(){ var rs=window.renderSettings; })();
+/* 名词条目正文渲染（无小节分隔，纯段落，与其他设定条目一致） */
+function termBody(it,dBody){
+ dBody.classList.remove('techsec'); delete dBody.dataset.tech; dBody.innerHTML=''; dBody.dataset.g26term=it.name;
+ String(it.body||'').split(/\n+/).map(function(s){return s.trim();}).filter(Boolean).forEach(function(t){
+  var p=document.createElement('p');
+  var i=t.indexOf('@TECH@');
+  if(t.indexOf('N|')===0){ p.className='note'; t=t.slice(2); }
+  if(i>=0){ var tech=t.slice(i+6); t=t.slice(0,i); var a=document.createElement('a'); a.href='javascript:;'; a.className='g26-t'; a.setAttribute('data-tech',tech); a.textContent='「'+tech+'」'; p.appendChild(document.createTextNode(t)); p.appendChild(a); }
+  else p.textContent=t;
+  dBody.appendChild(p);
+ });
+ mark(dBody,it.name);
+}
+function termByName(n){ return TERMS.filter(function(x){return x.name===String(n||'').trim();})[0]||null; }
+/* 包住主程序的渲染函数：名词条目走本模块；术式渲染后标记金色名词 */
+var __rt=window.__renderTech;
+window.__renderTech=function(name,dBody){
+ patchTechsec();
+ var d=dBody||document.getElementById('dBody');
+ if(d) delete d.dataset.g26term;
+ var it=termByName(name);
+ if(it&&d){ termBody(it,d); return true; }
+ var r=false; try{ r=__rt?__rt.apply(this,arguments):false; }catch(e){}
+ if(r&&d){ mark(d,''); } return r;
+};
+/* data-tech 链接由 openAny 统一处理 */
+
+/* ---------- ⑥ 样式 ---------- */
+var st=document.createElement('style'); st.textContent=
+ '.g26-group{margin-top:28px;width:100%;font-family:"Noto Serif JP",serif;font-size:13px;letter-spacing:.25em;color:var(--gold);padding-bottom:6px;border-bottom:1px solid rgba(224,212,168,.3);}'+
+ '#setList .g26-group:first-child{margin-top:8px;}'+
+ 'a.g26-t{color:var(--gold)!important;text-decoration:none;border-bottom:1px dashed rgba(224,212,168,.55);cursor:pointer;}'+
+ 'a.g26-t:hover{color:#fff!important;border-bottom-color:#fff;}'+
+ '.g26-flash{animation:g26fl .5s ease 3;}@keyframes g26fl{0%,100%{background:rgba(224,212,168,0);}50%{background:rgba(224,212,168,.16);}}';
+document.head.appendChild(st);
+/* ---------- ⑦ 启动 ---------- */
+function boot(){ patchTechsec(); buildSet(); }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+
+var findTech=function(n){return (typeof TECH!=='undefined'&&TECH.find?TECH.find(function(x){return x.name===n;}):null)||{name:n,en:'',tag:'',body:''};};
+/* ===== 本次改动：删掉底部“查看对应术式原文”，改为点标题「对应术式」框 / 正文金色名词直接跳转 ===== */
+var TECHN=function(t){return String(t||'').replace(/^对应术式\s*/,'').replace(/[·\s]/g,'');};
+var TECHNAME={'理非道':'理非道','万象归一':'万象归一','以尽千业':'以尽千业'};
+var LASTBASE='#/setting';
+function BASE(){var a=document.querySelectorAll('.page');for(var i=0;i<a.length;i++){if(a[i].classList.contains('active')&&/^page-/.test(a[i].id)){var m=a[i].id.match(/^page-(home|char|chron|tech|set)$/);if(m)return {home:'#/',char:'#/character',chron:'#/chronicle',tech:'#/technique',set:'#/setting'}[m[1]];}}return null;}
+var MB=null; /* 名词→术式 的返回记忆 {term,back} */
+/* dTag 与列表标签：指向术式 */
+function techOf(txt){var n=TECHN(txt);return TECHNAME[n]||(TECHSEC[n]?n:null);}
+document.addEventListener('click',function(ev){
+  var h=BASE(); if(h) LASTBASE=h;
+  try{
+    var tg=ev.target.closest?ev.target.closest('#dTag'):null;
+    if(tg&&detailEl.classList.contains('active')&&document.getElementById('dName')&&!document.getElementById('dBody').dataset.tech){
+      var tn=techOf(tg.textContent);
+      if(tn){ ev.preventDefault(); ev.stopPropagation();
+        MB={term:(termByName(document.getElementById('dName').textContent)||{name:document.getElementById('dName').textContent}).name,back:LASTBASE||'#/setting'};
+        /* 修复：以前这里只传 [findTech(tn)] 单项列表，openDetail 里 list.length>1 不成立，
+           上下条不构建、悬浮条被清空并 display:none —— 从名词页点「对应术式」进术式页后
+           底部 PREV/CLOSE/NEXT 全部消失。改为传完整 TECH 列表，openDetail 会按 name 命中
+           当前项并构建上一条/下一条，行为与从术式列表点进来的页面一致。 */
+        var __tlist=(typeof TECH!=='undefined'&&TECH.length)?TECH:[findTech(tn)];
+        openDetail({name:tn,en:'',tag:'',body:''},__tlist,tn,'#/technique');
+        return; }
+    }
+    var a=ev.target.closest?ev.target.closest('a.g26-t[data-term]'):null;
+    if(a){
+      /* 修复：金色词的 data-term 带书名号/引号（如『连结』），而 TERMS 条目名也带符号。
+         旧代码先 normN 去掉符号再用 termByName 精确匹配，永远匹配不上，导致
+         『存在』『连结』『流向』「黑粉」等点不动。这里改为：先按原值精确匹配，
+         再按去符号后的归一化值匹配，命中后传条目真实名字给 openTerm。 */
+      var raw=a.getAttribute('data-term')||a.textContent||'';
+      var dest=normN(raw);
+      var it=termByName(raw)||termByName(dest)||TERMS.filter(function(x){return normN(x.name)===dest;})[0]||null;
+      if(it){ ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation&&ev.stopImmediatePropagation();
+        var db=document.getElementById('dBody');
+        openTerm(it.name, db&&db.dataset.tech?LASTBASE:BASE()); }
+    }
+  }catch(e){}
+},true);
+/* 从“名词→术式”页点返回：回到原名词条目（一次性） */
+document.getElementById('detailBack').addEventListener('click',function(ev){
+  if(MB&&document.getElementById('dBody').dataset.tech){
+    var t=MB.term,b=MB.back; MB=null; ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+    openTerm(t,b||'#/setting');
+    /* 恢复名词页上次滚动位置（而非弹回顶部）；取缓存，取不到才回顶 */
+    try{
+      var _s=null; try{ _s=(window.__RSTACK_scrollMem&&window.__RSTACK_scrollMem['term|'+t])||null; }catch(_){}
+      if(_s&&(window.__restoreScrollPos)) window.__restoreScrollPos(_s); else window.scrollTo(0,0);
+    }catch(e){ window.scrollTo(0,0); }
+  }
+},true);
+/* 样式：可点的“对应术式”框 */
+var st=document.createElement('style');
+st.textContent='#dTag{cursor:pointer;} #dTag:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(224,212,168,.25);} #dTag::after{content:" ›";opacity:.6;}';
+document.head.appendChild(st);
+window.__G26={boot:boot,buildSet:buildSet,terms:TERMS};
+})();
+
+/* ==================== [script块3] g40-script ==================== */
+(function(){
+'use strict';
+var NAMES=['存在','连结','流向','组合式怨灵','人咒嵌合体','黑粉'];
+var HEAD=/^[一二三四五六七八九十]+\s*[、\.．]/;
+function $(id){return document.getElementById(id);}
+function norm(n){return String(n||'').replace(/[「」『』“”"·\s]/g,'').trim();}
+function isTerm(){var n=$('dName'),b=$('dBody');return !!(n&&b&&b.hasAttribute('data-g26term')&&NAMES.indexOf(norm(n.textContent))>=0);}
+
+/* ④ 「一、」金色大标题 */
+function fmtHeads(){var b=$('dBody');if(!b||!isTerm())return;Array.prototype.forEach.call(b.querySelectorAll('p'),function(p){if(p.dataset.g40h)return;var t=(p.textContent||'').trim();if(HEAD.test(t)&&t.length<=30){p.dataset.g40h='1';p.classList.add('g40-h');try{var __h=t.replace(/^[「『]+|[」』]+$/g,'').trim();if(__h.length<=12){p.dataset.termAnchor=__h;p.id='term-'+encodeURIComponent(__h);}}catch(e){}}});}
+/* ④ 理·非·道 → 理非道（含 #dTag 金框内部文字，只改文字、不删框） */
+function fixDot(el){
+ var sel=['#dTag','#dName','#dEn','#dBody'];
+ var roots=el?[el]:[]; if(!el){for(var i=0;i<sel.length;i++){var r=$(sel[i].slice(1));if(r)roots.push(r);}}
+ roots.forEach(function(root){Array.prototype.forEach.call(root.childNodes,function walk(nd){
+  if(nd.nodeType===3){var v=nd.nodeValue.replace(/理\s*[·・]\s*非\s*[·・]\s*道/g,'理非道').replace(/理\s*[·・]\s*非道/g,'理非道').replace(/理非\s*[·・]\s*道/g,'理非道').replace(/理\s*·\s*非\s*·\s*道/g,'理非道');if(v!==nd.nodeValue)nd.nodeValue=v;}
+  else if(nd.nodeType===1&&!/^(SCRIPT|STYLE)$/.test(nd.tagName)){Array.prototype.forEach.call(nd.childNodes,walk);}
+ });});
+ var tg=$('dTag'); if(tg&&tg.textContent&&tg.textContent.indexOf('对应术式')>=0&&!tg.querySelector('a')){tg.setAttribute('data-g40tech','1');}else if(tg){tg.removeAttribute('data-g40tech');}
+}
+/* ③ 钉在顶部：从名词跳术式后，头部（名字＋罗马音＋金框）完整出现在最上方 */
+var __pin=0;
+function pinTop(){
+ if(location.hash!=='#/detail')return;
+ __pin++; var my=__pin;
+ var d=document.querySelector('.detail.active'); if(d)d.classList.add('g40-top');
+ function once(){try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;var a=document.querySelector('.detail.active');if(a)a.scrollTop=0;}catch(e){}}
+ once();
+ var n=0; var t=setInterval(function(){ if(my!==__pin||location.hash!=='#/detail'){clearInterval(t);return;} once(); if(++n>16){clearInterval(t); if(d)d.classList.remove('g40-top');} },70);
+}
+/* ② 名词 → 术式：在“渲染层”补全头部。旧模块的点击、本站任何入口都绕不过这里，
+      所以罗马音（BANSHŌ ITSUKI 等）和金框（转换·连结 等）一定跟正常打开术式页一样出现 */
+var __realRT=(typeof window.__renderTech==='function')?window.__renderTech:null;
+if(__realRT){
+ window.__renderTech=function(name,dBody){
+  var r=__realRT.apply(this,arguments);
+  try{
+   var dn=$('dName'),de=$('dEn'),dt=$('dTag'),db=$('dBody');
+   if(db&&!db.hasAttribute('data-g26term')&&dn&&de&&dt){
+    var T=(typeof TECH!=='undefined'&&TECH.find)?TECH.find(function(x){return x.name===name||(norm(x.name)===norm(name));}):null;
+    if(T){
+     if(de&&!(de.textContent||'').trim()&&T.en)de.textContent=T.en;
+     if(dt&&!(dt.textContent||'').trim()&&T.tag)dt.textContent=T.tag;
+    }
+   }
+  }catch(e){}
+  return r;
+ };
+}
+/* 返回名词页时也保住头部，并把“→ ›”只留给名词页的「对应术式」框 */
+var __was=false,__tg='';
+function watch(){
+ if(location.hash!=='#/detail')return;
+ var t=$('dTag'),b=$('dBody');
+ var isT=isTerm();
+ if(isT&&b&&b.hasAttribute('data-g26term')){__was=true;__tg=t?(t.textContent||''):'';}
+ else if(__was||(__tg&&t&&(t.textContent||'')!==__tg)){__was=false;__tg='';pinTop();}
+}
+function tick(){try{fixDot();fmtHeads();watch();}catch(e){}}
+/* 名词页金框点击进入术式 的记忆（与 g26 模块的 MB 并行，保证返回能回去） */
+document.addEventListener('click',function(){
+ var a=document.querySelector('.page.active');
+ if(a&&/^page-set$/.test(a.id||''))window.__LASTBASE='#/setting';
+},true);
+setInterval(tick,350);
+void 0;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){void 0;tick();},420);});else setTimeout(function(){void 0;tick();},420);
+})();
+
+/* ==================== [script块4] g41-script ==================== */
+(function(){
+'use strict';
+var f=document.getElementById('filters'); if(!f) return;
+f.classList.add('g41mode');
+/* 禁止换行挤压：一排内按钮永远同行，窄屏等比缩小而不是折行 */
+function fix(){
+  var rows=f.querySelectorAll('.filter-row');
+  Array.prototype.forEach.call(rows,function(r){
+    var bs=r.querySelectorAll('.filter-btn'); if(bs.length<2) return;
+    r.style.flexWrap='nowrap';
+    var min=bs[0].style.minWidth;
+    for(var w=132;w>=70;w-=2){
+      Array.prototype.forEach.call(bs,function(b){b.style.minWidth=w+'px';b.style.paddingLeft='6px';b.style.paddingRight='6px';});
+      if(r.scrollWidth<=r.clientWidth+1) break;
+    }
+  });
+}
+fix();
+window.addEventListener('resize',fix);
+setTimeout(fix,400);
+})();
+
+/* ==================== [script块5] g72-back-scroll ==================== */
+/* ===== 返回时保留“各列表页各自”的滚动位置（v3 · 按页面独立记忆）=====
+   站点为 hash 路由：closeDetail() 与 go() 都会执行 window.scrollTo(0,0) 强制回顶。
+   本补丁只做三件事，且每个列表页各自记一份、互不干扰：
+     ① 浏览列表页时，把滚动位置记到 memo[当前页key]（详情页打开期间不记）；
+     ② 在详情页里点“返回/按 Esc/关闭”的瞬间，记下“来源列表页key”；
+     ③ 把紧随其后的那次 scrollTo(0,0) 改成恢复到“该来源页自己记住的位置”。
+   不使用定时守护/强制锁，恢复完立即放手，正常滚动、切页回顶都不受影响。 */
+(function(){
+  var ID2KEY={'page-home':'home','page-char':'char','page-chron':'chron','page-tech':'tech','page-set':'set'};
+  var detail=document.getElementById('detail');
+  function detailActive(){ return !!(detail&&detail.classList.contains('active')); }
+  function Y(){ return window.scrollY||document.documentElement.scrollTop||0; }
+
+  /* 关键：详情页打开时，所有 .page 都会失去 active，无法用 .page.active 反查来源页。
+     因此全程盯着“最近一个处于 active 的列表页”，记在 pageCtx，打开详情期间保持其值不变。 */
+  var pageCtx=null;
+  function syncCtx(){ var p=document.querySelector('.page.active'); if(p&&ID2KEY[p.id]) pageCtx=ID2KEY[p.id]; }
+  syncCtx();
+  var pMo=new MutationObserver(syncCtx);
+  document.querySelectorAll('.page').forEach(function(p){ pMo.observe(p,{attributes:true,attributeFilter:['class']}); });
+
+  var memo={};        // 每个列表页各自的滚动位置，如 {home:0, char:320, tech:140, set:80}
+  var returnKey=null; // 本次详情页要返回的来源列表页key（仅返回瞬间有效）
+  var restoring=false, restoreTimer=0, clearTimer=0;
+  var navIntent=false, navTimer=0; // 正在通过 MENU/入口切页（不是“返回”），不恢复滚动位置
+  /* 供主脚本在收起详情页时同步取消“返回恢复” */
+  window.__g72cancel=function(){ returnKey=null; restoring=false; navIntent=true; clearTimeout(navTimer); navTimer=setTimeout(function(){navIntent=false;},420); };
+  var nativeTo=window.scrollTo?window.scrollTo.bind(window):function(){};
+
+  /* ① 分页面记录滚动（详情页打开期间不记） */
+  window.addEventListener('scroll',function(){
+    if(restoring||detailActive()) return;
+    if(pageCtx) memo[pageCtx]=Y();
+  },{passive:true});
+
+  /* ③ 拦截回顶：仅在“从详情返回”的短窗口内，把 scrollTo(0,0) 改回来源页位置 */
+  window.scrollTo=function(a,b){
+    var top=(a&&typeof a==='object')?a.top:(arguments.length===2?b:(typeof a==='number'?a:0));
+    if(top===0 && returnKey && memo[returnKey]>0){
+      var y=memo[returnKey];
+      restoring=true; nativeTo(0,y);
+      clearTimeout(restoreTimer); restoreTimer=setTimeout(function(){ restoring=false; },160);
+      return;
+    }
+    return nativeTo.apply(window,arguments);
+  };
+
+  /* ② 点击/键盘：详情未开=准备打开(清空旧来源)；详情已开=即将返回(记来源页=pageCtx) */
+  document.addEventListener('click',function(e){
+    /* MENU/首页入口的切页不属于“返回详情”：不记来源页，并清掉旧值，切页正常回顶 */
+    if(e.target.closest && e.target.closest('[data-go]')){ window.__g72cancel(); return; }
+    if(navIntent) return;
+    if(detailActive()){ returnKey=pageCtx; }
+    else { returnKey=null; }
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&detailActive()){ returnKey=pageCtx; }
+  },true);
+  /* 打开详情：清掉残留来源，保证“打开详情”本身仍回到详情页顶部；关闭时兜底记来源页 */
+  if(detail){
+    var was=false;
+    new MutationObserver(function(){
+      var now=detail.classList.contains('active');
+      if(now&&!was){ returnKey=null; }
+      else if(!now&&was){
+        if(navIntent){ returnKey=null; restoring=false; }
+        else if(!returnKey){ returnKey=pageCtx; }
+        clearTimeout(clearTimer); clearTimer=setTimeout(function(){ returnKey=null; restoring=false; },360);
+      }
+      was=now;
+    }).observe(detail,{attributes:true,attributeFilter:['class']});
+  }
+  window.__g72=function(){ return JSON.stringify({memo:memo,returnKey:returnKey,pageCtx:pageCtx}); };
+})();
+
+/* ==================== [script块6] gfc-faction-color ==================== */
+(function(){
+var KEY='jc-faction-color-v3';
+if(window[KEY])return;window[KEY]=1;
+var C={exorcist:'#e0d4a8',curse:'#e05a5a',curses:'#6fa3dd',other:'#ffffff'};
+var MUTE={exorcist:'.55',curse:'.62',curses:'.62',other:'.5'};
+var CL=['fac-exorcist','fac-curse','fac-curses','fac-other'];
+var SEL='#grid .card .name-jp,#grid .card .name-en,.detail .detail-name,.detail .detail-en';
+function norm(x){return String(x||'').replace(/[\s　·・•･･]/g,'');}
+function gByTag(t){t=norm(t);if(/诅|詛/.test(t))return 'curse';if(/咒灵|咒靈/.test(t))return 'curses';if(/咒术|咒術/.test(t))return 'exorcist';if(t==='其他'||t==='其它')return 'other';return '';}
+function data(){try{if(typeof CHARACTERS!=='undefined'&&Object.prototype.toString.call(CHARACTERS)==='[object Array]')return CHARACTERS;}catch(e){}return [];}
+function grpOf(item){ // 只按数据分组判定，未知分组退回按标签
+var g=item&&item.group;
+if(g==='g64'){var base=gByTag(item&&item.tag);return base||'exorcist';}
+if(C[g])return g;
+return gByTag(item&&item.tag)||'other';
+}
+function entries(){ // [{g,name,en,tag}] 兼容 group 为 'exorcist' 或 'g41/g42' 等写法
+var out=[],ds=data();
+ds.forEach(function(c){
+var g=grpOf(c);out.push({g:g,name:norm(c.name),en:c.en||'',tag:norm(c.tag)});
+if(c.dual==='g64')out.push({g:g==='curse'?'exorcist':'curse',name:'',en:'',tag:''});
+});
+var gm=(typeof g64Char!=='undefined'&&g64Char&&g64Char.tag)?String(g64Char.tag):'';
+if(gm&&ds.length){out=out.map(function(o){if(o.name===''&&o.tag===''){var t=gByTag(gm);o.g=t||'exorcist';o.tag=norm(gm);}return o;});}
+return out;
+}
+function apply(el,g,mute){
+if(!el||!el.classList)return;
+if(el.getAttribute('data-fac')===g&&el.classList.contains('fac-'+g))return;
+el.classList.remove.apply(el.classList,CL);el.classList.add('fac-'+g);
+el.setAttribute('data-fac',g);
+el.style.setProperty('color','var(--fac-'+g+')','important');
+el.style.setProperty('opacity',mute?(MUTE[g]||'.5'):'','important');
+}
+function tagApply(t,g){if(!t)return;t.classList.remove.apply(t.classList,CL);t.classList.add('fac-'+g);t.style.setProperty('color','var(--fac-'+g+')','important');t.style.setProperty('border-color','var(--fac-'+g+')','important');t.style.setProperty('opacity','','important');}
+function detPage(){var ps=document.querySelectorAll?document.querySelectorAll('.detail'):[];for(var i=0;i<ps.length;i++){if(ps[i].classList&&ps[i].classList.contains('active'))return ps[i];}return null;}
+function same(a,b){a=norm(a);b=norm(b);return!!a&&a===b;}
+function all(){
+var es=entries(),cards=[],i,j;
+if(document.querySelectorAll)cards=document.querySelectorAll('#grid .card');
+var onlyList=document.querySelectorAll&&document.querySelectorAll('#grid .card').length>1;
+var d=detPage(),dn=d&&d.querySelector?d.querySelector('.detail-name'):null;
+var en=d&&d.querySelector?d.querySelector('.detail-en'):null,tg=d&&d.querySelector?d.querySelector('.detail-tag'):null;
+var dg='';
+if(dn&&dn.textContent&&dn.textContent.trim()){
+var nm=norm(dn.textContent.trim()),tt=norm(tg&&tg.textContent||''),e;
+for(i=0;i<es.length;i++){e=es[i];if(e.name&&same(e.name,nm)&&(!e.tag||e.tag===tt||gByTag(tt)))dg=e.g;}
+if(!dg&&nm==='祲春秋祸')dg='other';
+if(!dg)dg=gByTag(tt)||'other';
+if(!onlyList||document.querySelector('.detail.active')){apply(dn,dg);apply(en,dg,true);tagApply(tg,dg);}
+}
+var used={};
+for(i=0;i<cards.length;i++){
+var jp=cards[i].querySelector?cards[i].querySelector('.name-jp'):null;if(!jp)continue;
+var ene=cards[i].querySelector('.name-en'),g='',e2,n2=norm(jp.textContent);
+if(dg&&onlyList&&same(n2,dn&&dn.textContent))g=dg;
+if(!g){for(j=0;j<es.length;j++){e2=es[j];if(e2.name&&same(e2.name,n2)&&!used['n'+j]){g=e2.g;used['n'+j]=1;break;}}}
+if(!g){for(j=0;j<es.length;j++){e2=es[j];if(e2.name&&same(e2.name,n2)){g=e2.g;break;}}}
+if(!g&&dg&&cards.length===1)g=dg;
+if(!g){for(j=0;j<es.length;j++){e2=es[j];if(e2.name&&n2&&(n2.indexOf(e2.name)>=0||e2.name.indexOf(n2)>=0)){g=e2.g;break;}}}
+if(!g)g='other';
+apply(jp,g);apply(ene,g,true);
+}
+if(document.querySelectorAll)document.querySelectorAll('#filters .filter-btn').forEach(function(b){var g=b.getAttribute&&b.getAttribute('data-group')||'';var k=C[g]?g:'other';b.style.setProperty('color','var(--fac-'+k+')','important');if(g==='all'||g==='g41'||g==='g42'||g==='g43')b.style.setProperty('color','','important');});
+}
+function hook(){
+var bs=document.querySelectorAll?document.querySelectorAll('#filters .filter-btn'):[];
+bs.forEach(function(b){if(b.getAttribute&&b.getAttribute('data-group')==='all')b.setAttribute('data-fac-all','1');});
+var css='#filters .filter-btn[data-group="exorcist"]{color:var(--fac-exorcist)!important}#filters .filter-btn[data-group="curse"]{color:var(--fac-curse)!important}#filters .filter-btn[data-group="curses"]{color:var(--fac-curses)!important}#filters .filter-btn[data-group="other"],#filters .filter-btn[data-group="all"]{color:var(--fac-other)!important}'
++'#grid .card .name-jp.fac-exorcist,#grid .card .name-en.fac-exorcist,.detail-name.fac-exorcist,.detail-en.fac-exorcist{color:var(--fac-exorcist)!important}'
++'#grid .card .name-jp.fac-curse,#grid .card .name-en.fac-curse,.detail-name.fac-curse,.detail-en.fac-curse{color:var(--fac-curse)!important}'
++'#grid .card .name-jp.fac-curses,#grid .card .name-en.fac-curses,.detail-name.fac-curses,.detail-en.fac-curses{color:var(--fac-curses)!important}'
++'#grid .card .name-jp.fac-other,.detail-name.fac-other{color:var(--fac-other)!important}#grid .card .name-en.fac-other,.detail-en.fac-other{color:var(--fac-other)!important;opacity:.5!important}'
++SEL+'{transition:color 1.1s ease}';
+var st=document.getElementById('jc-fac-dyn');if(!st&&document.head){st=document.createElement('style');st.id='jc-fac-dyn';document.head.appendChild(st);}if(st)st.appendChild(document.createTextNode(css));
+}
+var t0=0;function run(){all();if(document.querySelectorAll&&document.querySelectorAll('#grid .card .name-jp.fac-exorcist,#grid .card .name-jp.fac-curse,#grid .card .name-jp.fac-curses').length===0&&t0<60){t0++;setTimeout(run,250);}else if(t0&&t0<60){setTimeout(all,600);}}
+function boot(){t0=0;hook();run();}
+if(document.readyState&&document.readyState!=='loading')setTimeout(boot,0);else if(document.addEventListener)document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,0);},{once:true});else setTimeout(boot,0);
+if(window.addEventListener)window.addEventListener('load',function(){hook();setTimeout(all,50);setTimeout(all,400);},{once:false});
+if(document.addEventListener)document.addEventListener('click',function(){setTimeout(all,0);setTimeout(all,80);setTimeout(all,260);},true);
+if(window.addEventListener)window.addEventListener('hashchange',function(){setTimeout(all,0);setTimeout(all,120);setTimeout(all,400);});
+if(window.MutationObserver&&document.body){var mo=new MutationObserver(function(){setTimeout(all,0);setTimeout(all,120);});mo.observe(document.body,{childList:true,subtree:true});var g0=document.getElementById('grid');if(g0)mo.observe(g0,{attributes:true,subtree:true,attributeFilter:['class']});}
+if(window.setInterval)setInterval(function(){all();},1000);
+})();
+
+/* ==================== [script块7] anon ==================== */
+(function(){
+'use strict';
+function gx3Rgb(c){
+  if(!c) return '224,212,168';
+  var m=c.match(/rgba?\(([^)]+)\)/);
+  if(m){var p=m[1].split(',');return (parseInt(p[0],10)||0)+','+(parseInt(p[1],10)||0)+','+(parseInt(p[2],10)||0);}
+  return '224,212,168';
+}
+var gx3Clear=null;
+function gx3Run(){
+  var detail=document.getElementById('detail');
+  var dName=document.getElementById('dName'), dEn=document.getElementById('dEn'), dTag=document.getElementById('dTag'), dBody=document.getElementById('dBody');
+  if(!detail||!dName||!dEn||!dTag||!dBody) return;
+  // 与站点点击守卫完全一致：仅 g64 双身份详情页、未锁、非名词解释、点名字/罗马音才触发
+  function guard(t){
+    try{
+      if(typeof G64==='undefined'||!G64||!G64.cur) return false;
+      if(typeof G64LOCK!=='undefined'&&G64LOCK) return false;
+      if(!detail.classList.contains('active')) return false;
+      if(dBody.dataset&&dBody.dataset.g26term) return false;
+      return !!(t.closest('#dName')||t.closest('#dEn'));
+    }catch(e){return false;}
+  }
+  var els=[];
+  function cleanup(){
+    for(var i=0;i<els.length;i++){try{els[i].fx&&els[i].fx.cancel();}catch(e){} if(els[i].el&&els[i].el.parentNode)els[i].el.parentNode.removeChild(els[i].el);}
+    els.length=0;
+    [dName,dEn,dTag].forEach(function(n){ if(n) n.style.visibility=''; });
+  }
+  gx3Clear=cleanup;
+  function track(el){document.body.appendChild(el);els.push({el:el});return el;}
+  function anim(el,kf,opt){var a=el.animate(kf,opt);for(var i=0;i<els.length;i++){if(els[i].el===el)els[i].fx=a;}return a;}
+
+  function capture(old){
+    cleanup();
+    var rn=dName.getBoundingClientRect(), re=dEn.getBoundingClientRect(), rt=dTag.getBoundingClientRect();
+    if(rn.width<2||rn.height<2) return null;
+    // 旧名快照（克隆真实节点，自带站点分类色）
+    var snap=track(document.createElement('div')); snap.className='gx3-snap';
+    snap.style.top=rn.top+'px';
+    var n1=dName.cloneNode(true), n2=dEn.cloneNode(true), n3=dTag.cloneNode(true);
+    n1.style.marginTop='0'; n1.style.visibility=''; [n2,n3].forEach(function(n){n.style.marginTop='';n.style.visibility='';});
+    snap.appendChild(n1); snap.appendChild(n2); snap.appendChild(n3);
+    /* 退场：名字+罗马音+标签作为整体先"上浮飘走"，前段保持不透明，末段才淡出+晕开。
+       小字不再原地淡没，而是跟名字一起明显上移后再消散 */
+    anim(snap,[
+      {opacity:1,filter:'blur(0px)',transform:'translateY(0px)',offset:0},
+      {opacity:1,filter:'blur(1px)',transform:'translateY(-22px)',offset:.45},
+      {opacity:.85,filter:'blur(4px)',transform:'translateY(-40px)',offset:.72},
+      {opacity:0,filter:'blur(11px)',transform:'translateY(-60px)',offset:1}
+    ],{duration:620,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
+    setTimeout(function(){ if(snap&&snap.parentNode) snap.parentNode.removeChild(snap); },760);
+    // 切换期间隐藏真实节点，避免新旧名同屏“闪一下”
+    dName.style.visibility='hidden'; dEn.style.visibility='hidden'; dTag.style.visibility='hidden';
+    return {rgb:gx3Rgb(old), rn:rn, rt:rt};
+  }
+  function playFX(ctx){
+    if(!ctx) return;
+    var rgb=ctx.rgb, rn=ctx.rn, rt=ctx.rt;
+    var top=rn.top, h=(rt.bottom-rn.top)||rn.height, w=Math.max(260,rn.width*2.2);
+    var cx=rn.left+rn.width/2;
+    // ① 长方形从名字处往外扩大
+    var rect=track(document.createElement('div')); rect.className='gx3-rect';
+    rect.style.borderColor='rgba('+rgb+',.85)';
+    // 以名字区域为基准盒，围绕中心从 .4 倍扩大到 2.6 倍
+    rect.style.left=Math.round(cx-w/2)+'px'; rect.style.top=Math.round(top)+'px';
+    rect.style.width=Math.round(w)+'px'; rect.style.height=Math.round(h)+'px';
+    rect.style.transformOrigin='center center';
+    anim(rect,[{transform:'scale(.4)',opacity:.9},{transform:'scale(2.6)',opacity:0}],{duration:840,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
+    // ③ 带光点的横线：从屏幕最左飞到最右，穿过名字文字行垂直中心
+    var lineY=rn.top+rn.height/2;
+    var line=track(document.createElement('div')); line.className='gx3-line';
+    line.style.background='linear-gradient(90deg,transparent,rgba('+rgb+',.15) 8%,rgba('+rgb+',.85) 50%,rgba('+rgb+',.15) 92%,transparent)';
+    anim(line,[{transform:'translateX(-12vw)',opacity:0},{transform:'translateX(0vw)',opacity:1,offset:.18},{transform:'translateX(0vw)',opacity:1,offset:.82},{transform:'translateX(12vw)',opacity:0}],{duration:900,easing:'linear',fill:'forwards'});
+    line.style.top=Math.round(lineY)+'px';
+    var dot=track(document.createElement('div')); dot.className='gx3-dot';
+    dot.style.background='rgb('+rgb+')'; dot.style.boxShadow='0 0 9px 2px rgba('+rgb+',.8)'; dot.style.top=Math.round(lineY-4)+'px';
+    anim(dot,[{transform:'translateX(-6vw)',opacity:0},{transform:'translateX(0vw)',opacity:1,offset:.12},{transform:'translateX(94vw)',opacity:1,offset:.88},{transform:'translateX(108vw)',opacity:0}],{duration:900,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
+  }
+  function restore(){
+    [dName,dEn,dTag].forEach(function(n){ n.style.visibility=''; });
+    /* 入场：名字先上浮淡入，罗马音/标签随后跟上也上浮淡入（带轻微去模糊），
+       整体读起来是“新字从下方上浮进来”，而不是旧字消失后新字瞬现 */
+    try{ dName.animate([{opacity:0,transform:'translateY(14px)',filter:'blur(5px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'}); }catch(e){}
+    [dEn,dTag].forEach(function(n,i){
+      try{ n.animate([{opacity:0,transform:'translateY(12px)',filter:'blur(4px)'},{opacity:1,transform:'translateY(0)',filter:'blur(0)'}],{duration:420,delay:90+i*70,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'}); }catch(e){}
+    });
+    setTimeout(cleanup,560);
+  }
+  // 供 g64 v2 切换模块调用：① 拍旧名快照并隐藏真实名字；② 页面切到对方页后播放三段特效
+  window.__gx3snap=function(color){ try{ window.__gx3ctx=capture(color||getComputedStyle(dName).color); }catch(e){} };
+  window.__gx3play=function(){ var c=window.__gx3ctx; setTimeout(function(){ playFX(c); },30); setTimeout(restore,300); setTimeout(cleanup,900); };
+}
+gx3Run();
+})();
+
+/* ==================== [script块8] g81-detail-top ==================== */
+(function(){
+  if(window.__g80) return; window.__g80=1;
+  /* 修复：在角色列表往下翻后，点「上一条／下一条」或辻仪间⇄伊德里斯点名字进入较矮的详情页时，
+     新页面整体向上偏移（MENU 被顶出屏幕、底部留空）。原因：站点“返回列表恢复滚动位置”的机制
+     干扰了紧随其后的回顶。做法：仅在详情页内切换的短时间内接管回顶，之后立即交还。 */
+  var nativeTo=window.scrollTo?window.scrollTo.bind(window):function(){};
+  var forced=false, timer=0, guard=0;
+  function isDetail(){var d=document.getElementById('detail'); return !!(d&&d.classList&&d.classList.contains('active'));}
+  function top(){ try{ return window.scrollY||document.documentElement.scrollTop||0; }catch(e){ return 0; } }
+  function jump0(){
+    forced=true;
+    try{ nativeTo(0,0); }catch(e){}
+    try{ document.documentElement.scrollTop=0; document.body.scrollTop=0; }catch(e){}
+    var d=document.getElementById('detail'); if(d) d.scrollTop=0;
+  }
+  window.scrollTo=function(a,b){
+    if(forced) return nativeTo.apply(window,arguments);
+    var t=(a&&typeof a==='object')?a.top:(arguments.length===2?b:(typeof a==='number'?a:null));
+    if(t===0&&isDetail()){ jump0(); return; }
+    return nativeTo.apply(window,arguments);
+  };
+  function arm(){
+    jump0();
+    clearTimeout(timer); timer=setTimeout(function(){forced=false;},520);
+    clearInterval(guard); var n=0;
+    guard=setInterval(function(){ if(!forced||!isDetail()){clearInterval(guard);return;} if(top()>0) jump0(); if(++n>14){clearInterval(guard);forced=false;} },60);
+  }
+  window.__g80arm=arm;
+  window.__g80nav=false;
+  document.addEventListener('pointerdown',function(e){
+    if(e.target.closest&&(e.target.closest('#detail .detail-name')||e.target.closest('#detail .detail-en')||e.target.closest('#detail .detail-tag'))){
+      arm();
+    }
+  },true);
+  document.addEventListener('click',function(e){ if(window.__g80nav) arm(); },true);
+})();
+
+/* ==================== [script块9] pf-profile ==================== */
+/* ============================================================
+   角色简介统一格式模块（PROFILE v1）
+   - 在 CHARACTERS 项上读取 profile 字段，渲染为统一样式详情页
+   - 若无 profile，则回退到原有渲染（不影响其他角色）
+   - 六维：雷达图（SVG）＋ 右侧数值表
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---- 等级 → 数值（用于雷达图） ---- */
+var GRADE={ 'E':1,'D':2,'C':3,'B':4,'A':5,'S':6,'SS':7,'SSS':8 };
+function gv(g){ if(g==null) return 0; var s=String(g).trim().toUpperCase(); if(GRADE[s]) return GRADE[s];
+  var m=s.match(/([S])\s*\+\s*/); if(m) return 7; return parseFloat(s)||0; }
+/* 等级 → 条长百分比：整体拉长，SSS 顶满 100% */
+var BARPCT={'E':30,'D':42,'C':52,'B':62,'A':72,'S':83,'SS':93,'SSS':100};
+function barPct(g){ if(g==null) return 0; var s=String(g).trim().toUpperCase(); if(BARPCT[s]) return BARPCT[s];
+  var v=gv(g); return Math.min(Math.max(v/8*100,0),100); }
+
+var DIM=[
+  {k:'power',  t:'咒力总量'},
+  {k:'control',t:'咒力操纵'},
+  {k:'eff',    t:'咒力效率'},
+  {k:'taij',   t:'体术水平'},
+  {k:'body',   t:'体质'},
+  {k:'talent', t:'天赋'}
+];
+
+/* ---- 雷达图（SVG，六边形；含对标虚线圈） ---- */
+function radar(stats, size){
+  size=size||260;
+  var cx=size/2, cy=size/2+4, R=size*0.36;
+  var n=6, max=8, grid=[0.25,0.5,0.75,1];
+  var ns='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 '+size+' '+(size+8));
+  svg.setAttribute('class','pf-radar');
+  function pt(i,r){ var a=-Math.PI/2 + i*2*Math.PI/n; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }
+  function poly(r){ var p=[]; for(var i=0;i<n;i++) p.push(pt(i,r).map(function(v){return v.toFixed(2);}).join(',')); return p.join(' '); }
+  /* 网格 */
+  grid.forEach(function(g){
+    var el=document.createElementNS(ns,'polygon');
+    el.setAttribute('points',poly(R*g));
+    el.setAttribute('class','pf-rgrid');
+    svg.appendChild(el);
+  });
+  /* 轴线 */
+  for(var i=0;i<n;i++){ var l=document.createElementNS(ns,'line');
+    var p=pt(i,R); l.setAttribute('x1',cx); l.setAttribute('y1',cy); l.setAttribute('x2',p[0].toFixed(2)); l.setAttribute('y2',p[1].toFixed(2));
+    l.setAttribute('class','pf-raxis'); svg.appendChild(l); }
+  /* 对标圈（虚线）：取 profile.bench 中每个维度的最大等级 */
+  var bench=(stats&&stats.__bench)||null;
+  if(bench){
+    var bp=[]; for(var i=0;i<n;i++){ var v=gv(bench[DIM[i].k]); if(v>0) bp.push(pt(i,R*Math.min(v/max,1)).map(function(x){return x.toFixed(2);}).join(',')); }
+    if(bp.length===n){ var be=document.createElementNS(ns,'polygon'); be.setAttribute('points',bp.join(' ')); be.setAttribute('class','pf-rbench'); svg.appendChild(be); }
+  }
+  /* 数据面 */
+  var dp=[]; for(var i=0;i<n;i++){ var v=gv(stats[DIM[i].k]); dp.push(pt(i,R*Math.min(Math.max(v,0)/max,1)).map(function(x){return x.toFixed(2);}).join(',')); }
+  var poly2=document.createElementNS(ns,'polygon'); poly2.setAttribute('points',dp.join(' ')); poly2.setAttribute('class','pf-rarea'); svg.appendChild(poly2);
+  var stroke=document.createElementNS(ns,'polygon'); stroke.setAttribute('points',dp.join(' ')); stroke.setAttribute('class','pf-rline'); svg.appendChild(stroke);
+  /* 顶点 */
+  for(var i=0;i<n;i++){ var v=gv(stats[DIM[i].k]); var p=pt(i,R*Math.min(Math.max(v,0)/max,1));
+    var c=document.createElementNS(ns,'circle'); c.setAttribute('cx',p[0].toFixed(2)); c.setAttribute('cy',p[1].toFixed(2)); c.setAttribute('r','2.6'); c.setAttribute('class','pf-rdot'); svg.appendChild(c); }
+  /* 标签 */
+  for(var i=0;i<n;i++){ var p=pt(i,R+16); var t=document.createElementNS(ns,'text');
+    t.setAttribute('x',p[0].toFixed(2)); t.setAttribute('y',p[1].toFixed(2));
+    t.setAttribute('class','pf-rlabel'); t.setAttribute('text-anchor', Math.abs(p[0]-cx)<6?'middle':(p[0]>cx?'start':'end'));
+    t.setAttribute('dominant-baseline','middle'); t.textContent=DIM[i].t; svg.appendChild(t); }
+  return svg;
+}
+
+/* ---- 段落渲染 ---- */
+function sec(title){
+  var d=document.createElement('div'); d.className='pf-sec';
+  var h=document.createElement('div'); h.className='pf-sec-t'; h.textContent=title;
+  d.appendChild(h); return d;
+}
+function para(txt,cls){ var p=document.createElement('p'); if(cls)p.className=cls; p.textContent=txt; return p; }
+function hr(){ var d=document.createElement('div'); d.className='pf-hr'; d.innerHTML='<i></i>'; return d; }
+
+/* 正文支持行内标记：
+   「术式名」→ 跳术式页；『名词』→ 跳设定名词；“XXX”→ 强调 */
+function richText(el, txt){
+  var re=/「([^」]+)」|『([^』]+)』/g, last=0, m;
+  while((m=re.exec(txt))){
+    if(m.index>last) el.appendChild(document.createTextNode(txt.slice(last,m.index)));
+    if(m[1]!==undefined){
+      var a=document.createElement('a'); a.href='javascript:;'; a.className='pf-tech'; a.setAttribute('data-tech',m[1]); a.textContent='「'+m[1]+'」'; el.appendChild(a);
+    }else if(m[2]!==undefined){
+      var b=document.createElement('a'); b.href='javascript:;'; b.className='pf-term'; b.setAttribute('data-term',m[2]); b.textContent='『'+m[2]+'』'; el.appendChild(b);
+    }
+    last=re.lastIndex;
+  }
+  if(last<txt.length) el.appendChild(document.createTextNode(txt.slice(last)));
+}
+
+function buildProfile(p, dBody){
+  dBody.innerHTML=''; dBody.classList.add('pf'); dBody.classList.remove('techsec'); delete dBody.dataset.tech;
+
+  /* ① 题词 */
+  if(p.quote){ var q=document.createElement('div'); q.className='pf-quote';
+    String(p.quote).split(/\n+/).forEach(function(line,i){ var e=document.createElement('div'); e.textContent=line; q.appendChild(e); });
+    dBody.appendChild(q); }
+  /* ② 台词 */
+  if(p.line){ var l=document.createElement('div'); l.className='pf-line'; l.textContent=p.line; dBody.appendChild(l); }
+  if(p.quote||p.line) dBody.appendChild(hr());
+
+  /* ③ 信息表 */
+  if(p.info&&p.info.length){
+    var s3=sec('档案'); var tb=document.createElement('div'); tb.className='pf-info';
+    p.info.forEach(function(row){
+      if(row.k==='术式' && p.techLink) return;   // 底部已有「生得术式」入口，档案里不再重复
+      var r=document.createElement('div'); r.className='pf-info-r';
+      var k=document.createElement('div'); k.className='pf-info-k'; k.textContent=row.k;
+      var v=document.createElement('div'); v.className='pf-info-v';
+      if(row.tech){ var a=document.createElement('a'); a.href='javascript:;'; a.className='pf-tech'; a.setAttribute('data-tech',row.tech); a.textContent=row.v; v.appendChild(a); }
+      else v.textContent=row.v;
+      r.appendChild(k); r.appendChild(v); tb.appendChild(r);
+    });
+    s3.appendChild(tb); dBody.appendChild(s3); dBody.appendChild(hr());
+  }
+
+  /* ④ 故事片段（不显示“片段”标题，仅保留正文） */
+  if(p.story&&p.story.length){
+    var s4=document.createElement('div'); s4.className='pf-sec pf-sec--notitle';
+    p.story.forEach(function(t){ var pp=document.createElement('p'); pp.className='pf-story'; richText(pp,t); s4.appendChild(pp); });
+    dBody.appendChild(s4); dBody.appendChild(hr());
+  }
+
+  /* ⑤ 身世 */
+  if(p.origin&&p.origin.length){
+    var s5=sec('身世');
+    p.origin.forEach(function(t){ s5.appendChild(para(t)); });
+    dBody.appendChild(s5); dBody.appendChild(hr());
+  }
+
+  /* ⑥ 六维：雷达图＋右侧数值表 */
+  if(p.stats){
+    var s6=sec('能力参数');
+    var wrap=document.createElement('div'); wrap.className='pf-stats';
+    wrap.appendChild(radar(p.stats,260));
+    var tb2=document.createElement('div'); tb2.className='pf-stat-tb';
+    DIM.forEach(function(d){
+      var r=document.createElement('div'); r.className='pf-stat-r';
+      var top=document.createElement('div'); top.className='pf-stat-top';
+      var k=document.createElement('div'); k.className='pf-stat-k'; k.textContent=d.t;
+      var v=document.createElement('div'); v.className='pf-stat-v';
+      /* 对标写在等级字母前：如「（宿傩）SS」 */
+      var vtxt=(p.stats[d.k]!=null?p.stats[d.k]:'—');
+      if(p.bench&&p.bench[d.k]) vtxt='（'+p.bench[d.k]+'）'+vtxt;
+      v.textContent=vtxt;
+      top.appendChild(k);
+      top.appendChild(v); r.appendChild(top);
+      var bar=document.createElement('div'); bar.className='pf-stat-bar';
+      var f=document.createElement('i'); f.style.width=barPct(p.stats[d.k])+'%';
+      bar.appendChild(f); r.appendChild(bar); tb2.appendChild(r);
+    });
+    wrap.appendChild(tb2); s6.appendChild(wrap);
+    if(p.adv&&p.adv.length){
+      var ah=document.createElement('div'); ah.className='pf-adv-h'; ah.textContent='高级技巧'; s6.appendChild(ah);
+      var ad=document.createElement('div'); ad.className='pf-adv';
+      p.adv.forEach(function(t){ var sp=document.createElement('span'); sp.className='pf-adv-i'; sp.textContent=t; ad.appendChild(sp); });
+      s6.appendChild(ad);
+    }
+    dBody.appendChild(s6); dBody.appendChild(hr());
+  }
+
+  /* ⑦ 术式入口 */
+  if(p.techLink){
+    var s7=document.createElement('div'); s7.className='pf-techlink';
+    s7.innerHTML='<span class="pf-techlink-h">生得术式</span>';
+    var a=document.createElement('a'); a.href='javascript:;'; a.className='pf-techlink-a pf-tech'; a.setAttribute('data-tech',p.techLink.name);
+    a.textContent='「'+(p.techLink.name||'')+'」'; s7.appendChild(a);
+    if(p.techLink.desc){ var dd=document.createElement('div'); dd.className='pf-techlink-d'; dd.textContent=p.techLink.desc; s7.appendChild(dd); }
+    dBody.appendChild(s7); dBody.appendChild(hr());
+  }
+
+  /* ⑦·5 隐藏设定（排在术式之后） */
+  if(p.hidden&&p.hidden.length){
+    var sH=sec('隐藏设定');
+    p.hidden.forEach(function(t){ var pp=document.createElement('p'); pp.className='pf-story'; richText(pp,t); sH.appendChild(pp); });
+    dBody.appendChild(sH); dBody.appendChild(hr());
+  }
+
+  /* ⑦·6 创作灵感（排在术式之后） */
+  if(p.creation&&p.creation.length){
+    var sC=sec('创作灵感');
+    p.creation.forEach(function(t){ var pp=document.createElement('p'); pp.className='pf-story'; richText(pp,t); sC.appendChild(pp); });
+    dBody.appendChild(sC); dBody.appendChild(hr());
+  }
+}
+
+/* ---- 术式／名词跳转（统一入口）----
+   顶部档案「术式」链接(.pf-tech) 与 底部「生得术式」链接(.pf-techlink-a.pf-tech)
+   现在共用同一套选择器与同一条 openTechDetail 代码路径，行为完全一致：
+   淡入上浮过渡 + 记返回栈（返回回人物简介并恢复滚动位置）。 */
+function __pfJump(e){
+  var a=e.target&&e.target.closest?e.target.closest('.pf-tech,.pf-term'):null;
+  if(!a) return;
+  e.preventDefault(); e.stopPropagation();
+  if(a.classList.contains('pf-term')){
+    var __tn=a.getAttribute('data-term');
+    /* 与术式链接一致：打“来自人物简介”的来源意图 + 记下人物页当前滚动位置，
+       这样统一返回栈会把人物页压栈，退出名词页时回到该人物简介（而非角色列表） */
+    window.__CHAR_INTENT=Date.now();
+    try{ var __dsc0=document.getElementById('detail'); window.__CHARSCROLL={ y:window.scrollY||0, top:(__dsc0?__dsc0.scrollTop:0)||0 }; }catch(e){}
+    if(typeof window.openTerm==='function'){ window.openTerm(__tn); }
+    else if(typeof window.__G26openTerm==='function'){ window.__SECJUMP_TERM=__tn; window.__G26openTerm(__tn,'#/setting'); }
+    return;
+  }
+  var t=a.getAttribute('data-tech');
+  /* 显式来源意图：只有真正点人物简介里的术式/名词链接才打时间戳。
+     返回栈与根标记都以它为准，不再靠嗅探 dBody 的 pf 类（那个会因残留误判）。 */
+  if(a.classList.contains('pf-tech')){ window.__CHAR_INTENT=Date.now(); }
+  if(typeof window.openTechDetail==='function' && window.openTechDetail(t)===true) return;
+  if(typeof window.openTechPage==='function'){ window.openTechPage(t); return; }
+  if(typeof window.openAny==='function'){ try{ window.openAny('tech',t); }catch(_){} return; }
+  location.hash='#/technique';
+}
+document.addEventListener('click', __pfJump, true);
+
+
+/* 本次新增：从角色简介点术式 → 直接打开术式详情页（与点标签效果一致） */
+window.openTechDetail=function(tn){
+  try{ var __db=document.getElementById('dBody');
+    window.__TECHFROMCHAR=(__db&&__db.classList.contains('pf')&&__db.dataset&&__db.dataset.tech!=='1')?(window.__CHARPROFILE||null):null;
+  }catch(e){}
+  /* 记录人物页当前滚动位置，返回时恢复到你点跳转的地方（而非弹回顶部） */
+  try{ var __dsc=document.getElementById('detail');
+    window.__CHARSCROLL={ y:window.scrollY||0, top:(__dsc?__dsc.scrollTop:0)||0 };
+  }catch(e){}
+  /* 来源判断：只看“近期是否真点了人物简介里的术式链接”(显式意图)，不再嗅探 dBody 的 pf 类。
+     —— 从列表进术式时 dBody 可能残留上次的 pf 类，嗅探会误判成“来自人物”，
+        导致返回被甩去人物页；意图时间戳只在真正点击人物链接时写入，可靠。 */
+  try{
+    var __recentIntent=(Date.now()-(window.__CHAR_INTENT||0))<3000;
+    if(__recentIntent&&window.__CHARPROFILE){
+      window.__ROOT_FROM_CHAR={prof:window.__CHARPROFILE,scroll:window.__CHARSCROLL};
+    } else if(!window.__RETURNING){
+      /* 从术式列表/标签全新进术式：清掉残留人物来源根，并把返回栈/LAST 重置为 tech 起点 */
+      window.__ROOT_FROM_CHAR=null;
+      try{ if(typeof window.__RSTACK_JUMP==='function') window.__RSTACK_JUMP('tech', (typeof tn==='string'?tn:'')); }catch(e){}
+    }
+    /* 返回导航中(__RETURNING)既不动 ROOT 也不清栈，保留逐级返回的栈 */
+  }catch(e){}
+  try{
+    var n=String(tn||'').replace(/[「」『』“”"]/g,'').trim();
+    var T=(typeof TECH!=='undefined'&&TECH)?TECH:[];
+    var d=T.filter(function(x){return x.name===n||x.name.indexOf(n)>=0||n.indexOf(x.name)>=0;})[0]||null;
+    /* 新增：正文里写的子招式名（如万象流转/凝骨/万象化空/塑镠翠狱/弥轮/薛定谔，
+       并非独立术式条目）点击时不再跳空/跳去术式列表，而是落到它所属的术式页（万象归一）。 */
+    if(!d && typeof TECHSEC!=='undefined' && TECHSEC){
+      var __norm=function(s){return String(s||'').replace(/[「」『』“”"]/g,'').trim();};
+      for(var __tk in TECHSEC){ if(!TECHSEC.hasOwnProperty(__tk)) continue;
+        var __secs=(TECHSEC[__tk]&&TECHSEC[__tk].sections)||[];
+        for(var __i=0;__i<__secs.length;__i++){
+          var __tt=String(__secs[__i].t||'');
+          var __mm=__tt.match(/「([^」]+)」/);
+          var __nm=__mm?__norm(__mm[1]):__norm(__tt.replace(/^[^·]*·\s*/,''));
+          /* 名词解释节：不并进术式页，交给下面的名词跳转 */
+          if(__tt.indexOf('名词解释')>=0) continue;
+          /* 标题名匹配 */
+          if(__nm && (__nm===n || __nm.indexOf(n)>=0 || n.indexOf(__nm)>=0)){
+            d=T.filter(function(x){return x.name===__tk;})[0]||{name:__tk,en:'',tag:'',body:''};
+            window.__SECJUMP=__nm;   /* 记住落到哪一节，进父术式页后滚动定位 */
+            break;
+          }
+          /* 正文里点到的名字可能不是小节标题（如万象流转正文中的“重塑”、归降中的“誓词”），
+             这里再按小节正文全文中「」『』包裹的名字兜一层，命中同样落到该小节 */
+          if(!d){
+            var __bt=(__secs[__i].p||[]).join('\n')+'\n'+(__secs[__i].n||[]).join('\n');
+            var __re=/[「『]([^」』]+)[」』]/g,__m2;
+            while((__m2=__re.exec(__bt))){
+              var __cn=__norm(__m2[1]);
+              if(__cn && (__cn===n || __cn.indexOf(n)>=0 || n.indexOf(__cn)>=0)){
+                d=T.filter(function(x){return x.name===__tk;})[0]||{name:__tk,en:'',tag:'',body:''};
+                window.__SECJUMP=__nm||__cn; break;
+              }
+            }
+          }
+        }
+        if(d) break;
+      }
+    }
+    /* 正文用「」写的真名词（存在/连结/流向等）→ 跳名词页，而不是掉去术式列表 */
+    if(!d && ['存在','连结','流向','组合式怨灵','人咒嵌合体','黑粉'].indexOf(n)>=0){
+      try{ if(typeof window.__G26openTerm==='function'){ window.__G26openTerm(n,'#/setting');
+        window.__SECJUMP_TERM=n;   /* 名词：进名词页后滚到该词条 */
+        return true; } }catch(e){}
+    }
+    if(d&&typeof openDetail==='function'){
+      /* 关键：先关掉站点“返回恢复上次滚动位置”的拦截，否则 openDetail 里的回顶会被
+         改成跳到旧滚动位，再有兜底定时器拉回顶部，一来一回就“闪两下” */
+      try{ if(typeof window.__g72cancel==='function') window.__g72cancel(); }catch(e){}
+      openDetail({name:d.name,en:d.en||'',tag:d.tag||'',body:d.desc||d.body||'',img:d.img||''}, T, d.name, '#/technique');
+      /* 干净回顶：拦截已关，openDetail 内建的 scrollTo(0,0) 会直接生效 */
+      try{ var __d=document.getElementById('detail');
+        function __top(){ window.scrollTo(0,0); if(__d) __d.scrollTop=0;
+          var __b=__d&&__d.querySelector('.detail-body'); if(__b) __b.scrollTop=0;
+          document.documentElement.scrollTop=0; document.body.scrollTop=0; }
+        __top();
+        /* 回顶守护：站点会在详情内容渲染完后“晚触发”恢复上次滚动位置，多进几次后
+           会把我们这次回顶覆盖掉，导致进入术式停在非顶部。这里用 rAF 回灌+定时器+
+           scroll 守护，在 ~1.3s 窗口内持续把页面按在顶部，抗住站点的晚触发恢复。 */
+        if(typeof window.__forceTopGuard==='function'){ try{ window.__forceTopGuard(); }catch(e){} }
+        else{
+          [30,80,150,250,400,600,900,1200].forEach(function(ms){ setTimeout(__top,ms); });
+          var __t0=Date.now();
+          (function __lp(){ if(Date.now()-__t0>1200) return; __top(); requestAnimationFrame(__lp); })();
+          var __g0=Date.now();
+          function __onScr(){
+            if(Date.now()-__g0>1300){ window.removeEventListener('scroll',__onScr,true); return; }
+            if((window.scrollY||0)>2 || (__d&&__d.scrollTop>2)) __top();
+          }
+          window.addEventListener('scroll',__onScr,true);
+          setTimeout(function(){ window.removeEventListener('scroll',__onScr,true); },1400);
+        }
+      }catch(e){}
+      /* 关键：同步（不等一帧）加淡入 class。gx12t 用 id 优先级+!important 盖过原生
+         fadeUp，所以第一次绘制就是 gx12tIn 的首帧(opacity:0)，不会有原生淡入先画一帧
+         再被按回 0 重播的“闪两下” */
+      /* 过渡交给 __playDetailFade('in')：用 WAAPI 每次强制新建动画（不靠 class 重播，
+         彻底解决“第二次没动画”）；并互斥清掉返回的 gx13b，避免残留 !important 压制 */
+      try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){}
+      /* 定位：若这次是点“子招式名”进来的（指向父术式页），滚到对应那一节 */
+      try{ if(window.__SECJUMP) window.__GXSCROLL('tech',window.__SECJUMP); }catch(e){}
+      /* 记录来源：只有“正从人物简介(.pf)点进来”才记，返回时回到该人物简介 */
+
+      return true;
+    }
+  }catch(e){}
+  return false;
+};
+
+window.__renderProfile=function(item,dBody){ try{ if(!item||!item.profile) return false; buildProfile(typeof item.profile==='string'?JSON.parse(item.profile):item.profile,dBody); return true; }catch(e){ console.log('PFERR',e.message); return false; } };
+})();
+
+/* ==== 通用：详情过渡播放（WAAPI 每次强制新建，互斥清理对方 class，解决第二次不播） ==== */
+window.__playDetailFade=function(kind){
+ try{
+  var d=document.getElementById('detail'); if(!d) return;
+  /* 互斥：清掉进入/返回两套 class，避免残留 !important animation 互相压制 */
+  d.classList.remove('gx12t','gx13b');
+  try{ d.style.animation='none'; }catch(_){}
+  var b=d.querySelector('.detail-body'); if(b){ try{ b.style.animation='none'; }catch(_){} }
+  void d.offsetWidth;                        /* 强制回流，确保重置干净 */
+  var kf = (kind==='back')
+    ? [{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]
+    : [{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}];
+  try{ d.animate(kf,{duration:500,easing:'ease'}); }catch(_){}
+ }catch(e){}
+};
+
+/* ==== 通用：稳健恢复人物页滚动位置（rAF回灌+滚动守护，抗站点晚触发回顶） ==== */
+window.__restoreScrollPos=function(sc){
+ sc=sc||{y:0,top:0};
+ var __d=document.getElementById('detail');
+ function rst(){ try{
+   window.scrollTo(0, sc.y);
+   if(__d){ __d.scrollTop=sc.top; var b=__d.querySelector('.detail-body'); if(b) b.scrollTop=sc.top; }
+   document.documentElement.scrollTop=sc.y; document.body.scrollTop=sc.y;
+ }catch(_){} }
+ rst();
+ [30,80,150,250,400,600,900,1200].forEach(function(ms){ setTimeout(rst,ms); });
+ var t0=Date.now();
+ (function lp(){ if(Date.now()-t0>1200) return; rst(); requestAnimationFrame(lp); })();
+ /* 滚动守护：目标非顶部时，窗口内任何外部把页面弹离目标的回顶都被立即拉回 */
+ if((sc.y>0||sc.top>0)){
+   var g0=Date.now();
+   function onScr(){
+     if(Date.now()-g0>1300){ window.removeEventListener('scroll',onScr,true); return; }
+     if(Math.abs((window.scrollY||0)-sc.y)>2){ rst(); }
+   }
+   window.addEventListener('scroll',onScr,true);
+   setTimeout(function(){ window.removeEventListener('scroll',onScr,true); },1400);
+ }
+};
+
+
+/* ==== 角色页 → 术式详情 过渡（淡入上浮，无黑幕，只播一次，不干扰上下条转场） ==== */
+(function(){
+ var CSS='#detail.gx12t{animation:gx12tIn .5s ease both!important;}'
+ +'@keyframes gx12tIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}'
+ +'@media(prefers-reduced-motion:reduce){#detail.gx12t{animation:none!important;}}';
+ try{var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);}catch(e){}
+ function anim(){
+  try{
+   var d=document.getElementById('detail'); if(!d) return;
+   var b=d.querySelector('.detail-body')||d;
+   d.classList.remove('gx12t'); void d.offsetWidth; d.classList.add('gx12t');
+   if(b) b.style.animation='none';
+   setTimeout(function(){ d.classList.remove('gx12t'); },600);
+  }catch(e){}
+ }
+ var orig=window.openTechDetail;
+ window.openTechDetail=function(t){
+  /* 淡入已在 openTechDetail 内部同步处理（gx12t + gx12-nofade），
+     这里不再 setTimeout(anim,0) 重播，否则会二次重置透明度=闪两下 */
+  return orig?orig(t):undefined;
+ };
+})();
+
+/* ==== 从人物简介跳进术式页后，点「← 返回」回到该人物简介（一次性） ==== */
+(function(){
+ var CSS='#detail.gx13b{animation:gx13bIn .5s ease both!important;}'
+ +'@keyframes gx13bIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}'
+ +'@media(prefers-reduced-motion:reduce){#detail.gx13b{animation:none!important;}}';
+ try{var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);}catch(e){}
+ document.getElementById('detailBack').addEventListener('click',function(e){
+  var c=window.__TECHFROMCHAR;
+  if(!c) return;                                   /* 不是从人物简介来的，交给站点默认返回 */
+  window.__TECHFROMCHAR=null;
+  e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+  try{
+    /* 关键：先关掉站点“恢复上次滚动位置”拦截，否则它会在我们恢复之后又把页面弹回顶部(p1) */
+    try{ if(typeof window.__g72cancel==='function') window.__g72cancel(); }catch(_){}
+    if(typeof openDetail==='function'){
+      var list=(c.list&&c.list.length)?c.list:[c.item];
+      openDetail(c.item, list, c.key, c.back||'#/character');
+      var sc=window.__CHARSCROLL||{y:0,top:0}; window.__CHARSCROLL=null;
+      /* 稳健恢复：rAF回灌+滚动守护，抗站点晚触发回顶；返回过渡用统一 WAAPI 播放 */
+      try{ if(typeof window.__restoreScrollPos==='function') window.__restoreScrollPos(sc); }catch(_){}
+      try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('back'); }catch(_){}
+    }
+  }catch(_){}
+ },true);
+})();
+
+/* ==== 统一返回栈：角色 ↔ 术式 ↔ 名词 多层跳转，逐级返回 ==== */
+(function(){
+ function dEl(){return document.getElementById('detail');}
+ function dbEl(){return document.getElementById('dBody');}
+ function skind(){
+  var d=dEl(),db=dbEl();
+  if(!d||!d.classList.contains('active')||!db) return 'other';
+  if(db.dataset&&db.dataset.tech==='1') return 'tech';
+  if(db.dataset&&db.dataset.g26term) return 'term';
+  if(db.classList.contains('pf')) return 'char';
+  return 'other';
+ }
+ function nm(){ return ((document.getElementById('dName')||{}).textContent||'').trim(); }
+ var ST=[], LAST={k:'other',n:''}, suppUntil=0, resetTimer=null;
+ function supp(ms){ suppUntil=Date.now()+(ms||1000); }
+ function isSupp(){ return Date.now()<suppUntil; }
+ window.__RSTACK=ST;
+ /* ==== 详情页滚动记忆：按“类型|名字”实时缓存每页滚动位置 ====
+    目的：名词↔术式 互跳后返回，能恢复上一页的滚动位置（而非被 scrollTo(0,0) 弹回顶部）。
+    为什么不在压栈时现读：tick 是跳转后防抖160ms才跑，那时页面已被回顶清成0，读不到原值。
+    所以监听 scroll 实时记录，压栈时从缓存取。人物页沿用 __CHARSCROLL，这里只管 tech/term。 */
+ var scrollMem={};
+ function memKey(k,n){ return k+'|'+n; }
+ function rememberScroll(){
+  try{
+   if(window.__RETURNING) return;
+   var c=skind(); if(c==='other') return;
+   var d=dEl();
+   scrollMem[memKey(c,nm())]={ y:window.scrollY||document.documentElement.scrollTop||0, top:d?d.scrollTop||0:0 };
+  }catch(e){}
+ }
+ window.addEventListener('scroll',function(){ rememberScroll(); },true);
+ window.__RSTACK_scrollMem=scrollMem;   /* 供“名词→术式→返回”MB路径读取名词页滚动位置 */
+ function popScroll(k,n){ try{ var s=scrollMem[memKey(k,n)]; if(s&&(s.y>0||s.top>0)) return {y:s.y,top:s.top}; }catch(e){} return null; }
+ /* 强制把返回栈重置为某个“起点态”：清栈 + 把 LAST 设为该态 + 短暂抑制 push。
+    用于“从术式列表/设定列表全新打开”这类应作为浏览起点、不该把上一会话残留来源
+    (如残留 char)误压进栈的场景。 */
+ window.__RSTACK_JUMP=function(kind,name){ ST=[]; LAST={k:kind,n:name||''}; window.__ROOT_FROM_CHAR=null; supp(700); clearReset(); };
+ function isDetailHash(){ return (location.hash||'').indexOf('detail')>=0; }
+ function clearReset(){ if(resetTimer){ clearTimeout(resetTimer); resetTimer=null; } }
+ function scheduleReset(){           /* 离开详情页才清栈；加防抖，跳过 openTerm 切底层页的瞬时跳变 */
+  clearReset();
+  resetTimer=setTimeout(function(){ resetTimer=null;
+    /* 真正落回列表页(非detail)才清栈；停留/翻页都在detail内不会走到这里。
+       同时清掉人物来源根，避免上一次“从人物进术式”的残留污染下一次从列表进术式的返回。 */
+    if(!isDetailHash()){ ST=[]; LAST={k:'other',n:''}; window.__ROOT_FROM_CHAR=null; }
+  },350);
+ }
+ function tick(){
+  if(!isDetailHash()){ scheduleReset(); return; }
+  clearReset();
+  var c=skind();
+  if(c==='other') return;                        /* 渲染中的瞬时空档，忽略 */
+  if(window.__RETURNING){ LAST={k:c,n:nm()}; return; }  /* 返回导航中不改栈，避免逐级返回被打乱 */
+  if(!isSupp()){
+   if(LAST.k!=='other'&&LAST.k!==c){
+    if(LAST.k==='char'){
+     /* 只有“近期真点了人物链接”才把人物压栈；否则视为从列表全新打开，清掉残留来源根 */
+     if((Date.now()-(window.__CHAR_INTENT||0))<3000){
+      ST.push({k:'char',n:LAST.n,char:{prof:window.__CHARPROFILE,scroll:window.__CHARSCROLL}});
+     } else { window.__ROOT_FROM_CHAR=null; }
+    } else {
+     var e={k:LAST.k,n:LAST.n};
+     if(LAST.k==='term') e.base='#/setting';
+     var sc=popScroll(LAST.k,LAST.n); if(sc) e.sc=sc;   /* 记住该详情页的滚动位置，返回时恢复 */
+     ST.push(e);
+    }
+   }
+  }
+  LAST={k:c,n:nm()};
+ }
+ /* 关键：tick 不再随每次 DOM 变动同步跑。渲染中间态(dBody 清空/dataset 切换中)
+      会让 skind()/nm() 读到半截值，把错误来源压进栈 → 返回随机蹦到人物/设定/术式/辻。
+      改成防抖：DOM 稳定 160ms 后才判定来源压栈，读到的必定是稳定态，消除随机性。 */
+ var tickT=null;
+ function schedTick(){ clearTimeout(tickT); tickT=setTimeout(function(){ tickT=null; tick(); },160); }
+ window.addEventListener('hashchange',function(){ schedTick(); });
+ try{
+  var mo=new MutationObserver(function(){ schedTick(); });
+  mo.observe(dbEl(),{attributes:true,attributeFilter:['data-tech','data-g26term','class'],childList:true,subtree:false});
+  mo.observe(dEl(),{attributes:true,attributeFilter:['class']});
+ }catch(e){}
+
+ function fade(){ try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('back'); }catch(_){} }
+ function go(entry){
+  try{ if(typeof window.__g72cancel==='function') window.__g72cancel(); }catch(_){}
+  supp(1200);
+  window.__RETURNING=true;                 /* 返回导航进行中：tick/openTechDetail 不改栈 */
+  setTimeout(function(){ window.__RETURNING=false; }, 900);
+  if(entry.k==='tech'){
+   if(typeof window.openTechDetail==='function') window.openTechDetail(entry.n);
+   if(entry.sc){ try{ window.__restoreScrollPos(entry.sc); }catch(_){} }
+   fade();
+  } else if(entry.k==='term'){
+   if(typeof window.__G26openTerm==='function') window.__G26openTerm(entry.n, entry.base||'#/setting');
+   if(entry.sc){ try{ window.__restoreScrollPos(entry.sc); }catch(_){} }
+   fade();
+  } else if(entry.k==='char'&&entry.char&&entry.char.prof){
+   var c=entry.char, prof=c.prof;
+   if(typeof openDetail==='function'&&prof.item){
+    var list=(prof.list&&prof.list.length)?prof.list:[prof.item];
+    openDetail(prof.item,list,prof.key,prof.back||'#/character');
+    var sc=c.scroll||{y:0,top:0};
+    try{ if(typeof window.__restoreScrollPos==='function') window.__restoreScrollPos(sc); }catch(_){}
+    fade();
+   }
+  }
+ }
+ /* document 捕获阶段：先于按钮自身捕获监听器；栈非空则逐级返回，栈空则交回站点默认 */
+ document.addEventListener('click',function(e){
+  var t=e.target; if(!t||!t.closest||!t.closest('#detailBack')) return;
+  if(!ST.length){
+    /* 栈空兜底：若当前停在术式详情页且存在“来自人物简介”的根标记，
+       则回到该人物简介（恢复滚动位置），而不是退化成站点默认的“回术式列表”。 */
+    if(skind()==='tech' && window.__ROOT_FROM_CHAR){
+      var rc=window.__ROOT_FROM_CHAR; window.__ROOT_FROM_CHAR=null;
+      e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+      try{ if(typeof window.__g72cancel==='function') window.__g72cancel(); }catch(_){}
+      go({k:'char',char:rc});
+    }
+    return;
+  }
+  var top=ST.pop();
+  /* 若弹出的是最后一层 char，同时清掉根标记，保持一致 */
+  if(top && top.k==='char'){ window.__ROOT_FROM_CHAR=null; }
+  e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+  go(top);
+ },true);
+ /* 站点在人物→术式时写入的一次性标记，交给统一栈管理，避免旧逻辑插队 */
+ try{ Object.defineProperty(window,'__TECHFROMCHAR',{configurable:true,get:function(){return this.__tfcV||null;},set:function(v){this.__tfcV=null;}}); }catch(e){}
+})();
+
+/* ==================== [script块10] anon ==================== */
+/* ===== GXNAV6：上一条/下一条 方向滑动 + 位置记忆（人物/术式/设定/事件通用） ===== */
+(function(){
+ if(window.__gxnav6) return; window.__gxnav6=1;
+ var D=document, prevHash=null;
+ function de(){ return D.getElementById('detail'); }
+ function sc(){ try{ return window.scrollY||D.documentElement.scrollTop||D.body.scrollTop||0; }catch(_){ return 0; } }
+ function rawSet(y){ try{ window.scrollTo(0,y); }catch(_){} try{ D.documentElement.scrollTop=D.body.scrollTop=y; }catch(_){} }
+ /* ---- 位置记忆：类型|名字 ---- */
+ var MEM={};
+ function mkey(k,n){ return k+'|'+String(n||''); }
+ function save(k,n,y){ if(!k||!n) return; MEM[mkey(k,n)]={y:y||0,t:Date.now()}; }
+ function get(k,n){ var s=MEM[mkey(k,n)]; return (s&&s.y>0)?s.y:0; }
+ window.__gxNavMem={save:function(k,n){save(k,n,sc());},get:function(k,n){return get(k,n);}};
+ var CUR={k:null,n:null};
+ function mark(k,n){ CUR.k=k; CUR.n=n; if(get(k,n)) rawSet(get(k,n)); }
+ window.__gxNavCur=mark;
+ function noteScroll(){ if(CUR.k&&CUR.n) save(CUR.k,CUR.n,sc()); }
+ D.addEventListener('scroll',noteScroll,true); D.addEventListener('scroll',noteScroll,false);
+ setInterval(function(){ var y=sc(); if(y!==(noteScroll._y)){ noteScroll._y=y; noteScroll(); } },100);
+ /* ---- 上下文：从当前页面推断列表类型 ---- */
+ function kindOf(){
+   var h=String(prevHash||'');
+   if(h.indexOf('#/tech')===0) return 'tech';
+   if(h.indexOf('#/set')===0) return 'set';
+   if(h.indexOf('#/chron')===0||h.indexOf('#/event')===0) return 'event';
+   if(h.indexOf('#/char')===0) return 'char';
+   var d=de();
+   try{ if(d&&d.classList.contains('gxnav-swap')) d.classList.remove('gxnav-swap'); }catch(_){}
+   if(d&&d.dataset&&d.dataset.navKind) return d.dataset.navKind;
+   return '';
+ }
+ function lists(k){
+   function A(x){ return (x&&x.length)?x:null; }
+   if(k==='tech') return A(window.TECH)||A(window.TECHNIQUES)||A(window.__GXLIST&&window.__GXLIST.tech);
+   if(k==='set') return A(window.SETTINGS)||A(window.__GXLIST&&window.__GXLIST.set);
+   if(k==='event') return A(window.CHRON)||A(window.CHRONICLE)||A(window.__GXLIST&&window.__GXLIST.event);
+   if(k==='char') return A(window.__GXLIST&&window.__GXLIST.char);
+   return null;
+ }
+ window.__gxNavRegister=function(k,arr){ window.__GXLIST=window.__GXLIST||{}; window.__GXLIST[k]=arr; };
+ /* ---- 重建 上一条/下一条 按钮 ---- */
+ function label(list,i){
+   var it=list[i]; if(!it) return '';
+   if(it.short) return it.short;
+   var nm=String(it.name||'');
+   var m=nm.match(/[「『]([^」』]+)[」』]/); if(m) return m[1];
+   m=nm.match(/[·・]([^·・]+)$/); if(m&&m[1].length<=6) return m[1];
+   return nm.length<=8?nm:nm.slice(0,7)+'…';
+ }
+ function rebuild(){
+   var d=de(); if(!d) return;
+   
+   var dm=d.dataset||{};
+   var cur=dm.navName||''; if(!cur) return;
+   var k=dm.navKind||kindOf()||'tech';
+   d.dataset.navKind=k;
+   var list=lists(k)||[];
+   var idx=-1; for(var i=0;i<list.length;i++){ if(list[i]&&list[i].name===cur){ idx=i; break; } }
+   if(idx<0||list.length<2) return;
+   var back=(typeof detailReturn!=='undefined'&&detailReturn)||dm.navBack||'#/character';
+   nav.innerHTML='';
+   function mk(txt,t,dir){
+     if(!t) return;
+     var b=D.createElement('button'); b.textContent=txt;
+     b.setAttribute('data-gxnav',dir);
+     b.addEventListener('click',function(ev){
+       ev.preventDefault(); ev.stopPropagation();
+       if(typeof ev.stopImmediatePropagation==='function') ev.stopImmediatePropagation();
+       go(t,dir,k);
+     },true);
+     nav.appendChild(b);
+   }
+   mk('← '+label(list,idx-1),list[idx-1],'prev');
+   mk(label(list,idx+1)+' →',list[idx+1],'next');
+ }
+ window.__gxNavRebuild=rebuild;
+ /* ---- 方向滑动（与人物页同款：新内容反方向进入，旧内容同方向退出） ---- */
+ var CSS=[
+  '#detail.gxnav-an{animation:gxnavf .5s cubic-bezier(.33,0,.2,1) both;}',
+  '@keyframes gxnavf{from{opacity:0;transform:translateY(var(--gxnav-in,22px));}to{opacity:1;transform:none;}}',
+  '#detail.gxnav-an .detail-hero,#detail.gxnav-an .detail-body,#detail.gxnav-an #dNav{animation:gxnavf .5s cubic-bezier(.33,0,.2,1) both;}',
+  '#detail.gxnav-an .detail-body{animation-delay:.04s;}',
+  '#detail.gxnav-out{transform:translateY(var(--gxnav-out,-16px));opacity:0;transition:transform .16s ease,opacity .16s ease;}',
+  '#detail.gxnav-swap{transition:none!important;animation:none!important;}',
+  '#detail.gxnav-swap *{animation:none!important;}',
+  '@media(prefers-reduced-motion:reduce){#detail.gxnav-an,#detail.gxnav-an *{animation:none!important;}}'
+ ].join('\n');
+ var st=D.createElement('style'); st.textContent=CSS; D.head.appendChild(st);
+ function play(dir){
+   var d=de(); if(!d) return;
+   var inn=(dir==='next')?34:-34, out=(dir==='next')?-16:16;
+   d.style.setProperty('--gxnav-in',inn+'px'); d.style.setProperty('--gxnav-out',out+'px');
+   d.classList.remove('gxnav-an','gxnav-out','gxnav-swap');
+   void d.offsetWidth;
+   d.classList.add('gxnav-out');
+   setTimeout(function(){
+     d.classList.add('gxnav-swap');
+     setTimeout(function(){
+       d.classList.remove('gxnav-out','gxnav-swap');
+       d.classList.remove('gxnav-an'); void d.offsetWidth; d.classList.add('gxnav-an');
+       setTimeout(function(){ d.classList.remove('gxnav-an'); },600);
+     },20);
+   },150);
+ }
+ function holdTop(y){
+   var n=0, t=setInterval(function(){ rawSet(y); n++; if(n>25||sc()===y) {clearInterval(t); rawSet(y);} },30);
+   setTimeout(function(){ rawSet(y); },400);
+ }
+ function go(t,dir,k){
+   var d=de();
+   try{ if(d&&d.classList.contains('gxnav-swap')) d.classList.remove('gxnav-swap'); }catch(_){}
+   if(d&&d.dataset&&d.dataset.navName) save(k,d.dataset.navName,sc());
+   play(dir);
+   var y=get(k,t.name);
+   if(typeof G64!=='undefined'&&t&&t.dual==='g64'&&typeof g64Render==='function'){
+     var bg=(typeof curGroup!=='undefined'&&['all','exorcist','curse'].indexOf(curGroup)>=0)?curGroup:'all';
+     setTimeout(function(){ g64Render(t.name,{ret:(typeof detailReturn!=='undefined'&&detailReturn)||'#/character',base:bg}); rawSet(y); holdTop(y); rebuild(); mark(k,t.name); },150);
+     return;
+   }
+   if(window.__gxRawOpen) { window.__gxRawOpen(t,(lists(k)||[]),t.name,(typeof detailReturn!=='undefined'&&detailReturn)||'#/character'); rawSet(y); holdTop(y); rebuild(); mark(k,t.name); return; }
+   if(typeof openDetail==='function'){
+     setTimeout(function(){
+       openDetail(t,(lists(k)||[]),t.name,(typeof detailReturn!=='undefined'&&detailReturn)||'#/character');
+       rawSet(y); holdTop(y); rebuild(); mark(k,t.name);
+       try{ if(typeof window.__playDetailFade==='function') window.__playDetailFade('in'); }catch(e){}
+     },150);
+   }
+ }
+ /* ---- 拦截旧的 上一条/下一条 点击，只保留新的处理 ---- */
+ D.addEventListener('click',function(e){
+   /* [修复] 本拦截器依赖 dataset.navName，而原生 openDetail 从不写该字段，
+      导致 cur='' → 不导航，却 stopImmediatePropagation 吞掉点击，
+      使 gx11 动画照播、原生 openDetail 换页被掐断（表现：有动画但停在原条）。
+      导航交给站点原生 openDetail，方向滑动动画交给 gx11，此处不再拦截。 */
+   return;
+   var b=e.target&&e.target.closest?e.target.closest('[data-x]'):null;
+   if(!b||b.getAttribute('data-gxnav')) return;
+   var d=de(); if(!d||!d.classList.contains('active')) return;
+   e.preventDefault(); e.stopPropagation();
+   if(typeof e.stopImmediatePropagation==='function') e.stopImmediatePropagation();
+   var txt=b.textContent||'';
+   var nav=D.getElementById('dNav');
+   var btns=nav?[].slice.call(nav.querySelectorAll('button')):[];
+   var i=btns.indexOf(b);
+   var dir=(txt.indexOf('上一条')>=0||txt.indexOf('←')>=0)?'prev':((txt.indexOf('下一条')>=0||txt.indexOf('→')>=0)?'next':(i===0?'prev':'next'));
+   var k=(d.dataset&&d.dataset.navKind)||kindOf()||'tech';
+   var list=lists(k)||[], cur=(d.dataset&&d.dataset.navName)||'', idx=-1;
+   for(var j=0;j<list.length;j++){ if(list[j]&&list[j].name===cur){ idx=j; break; } }
+   var t=(dir==='next')?list[idx+1]:list[idx-1];
+   if(t) go(t,dir,k);
+ },true);
+ /* ---- hash 变化记录来源页；进入详情后重建按钮 ---- */
+ window.addEventListener('hashchange',function(){
+   var h=location.hash;
+   if(h!=='#/detail') prevHash=h;
+   setTimeout(rebuild,0); setTimeout(rebuild,120); setTimeout(rebuild,350);
+ });
+ var mo=new MutationObserver(function(){ rebuild(); });
+ function obs(){ var nav=D.getElementById('dNav'); if(nav) mo.observe(nav,{childList:true,subtree:true}); }
+ mo.observe(D.body,{childList:true,subtree:true});
+ if(document.readyState==='loading') D.addEventListener('DOMContentLoaded',obs); else obs();
+ rebuild();
+})();
+
+/* ==================== [script块11] anon ==================== */
+/* ==== GXNAV5：上/下一条保留滚动位置 + 方向滑动转场（术式/事件/设定/名词） ==== */
+(function(){
+ 'use strict';
+ if(window.__gxnav5) return; window.__gxnav5=1;
+ var D=document, de=D.documentElement;
+ function sc(){ return window.scrollY||de.scrollTop||D.body.scrollTop||0; }
+ function rawSet(y){ try{ window.scrollTo(0,y); }catch(e){} try{ de.scrollTop=D.body.scrollTop=y; }catch(e){} }
+ var MEM={};
+ function key(k,n){ return k+'|'+String(n||''); }
+ function save(k,n){ var d=D.getElementById('detail'); MEM[key(k,n)]={y:sc(),top:d?d.scrollTop||0:0}; }
+ function get(k,n){ var s=MEM[key(k,n)]; return (s&&(s.y>0||s.top>0))?s:null; }
+ window.__gxNavMem={save:save,get:get};
+ /* 持续滚动位置：任何页面滚动都记下当前条目位置（切页瞬间也能取到） */
+ var CUR={k:null,n:null};
+ function mark(k,n){ CUR.k=k; CUR.n=n; }
+ window.__gxNavCur=mark;
+ var lastY=sc(), tickY=sc(), rafPend=false, hold=0;
+ function noteScroll(){
+   var d=D.getElementById('detail'); if(d&&d.classList.contains('active')){
+     var dm=d.dataset;
+     if(dm.navKey&&dm.navName&&(dm.navList||'')!=='1') mark(dm.navKey,dm.navName);
+   }
+   if(CUR.k&&CUR.n&&key(CUR.k,CUR.n)!=='term|') save(CUR.k,CUR.n);
+ }
+ D.addEventListener('scroll',function(){
+   noteScroll();
+   if(hold>0){ rawSet(MEM.__holdY||0); }
+ },true);
+ D.addEventListener('scroll',function(){ noteScroll(); },false);
+ setInterval(function(){ if(sc()!==tickY){ tickY=sc(); noteScroll(); } if(hold>0&&sc()!==(MEM.__holdY||0)) rawSet(MEM.__holdY||0); },100);
+ /* 回顶并用 rAF+定时器压住站点异步回顶，等新内容长高后再跳到目标位置 */
+ function goTopThen(y){
+   rawSet(0);
+   var t0=Date.now();
+   function push(){ rawSet(0); if(Date.now()-t0<420) requestAnimationFrame(push); }
+   requestAnimationFrame(push);
+   var tries=0;
+   var iv=setInterval(function(){
+     var dh=Math.max(de.scrollHeight,D.body.scrollHeight,0), vh=window.innerHeight||0;
+     tries++;
+     if(y>0 && dh-vh>=y-4){ clearInterval(iv); rawSet(y); rawSet(y); }
+     else if(tries>14){ clearInterval(iv); if(y>0) rawSet(y); }
+   },40);
+ }
+ function readCtx(){
+   var d=D.getElementById('detail'); if(!d) return null;
+   var dm=d.dataset, nav=D.getElementById('dNav');
+   if(!nav||nav.children.length<1) return null;
+   var btns=nav.querySelectorAll('button');
+   if(btns.length<1) return null;
+   var keyN=(dm.navList==='1')?'char':(dm.navKey||'');
+   if(!keyN||keyN==='char') return null;
+   var nm=dm.navName||D.getElementById('dName').textContent.trim();
+   return {d:d,btns:btns,key:keyN,name:nm};
+ }
+ /* 1) 导航按钮：记住位置 → 按方向转场 → 到新位置 */
+ D.addEventListener('click',function(e){
+   var b=e.target&&e.target.closest?e.target.closest('#dNav button'):null;
+   if(!b) return;
+   var c=readCtx(); if(!c) return;
+   if(c.d.dataset.g26term) return;
+   save(c.key,c.name);
+   var isNext=(b.textContent||'').indexOf('下一条')>=0;
+   MEM.__dir=isNext?'down':'up';
+   MEM.__target=get(c.key,isNext?c.d.dataset.navNext:c.d.dataset.navPrev);
+ },true);
+ D.addEventListener('click',function(e){
+   var b=e.target&&e.target.closest?e.target.closest('#dNav button'):null;
+   if(!b||!MEM.__dir) return;
+   var dir=MEM.__dir, tgt=MEM.__target||null; MEM.__dir=null; MEM.__target=null;
+   var c=readCtx(); if(!c) return;
+   play(dir,function(){
+     if(tgt){ MEM.__holdY=tgt.y; hold=1; setTimeout(function(){hold=0;},600); }
+     goTopThen(tgt?tgt.y:0);
+   });
+ },false);
+ /* 2) 双身份页（人物）方向转场 */
+ var _g64null=(typeof window.g64Go==='function')?null:null;
+ function wrapG64(){
+   if(typeof window.g64Go!=='function') return false;
+   if(window.g64Go.__gx5) return true;
+   var orig=window.g64Go;
+   window.g64Go=function(t){
+     var cur=(typeof G64!=='undefined'&&G64&&G64.cur)?G64.cur:null;
+     var dir=(window.__gxDir==='down')?'down':'up';
+     var r;
+     try{ r=orig.apply(this,arguments); }
+     finally{ play(dir,function(){ goTopThen(0); }); }
+     return r;
+   };
+   window.g64Go.__gx5=1;
+   return true;
+ }
+ /* 3) 名词页「对应术式」等：淡入 + 记住来源，返回时回位置 */
+ D.addEventListener('click',function(e){
+   var a=e.target&&e.target.closest?e.target.closest('[data-tech-jump],[data-g26jump]'):null;
+   if(!a) return;
+   var c=readCtx(); if(c) save(c.key,c.name);
+   MEM.__fadeIn=1; setTimeout(function(){MEM.__fadeIn=0;},400);
+ },true);
+ /* ---- 方向滑动转场：新内容从下(上一条)/上(下一条)滑入，旧内容反向退出 ---- */
+ var st=D.createElement('style');
+ st.textContent=
+  '.gx5-wrap .detail-hero,.gx5-wrap .detail-body{animation:none!important;}'
+  +'.gx5-old{position:fixed;left:0;right:0;z-index:9000;overflow:hidden;pointer-events:none;}'
+  +'.gx5-noanim,.gx5-noanim .detail-hero,.gx5-noanim .detail-name{animation:none!important;}'
+  +'@media (prefers-reduced-motion:reduce){.gx5-new{animation:none!important;}}';
+ D.head.appendChild(st);
+ function cloneWrap(d,y){
+   var w=D.createElement('div'); w.className='gx5-old';
+   w.style.cssText='top:0;bottom:0;background:#05080e;';
+   var c=d.cloneNode(true); c.classList.add('active'); c.id='';
+   c.style.cssText='animation:none!important;transform:translateY('+(-y)+'px);width:100%;';
+   var an=c.querySelectorAll('*'); for(var i=0;i<an.length;i++){ try{ an[i].style.animation='none'; }catch(e){} }
+   /* 快照只负责旧画面“退出”，名字/英文名/标签交给真身滑入时出现一次，避免同名出现两份 */
+   try{ ['.detail-name','.detail-en','.detail-tag','.detail-body'].forEach(function(sel){
+     var n=c.querySelector(sel); if(n) n.style.visibility='hidden';
+   }); }catch(e){}
+   w.appendChild(c); D.body.appendChild(w); return w;
+ }
+ function parts(d){
+   var a=[],h=d.querySelector('.detail-hero'),b=d.querySelector('.detail-body'),n=null;
+   if(h)a.push(h); if(b)a.push(b); if(n)a.push(n);
+   if(!a.length)a.push(d);
+   return a;
+ }
+ function play(dir,after){
+   var d=D.getElementById('detail'); if(!d||!d.classList.contains('active')){ if(after)after(); return; }
+   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ if(after)after(); return; }
+   var tok=(window.__gx5Tok=(window.__gx5Tok||0)+1);  /* 本轮转场代号：过期定时器的写操作自动失效 */
+   var y=sc();
+   var w=cloneWrap(d,y);
+   d.classList.add('gx5-wrap'); d.style.visibility='hidden';
+   var els=parts(d), names=['gx5h','gx5b','gx5n'];
+   requestAnimationFrame(function(){requestAnimationFrame(function(){
+     var dd=D.getElementById('detail'); if(!dd){ if(w.parentNode)w.parentNode.removeChild(w); if(after)after(); return; }
+     if(tok!==window.__gx5Tok){ if(w.parentNode)w.parentNode.removeChild(w); return; }  /* 已被新一轮取代，放弃 */
+     dd.style.visibility=''; dd.classList.remove('gx5-wrap'); dd.classList.add('gx5-noanim');
+     setTimeout(function(){ var x=D.getElementById('detail'); if(tok!==window.__gx5Tok) return; if(x){ x.classList.remove('gx5-noanim'); try{ x.style.animation='none'; }catch(_){} } },720);
+     /* 丝滑化：①错开 110→48ms、位移 34→20px，三块几乎整块一起滑，不再“排队蹦”；
+        ②旧快照(黑底)只淡出、不位移(odist=0)，黑幕不再一边飘一边淡；
+        ③新旧时长对齐(新 460ms / 旧 420ms)，消除“新旧半透明叠在黑底上”的发涩段 */
+     var dist=dir==='down'?52:-52, odist=0;
+     var anims=[];
+     for(var i=0;i<els.length;i++){
+       try{ anims.push(els[i].animate(
+         [{opacity:0,transform:'translateY('+dist+'px)'},{opacity:1,transform:'none'}],
+         {duration:520,delay:i*40,easing:'cubic-bezier(.22,.68,.28,1)',fill:'both'})); }catch(e){}
+     }
+     var od=dir==='down'?-24:24; /* 旧快照朝新内容反方向轻移，强化“整屏被推走”的方向感 */
+     var a=null; try{ a=w.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+od+'px)'}],{duration:420,easing:'ease',fill:'forwards'}); }catch(e){}
+     if(a&&a.finished&&a.finished.then) a.finished.then(function(){ if(w.parentNode)w.parentNode.removeChild(w); }).catch(function(){});
+     setTimeout(function(){ if(w.parentNode)w.parentNode.removeChild(w); },900);
+     if(after) setTimeout(after,30);
+   });});
+ }
+ /* 站点自带 fadeUp 与转场叠加时关掉 */
+ var navObs=new MutationObserver(function(){
+   var d=D.getElementById('detail'); if(!d) return;
+   var dm=d.dataset;
+   if(d.classList.contains('active')&&(dm.navKey||dm.navList==='1')){
+     dm.navKey=dm.navKey||''; 
+   }
+   window.__gx5Slide=function(dir){ play(dir,function(){ try{ goTopThen(0); }catch(_){} }); };
+wrapG64();
+ });
+ navObs.observe(D.body,{childList:true,subtree:true});
+ setTimeout(wrapG64,300); setTimeout(wrapG64,1500);
+})();
+</script>
+
+<!-- 名词解释与跳转模块 -->
+
+
+<!-- 说明：只作用于「名词详情页 / 术式详情页」，其余页面、数据、样式均未改动。
+     修复点：
+     ① 不再隐藏 #dTag（「生得术式·○○」「对应术式 ○○」金框一律保留）；
+     ② 从名词点「对应术式」跳转时，走站点自己的 openDetail 并补全 en/tag，
+        使术式页头部「名字＋罗马音＋金框」与正常打开术式页完全一致（你截图 P2 的效果）；
+     ③ 无立绘详情页取消硬居中，内容超高时从顶部排列，标题与金框不再被切；
+     ④ 名词正文居左、「一、二、」小节标题金色加大、理·非·道 → 理非道。 -->
+
+
+<!-- g41 角色页筛选布局补丁 -->
+
+
+<!-- gx3：辻仪间 ⇄ 伊德里斯 页内切换特效 -->
+
+
+</body>
+</html>
