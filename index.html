@@ -650,9 +650,9 @@ const CHARACTERS = [
       '1990年，随着五条悟的降生、诅咒的猖獗以及辻本人术式的觉醒，其名声日益显赫，被承认为“当代最强”。',
       '然而……'
     ],
-    stats:{ power:'S', control:'SS', eff:'SS', taij:'S', body:'A', talent:'SSS' },
+    stats:{ power:'S', control:'A+', eff:'S', taij:'S', body:'A', talent:'SSS' },
     statsNote:'',
-    bench:{ power:'五条', control:'宿傩', eff:'宿傩', taij:'特级', body:'顶尖运动员' },
+    bench:{ power:'五条', control:'顶一级', eff:'特级', taij:'特级', body:'顶尖运动员' },
     adv:['封闭式领域','术式对象扩张','术式反转','反转术式'],
     techLink:{ name:'万象归一', desc:'' },
     hidden:[
@@ -1789,8 +1789,12 @@ function patchTechsec(){
  T('以尽千业',function(t){return t.indexOf('延伸应用')===0;},ptr('延伸应用·详见「设定」页','关于组合式怨灵、人咒嵌合体、“黑粉”的说明已移至「设定」页 →「名词解释」'));
  /* 理非道「映射」节里的『流向』释义整段删除 */
  (function(){ var E=TS['理非道']; if(!E)return; E.sections.forEach(function(s){
-   if(s.t.indexOf('映射')>=0&&s.p){ var bad=/『流向』|可理解为|『流向』分为|至于咒力如何知晓/;
+   if(s.t.indexOf('映射')>=0&&s.p){ var bad=/^『流向』$|可理解为|^『流向』分为|至于咒力如何知晓/;
      s.p=s.p.filter(function(x){ return !(bad.test(x)&&x.length<200); }); } }); })();
+ /* 理非道「映射」节底部小灰字吐槽（五条六眼/回太区）移到最末：挂到“名词相关”指针节之后 */
+ (function(){ var E=TS['理非道']; if(!E||!E.sections)return; var ms=null,ps=null;
+   E.sections.forEach(function(s){ if(!s.t)return; if(s.t.indexOf('映射')>=0) ms=s; if(s.t.indexOf('名词相关')>=0) ps=s; });
+   if(ms&&ms.n&&ms.n.length&&ps){ ps.n=(ps.n||[]).concat(ms.n); ms.n=[]; } })();
  /* 术式正文里旧的那几句“将在名词解释·X中详细描述/解释” */
  (function walk(v){ if(typeof v==='string'){ v=v.split('将在名词解释·').join('详见「设定」页 →「名词解释」的').split('中详细描述').join('。').split('中详细解释').join('。'); return v; }
    if(Array.isArray(v)) return v.map(walk); if(v&&typeof v==='object') Object.keys(v).forEach(function(k){v[k]=walk(v[k]);}); return v; })(TS);
@@ -2362,7 +2366,8 @@ gx3Run();
 /* ---- 等级 → 数值（用于雷达图） ---- */
 var GRADE={ 'E':1,'D':2,'C':3,'B':4,'A':5,'S':6,'SS':7,'SSS':8 };
 function gv(g){ if(g==null) return 0; var s=String(g).trim().toUpperCase(); if(GRADE[s]) return GRADE[s];
-  var m=s.match(/([S])\s*\+\s*/); if(m) return 7; return parseFloat(s)||0; }
+  var m=s.match(/^(S{1,3}|[A-E])\s*([+-])/); if(m){ var v=GRADE[m[1]]||0; return m[2]==='+'?v+0.5:v-0.5; }
+  return parseFloat(s)||0; }
 /* 等级 → 条长百分比：整体拉长，SSS 顶满 100% */
 var BARPCT={'E':30,'D':42,'C':52,'B':62,'A':72,'S':83,'SS':93,'SSS':100};
 function barPct(g){ if(g==null) return 0; var s=String(g).trim().toUpperCase(); if(BARPCT[s]) return BARPCT[s];
