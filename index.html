@@ -1200,6 +1200,10 @@ function openDetail(item, list, key, backHash){
   document.getElementById('dTag').textContent=item.tag||'';
   /* 正文按换行(\n)分段，每段一个 <p>，避免挤成一整块；为空时显示待编占位 */
   const dBody=document.getElementById('dBody'); dBody.innerHTML=''; dBody.classList.remove('techsec'); delete dBody.dataset.tech;
+  /* #dBody 是复用节点：清掉上一页(gx5Slide滑动转场等)残留的 WAAPI 动画与内联过渡样式，
+     否则 fill:'both' 的残留动画会压死辻夕映 jump() 的 tsw-body 正文淡入 */
+  try{ if(dBody.getAnimations) dBody.getAnimations().forEach(function(a){ try{ a.cancel(); }catch(_){} }); }catch(e){}
+  try{ dBody.style.animation=''; dBody.style.opacity=''; dBody.style.transform=''; dBody.classList.remove('tsw-body','tsw-body-out'); }catch(e){}
   if(window.__renderProfile && window.__renderProfile(item, dBody)){ try{ if(item&&item.profile) window.__CHARPROFILE={item:item,list:list,key:key,back:backHash||'#/character'}; }catch(e){} } else if(!(window.__renderTech && window.__renderTech(item.name, dBody))){
     const paras=String(item.body||'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
     if(paras.length===0){ const p=document.createElement('p'); p.className='d-empty'; p.textContent='（具体内容待编。）'; dBody.appendChild(p); }
@@ -1631,7 +1635,7 @@ window.TSW=(function(){
     var _body=document.getElementById('dBody');
     /* 关键：上面给正文打过内联 animation:none(压整页淡入)，会盖掉 tsw-body 动画。
        这里先清掉内联 animation，强制重排，再走 opacity→淡入，动画才跑得起来 */
-    try{ if(_body){ _body.style.animation=''; _body.classList.remove('tsw-body'); _body.style.opacity='0'; _body.style.transform='translateY(16px)'; } }catch(_){}
+    try{ if(_body){ if(_body.getAnimations){ _body.getAnimations().forEach(function(a){ try{ a.cancel(); }catch(_){} }); } _body.style.animation=''; _body.classList.remove('tsw-body'); _body.style.opacity='0'; _body.style.transform='translateY(16px)'; } }catch(_){}
     setTimeout(function(){ try{ if(_body){ _body.style.opacity=''; _body.style.transform=''; _body.style.animation=''; _body.classList.remove('tsw-body'); void _body.offsetWidth; _body.classList.add('tsw-body'); } }catch(_){} },300);
     setTimeout(function(){ try{ if(_body){ _body.classList.remove('tsw-body'); _body.style.animation=''; _body.style.transform=''; } }catch(_){} },820);
     /* 摘掉压制并取消被重播的整页 fadeUp，只保留 gx3 名字特效这一次动画（与 g64Jump 同款时序） */
@@ -3216,9 +3220,18 @@ window.__restoreScrollPos=function(sc){
      var dist=dir==='down'?52:-52, odist=0;
      var anims=[];
      for(var i=0;i<els.length;i++){
-       try{ anims.push(els[i].animate(
-         [{opacity:0,transform:'translateY('+dist+'px)'},{opacity:1,transform:'none'}],
-         {duration:520,delay:i*40,easing:'cubic-bezier(.22,.68,.28,1)',fill:'both'})); }catch(e){}
+       try{
+         /* 关键：#dBody/.detail-hero 是复用节点（openDetail 只清 innerHTML 不重建），
+            若不给旧 WAAPI 动画收尾，fill:'both' 的残留会逐次叠加，其终帧(opacity:1/transform:none)
+            优先级高于 CSS 动画，日后会压死辻夕映 jump() 的 tsw-body 正文淡入。故：起手先 cancel 旧的，
+            播完再 cancel 自己（终帧=自然静止态，cancel 安全），绝不残留。 */
+         try{ els[i].getAnimations().forEach(function(a){ try{ a.cancel(); }catch(_){} }); }catch(_){}
+         var _an=els[i].animate(
+           [{opacity:0,transform:'translateY('+dist+'px)'},{opacity:1,transform:'none'}],
+           {duration:520,delay:i*40,easing:'cubic-bezier(.22,.68,.28,1)',fill:'both'});
+         anims.push(_an);
+         (function(an){ if(an&&an.finished&&an.finished.then){ an.finished.then(function(){ try{ an.cancel(); }catch(_){} }).catch(function(){}); } })(_an);
+       }catch(e){}
      }
      var od=dir==='down'?-24:24; /* 旧快照朝新内容反方向轻移，强化“整屏被推走”的方向感 */
      var a=null; try{ a=w.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+od+'px)'}],{duration:420,easing:'ease',fill:'forwards'}); }catch(e){}
